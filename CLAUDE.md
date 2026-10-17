@@ -123,8 +123,8 @@ python tag_audit.py                          # validate every tag
 
 ## Vault Layout and Section Pages
 
-The vault has four sections: **The Quran, Personalities, Asma Ul Husna,
-Themes**. The home page offers them as four cards, in that order, and the
+The vault has four sections: **The Quran, Themes, Asma Ul Husna,
+Personalities** (owner's order, 2026-10-17). The home page offers them as four cards, in that order, and the
 site's left panel shows the same four as its parents, so the top-level folder
 names here are the site's navigation. The site's menu takes its sections from
 these folders and their order from the home page's links to them; it names no
@@ -202,7 +202,7 @@ After the `# heading` comes a line or two (a person's name in Urdu; a Name's
 meaning in English, then in Urdu), then a quote block:
 
 ```
-> [[Personalities/index#Prophets and Messengers|Prophet / Messenger]] · Straight Path · Beginning of humanity · [[#Mentioned in Quran|21 ayaat]]
+> [[Personalities/index#Prophets and Messengers|Prophet / Messenger]] · Straight Path · Beginning of humanity · [[#Mentioned in Quran|21 ayaat in 8 surahs]]
 >
 > **Also known as:** The First Human, Abu al-Bashar, Khalifah
 >
@@ -216,6 +216,25 @@ are links by name (`notes.theme_links`), not tag keys. Both kinds of note carry
 properties box, reading time and tag chips: the note already says all four.
 The lines under the heading used to be `###` and `####` headings, which gave
 the page an outline that jumped from level 1 to 3.
+
+**Their ayaat come last, as a theme's page shows its own** (since
+2026-10-17; `tadabbur/ayah_list.py`). Under `## Mentioned in Quran` (a person)
+or `## Key Ayaat` (a Name), a `###` heading per surah in Quran order, then one
+item per ayah:
+
+```
+### <span class="num">2</span> The Cow <span lang="ar">البقرة</span> <span class="count">11 <span class="unit">ayaat</span></span>
+
+- [[2_51|2:51]] <span lang="en">And [recall] when We made an appointment with Moses …</span>
+  [[tags/story_musa|Prophet Musa]] · [[tags/story_bani_israil|Bani Israil]] · …
+```
+
+Before, each was a bare `[[2_51]]`, which the site showed as "2_51": a reader
+had to open every one to learn what it said. The site builds its surah index
+from the `###` headings and keys its styling off the two `##` headings, so
+renaming either needs the site changed too. A reference the data lists twice
+is listed and counted once. The short lists (Connected Personalities, Related
+Names) now come before the ayaat.
 
 Older vaults had the surah folders at the top level and Personalities and
 Asma Ul Husna under `0 - Explore`. `layout.migrate` moves them into place at

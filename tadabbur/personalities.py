@@ -17,7 +17,7 @@ import json
 
 import config
 import quranConnections as connections
-from tadabbur import data, notes
+from tadabbur import ayah_list, data, notes
 
 # The class that says which listing this is; notes.INDEX_PAGE_CLASS says it is
 # one. The site's styling and script look for both.
@@ -103,8 +103,8 @@ def note_name(person: dict) -> str:
 
 
 def ayah_count(person: dict) -> int:
-    """How many ayaat the note lists under "Mentioned in Quran"."""
-    return len(person.get("mentioned_in", []))
+    """How many ayaat the note lists under "Mentioned in Quran", each once."""
+    return len(ayah_list.unique(person.get("mentioned_in", [])))
 
 
 def listing_order(everyone: list) -> dict:
@@ -131,10 +131,8 @@ def build(person: dict, everyone: list) -> str:
     path_en, path_ur = path_meta(person)
     type_en, _ = type_meta(person)
 
-    ayah_links = "\n".join(
-        f"- {data.wikilink(surah, ayah)}"
-        for surah, ayah in person.get("mentioned_in", [])
-    ) or "_No specific ayaat recorded._"
+    ayaat = ayah_list.by_surah(person.get("mentioned_in", [])) \
+        or "_No specific ayaat recorded._"
 
     connections = "\n".join(
         f"- {_by_id(person_id, everyone)}"
@@ -188,15 +186,15 @@ def build(person: dict, everyone: list) -> str:
 
 ---
 
-## Mentioned in Quran
-
-{ayah_links}
-
----
-
 ## Connected Personalities
 
 {connections}
+
+---
+
+## Mentioned in Quran
+
+{ayaat}
 """
 
     return head + notes.wrap(body)
@@ -217,10 +215,8 @@ def summary(person: dict) -> str:
         path_name(person),
         person.get("era", ""),
     ]
-    count = ayah_count(person)
-    if count:
-        unit = "ayah" if count == 1 else "ayaat"
-        facts.append(f"[[#Mentioned in Quran|{count} {unit}]]")
+    if ayah_count(person):
+        facts.append(f"[[#Mentioned in Quran|{ayah_list.count_line(person['mentioned_in'])}]]")
 
     lines = [" · ".join(fact for fact in facts if fact)]
 

@@ -22,7 +22,7 @@ import json
 
 import config
 import quranConnections as connections
-from tadabbur import data, notes
+from tadabbur import ayah_list, data, notes
 
 # The class that says which listing this is; notes.INDEX_PAGE_CLASS says it is
 # one. The site's styling and script look for both.
@@ -123,9 +123,7 @@ def related(name: dict, everyone: list, limit: int = RELATED_LIMIT) -> list:
 
 def build(name: dict, everyone: list) -> str:
     """Frontmatter plus the script-owned block for one Name."""
-    ayah_links = "\n".join(
-        f"- {data.wikilink(surah, ayah)}" for surah, ayah in name["key_ayaat"]
-    ) or "_No ayaat recorded._"
+    ayaat = ayah_list.by_surah(name["key_ayaat"]) or "_No ayaat recorded._"
 
     related_links = "\n".join(
         f"- [[{note_name(other)}]]" for other in related(name, everyone)
@@ -188,12 +186,6 @@ def build(name: dict, everyone: list) -> str:
 ## In Daily Life
 
 {name['daily_life']}
-
----
-
-## Key Ayaat
-
-{ayah_links}
 """
 
     # The single-Name category has no siblings to offer.
@@ -204,6 +196,15 @@ def build(name: dict, everyone: list) -> str:
 ## Related Names
 
 {related_links}
+"""
+
+    # Last, as on a theme's page: the list is the longest part of the note.
+    body += f"""
+---
+
+## Key Ayaat
+
+{ayaat}
 """
 
     return head + notes.wrap(body)

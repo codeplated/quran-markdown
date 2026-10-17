@@ -1,9 +1,11 @@
 """
 The home page and the Quran's own page, with one card per surah.
 
-The home page offers four ways in, The Quran, Personalities, Asma Ul Husna and
-Themes. They are the same four the site's left panel shows as its parents. Each
-is a card that says what its section holds and shows three entries from it.
+The home page offers four ways in, The Quran, Themes, Asma Ul Husna and
+Personalities. They are the same four the site's left panel shows as its
+parents, in the same order: the site's menu takes its order from the cards.
+Each is a card that says what its section holds and shows three entries from
+it.
 """
 
 import config
@@ -195,22 +197,22 @@ def write_index() -> None:
               "readable through in Arabic, English and Urdu. Filter by name, or "
               "type a reference such as 2:255 to go to an ayah.",
               _quran_examples()),
-        _card(f"{config.PERSONALITIES_DIR}/index", "Personalities",
-              f"The {len(data.personalities)} prophets, angels, jinn, companions, "
-              "people and nations the Quran speaks about. Filter by name, or "
-              "arrange by type, path, A–Z or most ayaat.",
-              _person_examples()),
+        _card(f"{config.THEMES_DIR}/index", "Themes",
+              f"{len(connections.THEMES)} themes in {categories} categories, each "
+              "listing every ayah that carries it, in Quran order. Filter by "
+              "name, or arrange by topic, A–Z or most ayaat.",
+              _theme_examples()),
         _card(f"{config.ASMA_DIR}/index", "Asma Ul Husna",
               f"The {len(data.asma_ul_husna)} Names of Allah, each with its "
               "meaning in English and Urdu, its root and its ayaat. Filter by "
               "name, meaning or root, or arrange by meaning, 1–99, A–Z or most in "
               "the Quran.",
               _name_examples()),
-        _card(f"{config.THEMES_DIR}/index", "Themes",
-              f"{len(connections.THEMES)} themes in {categories} categories, each "
-              "listing every ayah that carries it, in Quran order. Filter by "
-              "name, or arrange by topic, A–Z or most ayaat.",
-              _theme_examples()),
+        _card(f"{config.PERSONALITIES_DIR}/index", "Personalities",
+              f"The {len(data.personalities)} prophets, angels, jinn, companions, "
+              "people and nations the Quran speaks about. Filter by name, or "
+              "arrange by type, path, A–Z or most ayaat.",
+              _person_examples()),
     ])
 
     notes.write_plain(config.VAULT_PATH, "index.md", head + _lede() + cards + _meaning())

@@ -17,7 +17,7 @@ from pathlib import Path
 
 import config
 import quranConnections as connections
-from tadabbur import (asma_notes, assets, audio, ayah_notes, data, explore,
+from tadabbur import (asma_notes, assets, audio, ayah_list, ayah_notes, data, explore,
                       layout, notes, personalities, surah_index, themes)
 
 
@@ -341,9 +341,9 @@ class HomeAndSectionPages(unittest.TestCase):
     def test_home_offers_the_four_ways_in_order(self):
         cards = re.findall(r"^- \[\[([^|]+)\|([^\]]+)\]\]", self.home, re.MULTILINE)
         self.assertEqual(cards, [("The Quran/index", "The Quran"),
-                                 ("Personalities/index", "Personalities"),
+                                 ("tags/index", "Themes"),
                                  ("Asma Ul Husna/index", "Asma Ul Husna"),
-                                 ("tags/index", "Themes")])
+                                 ("Personalities/index", "Personalities")])
 
     def test_cards_come_before_the_meaning_of_the_word(self):
         self.assertLess(self.home.index("[[tags/index|Themes]]"),
@@ -744,10 +744,39 @@ class ProfileNotes(unittest.TestCase):
         self.assertIn("\ncssclasses: [profile]\n", note)
         self.assertIn("\n# Adam — آدَم\n\nآدم علیہ السلام\n\n> [[Personalities/index#Prophets and "
                       "Messengers|Prophet / Messenger]] · Straight Path · ", note)
-        self.assertIn(f"[[#Mentioned in Quran|{len(adam['mentioned_in'])} ayaat]]", note)
+        self.assertIn(f"[[#Mentioned in Quran|{len(adam['mentioned_in'])} ayaat in ", note)
         self.assertIn("> **Themes:** [[tags/story_adam|" + connections.THEMES["story_adam"][1] + "]]", note)
         self.assertEqual(len(re.findall(r"(?m)^# ", note)), 1)
-        self.assertNotRegex(note, r"(?m)^#{3,} ")
+        self.assertNotRegex(note, r"(?m)^#{4,} ")
+
+    def test_a_persons_ayaat_are_grouped_by_surah_with_their_english(self):
+        """As a theme's page shows them: a heading per surah, then each ayah's text."""
+        musa = next(p for p in data.personalities if p["id"] == "musa")
+        note = personalities.build(musa, data.personalities)
+        ayaat = note[note.index("## Mentioned in Quran"):]
+        refs = ayah_list.unique(musa["mentioned_in"])
+        headings = re.findall(r'(?m)^### <span class="num">(\d+)</span> ', ayaat)
+        self.assertEqual([int(n) for n in headings], sorted({s for s, _ in refs}))
+        lines = re.findall(r'(?m)^- \[\[(\d+)_(\d+)\|\1:\2\]\] <span lang="en">(.+)</span>$', ayaat)
+        self.assertEqual([(int(s), int(a)) for s, a, _ in lines], refs)
+        surah, ayah = refs[0]
+        self.assertEqual(lines[0][2], data.english[str(surah)][ayah - 1]["text"])
+
+    def test_the_ayaat_close_a_profile(self):
+        """The longest part of the note comes last, after the short lists."""
+        musa = next(p for p in data.personalities if p["id"] == "musa")
+        note = personalities.build(musa, data.personalities)
+        self.assertLess(note.index("## Connected Personalities"), note.index("## Mentioned in Quran"))
+        name = asma_notes.build(data.asma_ul_husna[1], data.asma_ul_husna)
+        self.assertLess(name.index("## Related Names"), name.index("## Key Ayaat"))
+        self.assertNotIn("---\n\n---", name)
+
+    def test_a_repeated_reference_is_listed_and_counted_once(self):
+        for person in data.personalities:
+            note = personalities.build(person, data.personalities)
+            listed = re.findall(r"(?m)^- \[\[(\d+_\d+)\|", note)
+            self.assertEqual(len(listed), len(set(listed)), person["id"])
+            self.assertEqual(len(listed), personalities.ayah_count(person), person["id"])
 
     def test_a_person_with_no_other_names_or_ayaat_says_neither(self):
         for person in data.personalities:
@@ -774,7 +803,7 @@ class ProfileNotes(unittest.TestCase):
                       "Forgiveness & Mercy]] · In the Quran: 57 times\n", note)
         self.assertIn("> **Themes:** [[tags/", note)
         self.assertEqual(len(re.findall(r"(?m)^# ", note)), 1)
-        self.assertNotRegex(note, r"(?m)^#{3,} ")
+        self.assertNotRegex(note, r"(?m)^#{4,} ")
 
     def test_a_category_link_lands_on_a_heading_the_page_has(self):
         folder = Path(tempfile.mkdtemp())
