@@ -62,7 +62,7 @@ TAGS = {
     54: ["jannah", "marriage"],
     55: ["jannah", "rizq"],
     56: ["jannah", "death_reminder"],
-    57: ["jannah", "rahmah", "glad_tidings"],
+    57: ["jannah", "rahmah", "glad_tidings", "success_failure"],
     58: ["revelation", "quran_recitation"],
     59: ["story_muhammad", "sabr", "warnings"],
 }

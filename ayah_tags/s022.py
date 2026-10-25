@@ -15,7 +15,7 @@ TAGS = {
     9: ["kibr", "jahannam"],
     10: ["adl"],
     # 11–24 · Worship on an edge; two disputing parties
-    11: ["iman", "trial_test", "warnings"],
+    11: ["iman", "trial_test", "warnings", "success_failure"],
     12: ["shirk"],
     13: ["shirk", "wala_bara"],
     14: ["iman", "jannah"],
@@ -86,6 +86,6 @@ TAGS = {
     75: ["prophethood", "angels"],
     76: ["knowledge", "akhirah"],
     # 77–78 · Bow, prostrate and strive; the religion of Ibrahim
-    77: ["o_believers", "sajdah_tilawah", "salah", "ihsan", "commands"],
+    77: ["o_believers", "sajdah_tilawah", "salah", "ihsan", "commands", "success_failure"],
     78: ["conflict", "tawakkul", "story_ibrahim", "salah", "zakat", "commands", "jihad"],
 }

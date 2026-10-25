@@ -8,7 +8,7 @@ TAGS = {
     2: ["revelation", "knowledge"],
     3: ["revelation", "hidayah", "ihsan"],
     4: ["salah", "zakat", "akhirah", "iman"],
-    5: ["hidayah", "glad_tidings"],
+    5: ["hidayah", "glad_tidings", "success_failure"],
     6: ["speech_ethics", "dunya", "warnings"],
     7: ["kibr", "kufr", "warnings"],
     8: ["jannah", "iman"],

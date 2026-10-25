@@ -44,7 +44,7 @@ TAGS = {
     35: ["shirk"],
     36: ["shukr", "hope_raja", "human_creation"],
     37: ["rizq", "qadr"],
-    38: ["family", "social_justice", "zakat", "ikhlas", "commands"],
+    38: ["family", "social_justice", "zakat", "ikhlas", "commands", "success_failure"],
     39: ["riba", "zakat", "ikhlas"],
     40: ["tawheed", "rizq", "death_reminder", "resurrection", "shirk"],
     # 41–53 · Corruption on land and sea; winds and rain as mercy

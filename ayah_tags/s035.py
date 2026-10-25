@@ -14,7 +14,7 @@ TAGS = {
     8: ["hidayah", "grief_loss", "story_muhammad"],
     # 9–17 · Honour belongs to Allah; you are the ones in need of Him
     9: ["nature_signs", "resurrection"],
-    10: ["kibr", "speech_ethics", "ihsan"],
+    10: ["kibr", "speech_ethics", "ihsan", "success_failure"],
     11: ["human_creation", "knowledge", "death_reminder", "qadr"],
     12: ["nature_signs", "rizq", "shukr"],
     13: ["nature_signs", "shirk"],
@@ -35,7 +35,7 @@ TAGS = {
     # 27–35 · Colours in creation; scholars fear Allah; inheritors of the Book
     27: ["nature_signs"],
     28: ["nature_signs", "animals", "knowledge", "taqwa"],
-    29: ["quran_recitation", "salah", "zakat", "glad_tidings"],
+    29: ["quran_recitation", "salah", "zakat", "glad_tidings", "success_failure"],
     30: ["glad_tidings", "shukr"],
     31: ["revelation"],
     32: ["revelation", "ihsan", "tazkiyah"],
@@ -46,7 +46,7 @@ TAGS = {
     36: ["jahannam", "kufr"],
     37: ["jahannam", "time", "dawah"],
     38: ["knowledge", "taqwa"],
-    39: ["purpose_of_life", "kufr"],
+    39: ["purpose_of_life", "kufr", "success_failure"],
     40: ["shirk"],
     41: ["nature_signs", "asma_ul_husna"],
     42: ["amanah", "kufr", "hidayah"],

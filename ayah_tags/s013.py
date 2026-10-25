@@ -28,7 +28,7 @@ TAGS = {
     19: ["knowledge", "revelation", "hidayah"],
     20: ["amanah", "iman"],
     21: ["family", "taqwa", "akhirah"],
-    22: ["sabr", "salah", "zakat", "hilm", "ikhlas"],
+    22: ["sabr", "salah", "zakat", "hilm", "ikhlas", "success_failure"],
     23: ["jannah", "family", "angels"],
     24: ["jannah", "sabr", "angels"],
     25: ["amanah", "family", "environment", "warnings"],
@@ -42,7 +42,7 @@ TAGS = {
     32: ["prophethood", "history_lessons"],
     33: ["shirk", "hidayah"],
     34: ["kufr", "jahannam", "warnings"],
-    35: ["jannah", "parables", "taqwa", "jahannam"],
+    35: ["jannah", "parables", "taqwa", "jahannam", "success_failure"],
     # 36–43 · The Mother of the Book; the duty is only to convey
     36: ["ahl_al_kitab", "revelation", "tawheed", "dawah"],
     37: ["revelation", "wala_bara", "knowledge"],
@@ -50,6 +50,6 @@ TAGS = {
     39: ["qadr", "revelation"],
     40: ["story_muhammad", "dawah", "akhirah"],
     41: ["qadr", "history_lessons", "akhirah"],
-    42: ["qadr", "akhirah"],
+    42: ["qadr", "akhirah", "success_failure"],
     43: ["prophethood", "story_muhammad", "ahl_al_kitab"],
 }

@@ -5,6 +5,6 @@ STATUS = "deep"
 TAGS = {
     # 1–3 · By time — mankind is in loss, except four
     1: ["oaths", "time"],
-    2: ["dunya", "akhirah", "warnings"],
-    3: ["iman", "sabr", "sidq", "dawah", "community"],
+    2: ["success_failure", "dunya", "akhirah", "warnings"],
+    3: ["iman", "sabr", "sidq", "dawah", "community", "success_failure"],
 }

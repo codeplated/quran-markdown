@@ -19,7 +19,7 @@ TAGS = {
     13: ["akhirah", "dunya", "tawheed"],
     # 14–21 · The most wretched and the most righteous who gives to purify himself
     14: ["jahannam", "warnings"],
-    15: ["jahannam", "kufr"],
+    15: ["jahannam", "kufr", "success_failure"],
     16: ["kufr", "jahannam"],
     17: ["taqwa", "jannah"],
     18: ["zakat", "tazkiyah", "wealth"],

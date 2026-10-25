@@ -8,7 +8,7 @@ TAGS = {
     2: ["revelation", "hidayah", "glad_tidings"],
     3: ["iman", "salah", "zakat", "akhirah"],
     4: ["akhirah", "kufr", "hidayah"],
-    5: ["akhirah", "warnings"],
+    5: ["akhirah", "warnings", "success_failure"],
     6: ["revelation", "story_muhammad"],
     # 7–14 · Musa at the fire and the nine signs
     7: ["story_musa", "family"],

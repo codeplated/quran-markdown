@@ -16,7 +16,7 @@ TAGS = {
     9: ["revelation", "hidayah", "rahmah"],
     10: ["zakat", "conflict", "sahabah", "glad_tidings"],
     11: ["zakat", "glad_tidings"],
-    12: ["akhirah", "iman", "women", "glad_tidings"],
+    12: ["akhirah", "iman", "women", "glad_tidings", "success_failure"],
     13: ["nifaq", "akhirah", "rahmah"],
     14: ["nifaq", "dunya", "shaytan"],
     15: ["nifaq", "jahannam", "akhirah"],

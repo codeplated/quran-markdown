@@ -12,8 +12,8 @@ TAGS = {
     6: ["oaths", "nature_signs"],
     7: ["oaths", "human_creation", "tazkiyah"],
     8: ["tazkiyah", "hidayah", "human_creation"],
-    9: ["tazkiyah", "glad_tidings"],
-    10: ["tazkiyah", "warnings"],
+    9: ["success_failure", "tazkiyah", "glad_tidings"],
+    10: ["success_failure", "tazkiyah", "warnings"],
     # 11–15 · Thamud and the she-camel
     11: ["story_salih", "kufr", "oppression"],
     12: ["story_salih", "kufr"],

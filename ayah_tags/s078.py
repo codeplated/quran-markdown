@@ -37,7 +37,7 @@ TAGS = {
     29: ["akhirah", "qadr", "knowledge"],
     30: ["jahannam", "warnings"],
     # 31–40 · The attainment of the righteous
-    31: ["jannah", "taqwa"],
+    31: ["success_failure", "jannah", "taqwa"],
     32: ["jannah", "rizq"],
     33: ["jannah"],
     34: ["jannah"],

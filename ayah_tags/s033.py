@@ -23,7 +23,7 @@ TAGS = {
     16: ["battle_ahzab", "death_reminder", "qadr"],
     17: ["tawakkul", "qadr", "wala_bara"],
     18: ["battle_ahzab", "nifaq"],
-    19: ["battle_ahzab", "nifaq", "speech_ethics", "anxiety_fear"],
+    19: ["battle_ahzab", "nifaq", "speech_ethics", "anxiety_fear", "success_failure"],
     20: ["battle_ahzab", "nifaq"],
     21: ["story_muhammad", "battle_ahzab", "hope_raja", "dhikr", "akhirah"],  # Uswatun hasana
     22: ["battle_ahzab", "iman", "sidq"],
@@ -79,7 +79,7 @@ TAGS = {
     68: ["jahannam"],
     69: ["o_believers", "story_musa", "speech_ethics"],
     70: ["o_believers", "taqwa", "sidq", "speech_ethics", "commands"],
-    71: ["tawbah", "glad_tidings"],
+    71: ["tawbah", "glad_tidings", "success_failure"],
     72: ["amanah", "human_creation", "purpose_of_life"],
     73: ["nifaq", "shirk", "tawbah", "women"],
 }

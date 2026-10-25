@@ -5,7 +5,7 @@ STATUS = "deep"
 TAGS = {
     # 1–5 · Manners before Allah and His Messenger
     1: ["o_believers", "adab", "story_muhammad", "taqwa"],
-    2: ["o_believers", "adab", "speech_ethics", "story_muhammad"],
+    2: ["o_believers", "adab", "speech_ethics", "story_muhammad", "success_failure"],
     3: ["adab", "taqwa", "glad_tidings"],
     4: ["adab", "knowledge"],
     5: ["adab", "sabr", "rahmah"],

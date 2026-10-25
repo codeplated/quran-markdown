@@ -80,7 +80,7 @@ code:
 
 | File | Responsibility |
 |---|---|
-| [`quranConnections.py`](quranConnections.py) | `THEMES`, the single tag vocabulary (138 themes) |
+| [`quranConnections.py`](quranConnections.py) | `THEMES`, the single tag vocabulary (140 themes) |
 | [`ayah_tags/`](ayah_tags/) | which themes each ayah carries, one file per surah |
 | [`tag_audit.py`](tag_audit.py) | validates every tag; tracks tagging progress |
 | [`TAGGING_PROGRESS.md`](TAGGING_PROGRESS.md) | tagging rules, changelog, per-surah status |

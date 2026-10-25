@@ -7,7 +7,7 @@ TAGS = {
     1: ["muqattaat"],
     2: ["story_zakariya", "rahmah"],
     3: ["story_zakariya", "dua"],
-    4: ["story_zakariya", "dua", "hope_raja"],
+    4: ["story_zakariya", "dua", "hope_raja", "success_failure"],
     5: ["story_zakariya", "dua", "family"],
     6: ["story_zakariya", "dua", "family"],
     7: ["story_zakariya", "story_yahya", "glad_tidings"],
@@ -53,7 +53,7 @@ TAGS = {
     45: ["story_ibrahim", "parents", "warnings"],
     46: ["story_ibrahim", "parents", "oppression"],
     47: ["story_ibrahim", "parents", "hilm", "dua"],
-    48: ["story_ibrahim", "dua", "wala_bara"],
+    48: ["story_ibrahim", "dua", "wala_bara", "success_failure"],
     49: ["story_ibrahim", "story_ishaq", "story_yaqub", "prophethood"],
     50: ["story_ibrahim", "rahmah"],
     # 51–58 · Musa, Harun, Ismail and Idris; the prophets fell weeping

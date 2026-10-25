@@ -24,8 +24,8 @@ TAGS = {
     16: ["nifaq", "amanah", "dawah"],
     17: ["wealth", "parenting", "jahannam"],
     18: ["akhirah", "nifaq", "sidq"],
-    19: ["shaytan", "dhikr", "nifaq"],
+    19: ["shaytan", "dhikr", "nifaq", "success_failure"],
     20: ["kufr", "warnings"],
-    21: ["qadr", "prophethood", "glad_tidings"],
-    22: ["wala_bara", "iman", "family", "jannah", "love_of_allah"],
+    21: ["qadr", "prophethood", "glad_tidings", "success_failure"],
+    22: ["wala_bara", "iman", "family", "jannah", "love_of_allah", "success_failure"],
 }

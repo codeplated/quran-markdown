@@ -15,10 +15,10 @@ TAGS = {
     # 9–19 · He has succeeded who purifies himself; you prefer this world
     9: ["dawah", "commands", "quran_recitation"],
     10: ["taqwa", "dhikr"],
-    11: ["kufr", "jahannam"],
+    11: ["kufr", "jahannam", "success_failure"],
     12: ["jahannam"],
     13: ["jahannam"],
-    14: ["tazkiyah", "taqwa", "glad_tidings"],
+    14: ["success_failure", "tazkiyah", "taqwa", "glad_tidings"],
     15: ["dhikr", "salah"],
     16: ["dunya", "kufr"],
     17: ["akhirah", "dunya"],

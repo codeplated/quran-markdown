@@ -17,7 +17,7 @@ TAGS = {
     # 11–14 · Shares of inheritance
     11: ["inheritance", "commands", "family"],
     12: ["inheritance", "commands", "marriage"],
-    13: ["inheritance", "jannah", "glad_tidings"],
+    13: ["inheritance", "jannah", "glad_tidings", "success_failure"],
     14: ["jahannam", "warnings", "inheritance"],
     # 15–18 · Immorality and the conditions of repentance
     15: ["criminal_law", "haya", "women"],
@@ -85,7 +85,7 @@ TAGS = {
     # 71–91 · Fighting for the oppressed; those who hang back
     71: ["o_believers", "conflict", "commands"],
     72: ["nifaq", "conflict"],
-    73: ["nifaq", "dunya"],
+    73: ["nifaq", "dunya", "success_failure"],
     74: ["conflict", "dunya", "akhirah", "glad_tidings"],
     75: ["conflict", "oppression", "dua", "social_justice"],
     76: ["conflict", "shaytan"],
@@ -136,7 +136,7 @@ TAGS = {
     116: ["shirk", "warnings", "hidayah"],
     117: ["shirk", "shaytan"],
     118: ["shaytan"],
-    119: ["shaytan", "wala_bara"],
+    119: ["shaytan", "wala_bara", "success_failure"],
     120: ["shaytan"],
     121: ["jahannam"],
     122: ["jannah", "iman", "glad_tidings"],

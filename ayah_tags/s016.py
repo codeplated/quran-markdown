@@ -120,7 +120,7 @@ TAGS = {
     106: ["kufr", "iman", "oppression"],
     107: ["dunya", "kufr", "hidayah"],
     108: ["kufr", "tazkiyah", "dunya"],
-    109: ["akhirah"],
+    109: ["success_failure", "akhirah"],
     110: ["hijrah", "sabr", "oppression", "conflict", "rahmah", "jihad"],
     111: ["akhirah", "adl"],
     # 112–119 · The ungrateful town; lawful and unlawful food
@@ -128,7 +128,7 @@ TAGS = {
     113: ["history_lessons", "kufr"],
     114: ["food_halal", "shukr", "commands"],
     115: ["food_halal", "prohibitions", "rahmah"],
-    116: ["food_halal", "sidq", "prohibitions"],
+    116: ["food_halal", "sidq", "prohibitions", "success_failure"],
     117: ["dunya", "warnings"],
     118: ["food_halal", "story_bani_israil", "adl"],
     119: ["tawbah", "rahmah"],

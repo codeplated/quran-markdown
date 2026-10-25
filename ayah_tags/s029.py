@@ -57,7 +57,7 @@ TAGS = {
     49: ["revelation", "knowledge", "quran_recitation"],
     50: ["miracles", "prophethood"],
     51: ["revelation", "rahmah"],
-    52: ["kufr", "tawakkul"],
+    52: ["kufr", "tawakkul", "success_failure"],
     53: ["warnings", "time"],
     54: ["jahannam"],
     55: ["jahannam"],

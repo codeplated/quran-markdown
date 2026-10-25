@@ -22,7 +22,7 @@ TAGS = {
     15: ["parents", "dua", "shukr", "family", "tawbah", "parenting"],
     16: ["jannah", "tawbah", "glad_tidings"],
     17: ["parents", "kufr", "resurrection", "family"],
-    18: ["jinn", "kufr", "history_lessons"],
+    18: ["jinn", "kufr", "history_lessons", "success_failure"],
     19: ["akhirah", "adl"],
     20: ["jahannam", "dunya", "kibr"],
     # 21–28 · Hud and 'Ad in al-Ahqaf: the cloud that was a punishment

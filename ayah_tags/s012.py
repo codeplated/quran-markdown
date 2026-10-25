@@ -18,7 +18,7 @@ TAGS = {
     11: ["story_yusuf", "story_yaqub", "amanah", "sidq"],
     12: ["story_yusuf", "story_yaqub", "sidq"],
     13: ["story_yusuf", "story_yaqub", "anxiety_fear", "grief_loss"],
-    14: ["story_yusuf", "sidq"],
+    14: ["story_yusuf", "sidq", "success_failure"],
     15: ["story_yusuf", "trial_test", "hope_raja"],
     16: ["story_yusuf", "sidq"],
     17: ["story_yusuf", "sidq"],
@@ -28,7 +28,7 @@ TAGS = {
     # 21–35 · In the house of al-'Aziz: temptation and chastity
     21: ["story_yusuf", "qadr", "knowledge"],
     22: ["story_yusuf", "knowledge", "ihsan"],
-    23: ["story_yusuf", "haya", "amanah", "tazkiyah"],
+    23: ["story_yusuf", "haya", "amanah", "tazkiyah", "success_failure"],
     24: ["story_yusuf", "haya", "tazkiyah", "ikhlas"],
     25: ["story_yusuf", "haya", "sidq"],
     26: ["story_yusuf", "sidq", "adl"],

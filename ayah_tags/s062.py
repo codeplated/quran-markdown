@@ -14,6 +14,6 @@ TAGS = {
     8: ["death_reminder", "akhirah", "knowledge"],
     # 9–11 · The Friday prayer and leaving trade
     9: ["o_believers", "salah", "dhikr", "trade", "commands"],
-    10: ["salah", "work_ethics", "dhikr", "rizq", "commands"],
+    10: ["salah", "work_ethics", "dhikr", "rizq", "commands", "success_failure"],
     11: ["dunya", "salah", "trade", "rizq"],
 }

@@ -13,7 +13,7 @@ TAGS = {
     7: ["wealth", "rizq", "hope_raja", "qadr"],
     # 8–12 · Towns that defied their Lord; seven heavens
     8: ["history_lessons", "warnings"],
-    9: ["history_lessons"],
+    9: ["history_lessons", "success_failure"],
     10: ["taqwa", "revelation", "warnings"],
     11: ["revelation", "story_muhammad", "hidayah", "jannah"],
     12: ["nature_signs", "knowledge", "qadr"],

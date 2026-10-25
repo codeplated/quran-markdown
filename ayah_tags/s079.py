@@ -15,7 +15,7 @@ TAGS = {
     9: ["akhirah"],
     10: ["resurrection", "kufr"],
     11: ["resurrection", "kufr"],
-    12: ["resurrection", "kufr"],
+    12: ["resurrection", "kufr", "success_failure"],
     13: ["resurrection", "akhirah"],
     14: ["resurrection", "akhirah"],
     # 15–26 · Musa and Pharaoh's 'I am your most exalted lord'

@@ -12,7 +12,7 @@ TAGS = {
     6: ["conflict", "qadr", "wealth"],
     7: ["social_justice", "orphans", "family", "wealth", "story_muhammad", "commands"],
     8: ["hijrah", "sahabah", "sidq", "social_justice"],
-    9: ["sahabah", "community", "ihsan", "social_justice", "wealth"],
+    9: ["sahabah", "community", "ihsan", "social_justice", "wealth", "success_failure"],
     10: ["dua", "community", "sahabah", "hasad", "rahmah"],
     # 11–17 · The hypocrites' empty promises
     11: ["nifaq", "ahl_al_kitab", "sidq"],
@@ -25,7 +25,7 @@ TAGS = {
     # 18–24 · Look to what you send ahead; the beautiful names of Allah
     18: ["o_believers", "taqwa", "akhirah", "tazkiyah", "commands"],
     19: ["dhikr", "tazkiyah", "warnings"],
-    20: ["jannah", "jahannam", "akhirah"],
+    20: ["jannah", "jahannam", "akhirah", "success_failure"],
     21: ["quran_recitation", "parables", "taqwa", "nature_signs"],
     22: ["tawheed", "asma_ul_husna", "knowledge", "rahmah"],
     23: ["tawheed", "asma_ul_husna", "shirk"],

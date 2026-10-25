@@ -52,7 +52,7 @@ TAGS = {
     43: ["sabr", "hilm"],
     # 44–53 · How Allah speaks to man; the straight path
     44: ["hidayah", "akhirah", "oppression"],
-    45: ["akhirah", "jahannam", "family"],
+    45: ["akhirah", "jahannam", "family", "success_failure"],
     46: ["hidayah", "wala_bara"],
     47: ["akhirah", "tawbah", "commands"],
     48: ["story_muhammad", "dawah", "shukr", "human_creation"],

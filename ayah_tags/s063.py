@@ -13,7 +13,7 @@ TAGS = {
     7: ["nifaq", "zakat", "rizq", "sahabah"],
     8: ["nifaq", "kibr", "hijrah", "iman"],
     # 9–11 · Do not let wealth and children divert you; spend before death
-    9: ["o_believers", "dhikr", "wealth", "parenting", "dunya", "prohibitions"],
+    9: ["o_believers", "dhikr", "wealth", "parenting", "dunya", "prohibitions", "success_failure"],
     10: ["zakat", "death_reminder", "tawbah", "commands"],
     11: ["death_reminder", "qadr"],
 }

@@ -8,7 +8,7 @@ TAGS = {
     2: ["story_muhammad", "rahmah", "hidayah"],
     3: ["treaty_hudaybiyah", "conflict"],
     4: ["anxiety_fear", "iman", "angels", "treaty_hudaybiyah"],
-    5: ["jannah", "women", "iman"],
+    5: ["jannah", "women", "iman", "success_failure"],
     6: ["nifaq", "shirk", "jahannam", "women"],
     7: ["angels", "qadr"],
     8: ["story_muhammad", "prophethood", "dawah"],
@@ -16,7 +16,7 @@ TAGS = {
     10: ["treaty_hudaybiyah", "amanah", "sahabah", "glad_tidings"],
     # 11–17 · The bedouins who stayed behind and their excuses
     11: ["nifaq", "sidq", "qadr", "treaty_hudaybiyah"],
-    12: ["nifaq", "treaty_hudaybiyah"],
+    12: ["nifaq", "treaty_hudaybiyah", "success_failure"],
     13: ["kufr", "jahannam", "iman"],
     14: ["tawheed", "rahmah", "qadr"],
     15: ["nifaq", "treaty_hudaybiyah", "hasad"],

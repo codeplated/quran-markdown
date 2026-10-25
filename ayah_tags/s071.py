@@ -26,7 +26,7 @@ TAGS = {
     19: ["story_nuh", "nature_signs"],
     20: ["story_nuh", "nature_signs"],
     # 21–28 · Their idols and Nuh's final dua
-    21: ["story_nuh", "dua", "wealth", "kufr"],
+    21: ["story_nuh", "dua", "wealth", "kufr", "success_failure"],
     22: ["story_nuh", "kufr", "leadership"],
     23: ["story_nuh", "shirk", "history_lessons"],
     24: ["story_nuh", "shirk", "dua", "hidayah"],

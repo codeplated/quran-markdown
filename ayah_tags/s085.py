@@ -14,7 +14,7 @@ TAGS = {
     8: ["oppression", "iman", "asma_ul_husna"],
     9: ["tawheed", "knowledge", "taqwa"],
     10: ["oppression", "tawbah", "jahannam", "women"],
-    11: ["jannah", "iman", "glad_tidings"],
+    11: ["jannah", "iman", "glad_tidings", "success_failure"],
     # 12–22 · The Forgiving, the Affectionate; an honoured Quran in a Preserved Slate
     12: ["warnings", "adl", "oppression"],
     13: ["resurrection", "qadr", "tawheed"],
