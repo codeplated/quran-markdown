@@ -174,6 +174,24 @@ def _ayaat(count: int) -> str:
     return f"{count} {'ayah' if count == 1 else 'ayaat'}"
 
 
+def _times(count: int) -> str:
+    return {1: "once", 2: "twice"}.get(count, f"{count} times")
+
+
+def _by_name(person: dict) -> str:
+    """
+    ", as Isa 25 times and al-Masih 11 times": how often each name is used,
+    for a figure the Quran calls by more than one (owner, 2026-10-25: Isa is
+    named 25 times, as Adam is, and 3:59 likens the two; counting al-Masih in
+    with him hid that). '' for a figure with one name.
+    """
+    counts = named.name_counts(person)
+    if len(counts) < 2:
+        return ""
+    parts = [f"{name} {_times(count)}" for name, count in counts]
+    return ", as " + ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
 def named_line(person: dict, named_refs: set) -> str:
     """
     The line over a person's ayaat that says which of them name the person.
@@ -186,13 +204,13 @@ def named_line(person: dict, named_refs: set) -> str:
     # The Arabic, because the English adds a name the Arabic leaves out:
     # "So Moses threw his staff" (7:107) is "فَأَلۡقَىٰ عَصَاهُ", "he threw".
     if named_count == total:
-        return (f"This ayah names {name} in the Arabic." if total == 1
-                else f"Every one of these ayaat names {name} in the Arabic.")
+        return (f"This ayah names {name} in the Arabic{_by_name(person)}." if total == 1
+                else f"Every one of these ayaat names {name} in the Arabic{_by_name(person)}.")
     if not named_count:
         return (f"This ayah does not name {name} in the Arabic." if total == 1
                 else f"None of these ayaat names {name} in the Arabic.")
     rest = total - named_count
-    return (f"**Named** in {_ayaat(named_count)}: the Arabic names {name}. "
+    return (f"**Named** in {_ayaat(named_count)}: the Arabic names {name}{_by_name(person)}. "
             f"**Not named** in {_ayaat(rest)}: the ayah is about {name}, but the "
             f"name is not in the Arabic (the English sometimes adds it).")
 

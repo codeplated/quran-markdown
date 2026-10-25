@@ -9,7 +9,10 @@ the name and the site can show either kind alone.
 
 `named_as` in `data/quran_personalities.json` holds the words the Quran uses
 for the name, spelt as the Madani text spells them with its harakat and marks
-taken off (`plain`): موسي, ابرهيم and ابرهم, هرون. A title the Quran gives in
+taken off (`plain`), grouped under the name they spell: {"Ibrahim": [ابراهيم,
+ابراهم]}. A figure with more than one name has a group for each, {"Isa":
+[عيسي], "al-Masih": [المسيح]}, and their page says how many times each is
+used (`name_counts`). A title the Quran gives in
 place of a name counts too (ذا النون, المسيح, امرات نوح). An empty list says
 the Quran never names them (Abu Bakr, Hawwa, Khidr).
 
@@ -87,16 +90,29 @@ def _words(surah: int, ayah: int) -> tuple:
     return tuple(plain(data.quran[str(surah)][ayah - 1]["text"]).split())
 
 
-def says(surah: int, ayah: int, forms) -> bool:
-    """The ayah's Arabic has one of `forms`, as a word or words of its own."""
+def times(surah: int, ayah: int, forms) -> int:
+    """How many times the ayah's Arabic says one of `forms`, as a word or
+    words of its own (al-Masih is twice in 5:72)."""
     words = _words(surah, ayah)
+    count = 0
     for form in forms:
         parts = form.split()
         for start in range(len(words) - len(parts) + 1):
             if all(_word_is(words[start + i], part, i == 0, i == len(parts) - 1)
                    for i, part in enumerate(parts)):
-                return True
-    return False
+                count += 1
+    return count
+
+
+def says(surah: int, ayah: int, forms) -> bool:
+    """The ayah's Arabic has one of `forms`, as a word or words of its own."""
+    return times(surah, ayah, forms) > 0
+
+
+def forms(person: dict) -> tuple:
+    """Every spelling of every name the person has."""
+    return tuple(form for spellings in person.get("named_as", {}).values()
+                 for form in spellings)
 
 
 @lru_cache(maxsize=None)
@@ -115,9 +131,20 @@ def _other_word(person: dict) -> set:
 
 def naming(person: dict) -> set:
     """Every (surah, ayah) in the Quran that says the person's name."""
-    return everywhere(tuple(person.get("named_as", []))) - _other_word(person)
+    return everywhere(forms(person)) - _other_word(person)
 
 
 def ayaat(person: dict, refs) -> set:
     """The (surah, ayah) pairs in `refs` that say the person's name."""
     return set(refs) & naming(person)
+
+
+def name_counts(person: dict) -> list:
+    """
+    Each of the person's names with how many times the Quran uses it, in the
+    order `named_as` gives them: [("Isa", 25), ("al-Masih", 11)]. These count
+    words, not ayaat: an ayah can say a name twice, or say two of them.
+    """
+    found = naming(person)
+    return [(name, sum(times(surah, ayah, spellings) for surah, ayah in found))
+            for name, spellings in person.get("named_as", {}).items()]

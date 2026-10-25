@@ -854,9 +854,27 @@ class NamedAyaat(unittest.TestCase):
             listed = {tuple(ref) for ref in person["mentioned_in"]}
             for ref in person.get("not_the_name", {}):
                 surah, ayah = (int(n) for n in ref.split(":"))
-                self.assertTrue(named.says(surah, ayah, person["named_as"]), f"{person['id']} {ref}")
+                self.assertTrue(named.says(surah, ayah, named.forms(person)), f"{person['id']} {ref}")
                 self.assertNotIn((surah, ayah), listed, f"{person['id']} {ref}")
                 self.assertNotIn((surah, ayah), personalities.references(person), ref)
+
+    def test_a_figure_with_two_names_says_how_often_each_is_used(self):
+        """Isa is named 25 times, as Adam is (3:59 likens them); al-Masih 11."""
+        isa = self.person("isa")
+        self.assertEqual(named.name_counts(isa), [("Isa", 25), ("al-Masih", 11)])
+        self.assertEqual(named.name_counts(self.person("adam")), [("Adam", 25)])
+        note = personalities.build(isa, data.personalities)
+        self.assertIn("**Named** in 31 ayaat: the Arabic names Isa, as Isa 25 times and "
+                      "al-Masih 11 times. ", note)
+        yunus = personalities.build(self.person("yunus"), data.personalities)
+        self.assertIn("as Yunus 4 times, Dhun-Nun once and Sahib al-Hut once.", yunus)
+
+    def test_spellings_of_one_name_are_not_two_names(self):
+        """ابراهيم and ابراهم are both Ibrahim: 69 times in 63 ayaat, no split."""
+        ibrahim = self.person("ibrahim")
+        self.assertEqual(named.name_counts(ibrahim), [("Ibrahim", 69)])
+        line = personalities.named_line(ibrahim, named.ayaat(ibrahim, personalities.references(ibrahim)))
+        self.assertTrue(line.startswith("**Named** in 63 ayaat: the Arabic names Ibrahim. "), line)
 
     def test_the_listing_counts_the_named_ayaat(self):
         line = personalities.index_line(self.person("musa"))
@@ -879,7 +897,7 @@ class NamedAyaat(unittest.TestCase):
         """A typo in `named_as` would quietly mark nothing."""
         for person in data.personalities:
             self.assertIn("named_as", person, person["id"])
-            for form in person["named_as"]:
+            for form in named.forms(person):
                 self.assertEqual(named.plain(form), form, person["id"])
                 self.assertTrue(
                     any(named.says(int(surah), verse["verse"], [form])
@@ -1084,7 +1102,7 @@ class PersonalitiesPage(unittest.TestCase):
 
     def test_a_figure_with_no_ayaat_listed_has_no_count(self):
         # None is listed now; a made-up one stands in.
-        silent = dict(data.personalities[0], id="silent", mentioned_in=[], named_as=[], story=None)
+        silent = dict(data.personalities[0], id="silent", mentioned_in=[], named_as={}, story=None)
         self.assertNotIn('class="count"', personalities.index_line(silent))
 
     def test_the_two_notes_on_paths_follow_the_lists(self):

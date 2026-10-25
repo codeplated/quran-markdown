@@ -376,11 +376,17 @@ The Personalities page's number is the named ayaat (`named_count`); a note
 lists all of `references`.
 
 **named_as:** the words the Quran uses for the figure's name, spelt as the
-Madani text spells them without harakat, marks or hamza (`named.plain`):
-`موسي`, `ابرهيم` and `ابرهم`, `ذا النون`. An ayah in `mentioned_in` whose
-Arabic has one of them, with an attached و ف ب ل ك or يا, is marked "Named" on
-the note (`tadabbur/named.py`). `[]` means the Quran never names them. A test
-fails on a form that is not plain or occurs nowhere in the Quran.
+Madani text spells them without harakat or hamza, the dagger alif kept as an
+alif (`named.plain`), grouped under the name they spell: `{"Ibrahim":
+["ابراهيم", "ابراهم"]}`. An ayah whose Arabic has one of them, with an
+attached و ف ب ل ك or a written يَٰ, is marked "Named" on the note
+(`tadabbur/named.py`). `{}` means the Quran never names them. A figure the
+Quran calls by more than one name has a group for each (Isa and al-Masih;
+Yunus, Dhun-Nun and Sahib al-Hut; Muhammad and Ahmad; Ilyas and Il-Yasin;
+Harut and Marut; the people, family and brothers of Lut), and the line over
+their ayaat says how often each is used: "as Isa 25 times and al-Masih 11
+times" (owner, 2026-10-25). Two spellings of one name stay in one group. A
+test fails on a form that is not plain or occurs nowhere in the Quran.
 
 **Tags:** `THEMES` keys only, including the figure's `story_*` tag.
 Path and type are fields, not tags.
