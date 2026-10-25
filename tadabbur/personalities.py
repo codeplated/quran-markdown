@@ -102,9 +102,27 @@ def note_name(person: dict) -> str:
     return f"{person['name_english']} — {person['name_arabic']}"
 
 
+def references(person: dict) -> list:
+    """
+    Every ayah the note lists under "Mentioned in Quran", once each, in Quran
+    order: those in `mentioned_in`, every ayah in the Quran that says the
+    person's name (named.py), and every ayah tagged with their own story
+    (`story`, e.g. story_nuh), which is where most of the ayaat that do not
+    name them come from: Surah Nuh, "O Prophet". None is left out; the site's
+    switch shows the named ones or the rest.
+    """
+    refs = {(surah, ayah) for surah, ayah in person.get("mentioned_in", [])}
+    if not person.get("name_is_common_word"):
+        refs |= named.everywhere(tuple(person.get("named_as", [])))
+    story = person.get("story")
+    if story:
+        refs |= {ref for ref, tags in connections.AYAH_TAGS.items() if story in tags}
+    return sorted(refs)
+
+
 def ayah_count(person: dict) -> int:
     """How many ayaat the note lists under "Mentioned in Quran", each once."""
-    return len(ayah_list.unique(person.get("mentioned_in", [])))
+    return len(references(person))
 
 
 def listing_order(everyone: list) -> dict:
@@ -147,7 +165,7 @@ def named_line(person: dict, named_refs: set) -> str:
     With scripts off and in Obsidian it explains the "Named" marks; on the
     site it is the key under the switch that shows either kind alone.
     """
-    total = len(ayah_list.unique(person.get("mentioned_in", [])))
+    total = ayah_count(person)
     named_count = len(named_refs)
     name = short_name(person)
     # The Arabic, because the English adds a name the Arabic leaves out:
@@ -171,10 +189,10 @@ def build(person: dict, everyone: list) -> str:
 
     # Every ayah is marked "Named" only where some are and some are not;
     # where all of them name the person, the line over them says so once.
-    named_refs = named.ayaat(person)
-    total = len(ayah_list.unique(person.get("mentioned_in", [])))
-    marked = named_refs if 0 < len(named_refs) < total else frozenset()
-    ayaat = ayah_list.by_surah(person.get("mentioned_in", []), marked)
+    refs = references(person)
+    named_refs = named.ayaat(person, refs)
+    marked = named_refs if 0 < len(named_refs) < len(refs) else frozenset()
+    ayaat = ayah_list.by_surah(refs, marked)
     ayaat = (f"{named_line(person, named_refs)}\n\n{ayaat}" if ayaat
              else "_No specific ayaat recorded._")
 
@@ -260,7 +278,7 @@ def summary(person: dict) -> str:
         person.get("era", ""),
     ]
     if ayah_count(person):
-        facts.append(f"[[#Mentioned in Quran|{ayah_list.count_line(person['mentioned_in'])}]]")
+        facts.append(f"[[#Mentioned in Quran|{ayah_list.count_line(references(person))}]]")
 
     lines = [" · ".join(fact for fact in facts if fact)]
 

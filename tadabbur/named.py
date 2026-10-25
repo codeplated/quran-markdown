@@ -11,12 +11,17 @@ the name and the site can show either kind alone.
 for the name, spelt as the Madani text spells them with its harakat and marks
 taken off (`plain`): موسي, ابرهيم and ابرهم, هرون. A title the Quran gives in
 place of a name counts too (ذا النون, المسيح, امرات نوح). An empty list says
-the Quran never names them (Abu Bakr, Hawwa, Khidr). Only ayaat already in
-`mentioned_in` are tested, so a word that also means something else (قرون is
-Qarun and "generations") cannot bring in an ayah that is not about them.
+the Quran never names them (Abu Bakr, Hawwa, Khidr).
+
+`everywhere` finds every ayah in the Quran that says the name, so a person's
+page lists all of them (personalities.references), "children of Adam" and
+"Isa son of Maryam" included. Where a word of the name is also an ordinary
+word (صالح "righteous", ملك "king", قرون "generations"), the person is marked
+`name_is_common_word` and only the ayaat already on their page are tested.
 """
 
 import unicodedata
+from functools import lru_cache
 
 from tadabbur import data
 
@@ -62,9 +67,14 @@ def _word_is(word: str, form: str, first: bool, last: bool) -> bool:
     return False
 
 
-def says(surah: int, ayah: int, forms: list) -> bool:
+@lru_cache(maxsize=None)
+def _words(surah: int, ayah: int) -> tuple:
+    return tuple(plain(data.quran[str(surah)][ayah - 1]["text"]).split())
+
+
+def says(surah: int, ayah: int, forms) -> bool:
     """The ayah's Arabic has one of `forms`, as a word or words of its own."""
-    words = plain(data.quran[str(surah)][ayah - 1]["text"]).split()
+    words = _words(surah, ayah)
     for form in forms:
         parts = form.split()
         for start in range(len(words) - len(parts) + 1):
@@ -74,8 +84,17 @@ def says(surah: int, ayah: int, forms: list) -> bool:
     return False
 
 
-def ayaat(person: dict) -> set:
-    """The (surah, ayah) pairs in the person's list that say their name."""
+@lru_cache(maxsize=None)
+def everywhere(forms: tuple) -> frozenset:
+    """Every (surah, ayah) in the Quran that says one of `forms`."""
+    if not forms:
+        return frozenset()
+    return frozenset({(int(surah), verse["verse"]) for surah, verses in data.quran.items()
+            for verse in verses if says(int(surah), verse["verse"], forms)})
+
+
+def ayaat(person: dict, refs) -> set:
+    """The (surah, ayah) pairs in `refs` that say the person's name."""
     forms = person.get("named_as", [])
-    return {(surah, ayah) for surah, ayah in person.get("mentioned_in", [])
+    return {(surah, ayah) for surah, ayah in refs
             if forms and says(surah, ayah, forms)}

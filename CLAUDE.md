@@ -353,7 +353,18 @@ run `python tag_audit.py` (`--write` refreshes the progress table,
 ### `data/quran_personalities.json`
 Fields: `id`, `name_arabic`, `name_english`, `name_urdu`, `also_known_as`,
 `type`, `path`, `path_reason`, `era`, `mentioned_in`, `named_as`,
-`story_summary`, `urdu_summary`, `lessons`, `connections`, `tags`
+`name_is_common_word` (optional), `story`, `story_summary`, `urdu_summary`,
+`lessons`, `connections`, `tags`
+
+**A person's ayaat** (`personalities.references`) are `mentioned_in`, plus
+every ayah in the Quran that says the name (`named_as`), plus every ayah
+tagged with the person's own `story` theme (story_nuh; `null` for those
+without one). None is left out (owner, 2026-10-25: "Children of Adam" is about
+Adam in a way, "Isa son of Maryam" about both); the site's switch shows the
+named ones or the rest. `name_is_common_word: true` turns the whole-Quran
+search off where a word of the name is also an ordinary word (صالح
+"righteous", ملك "king", قرون "generations", يحيي "gives life"); add such a
+person's other named ayaat to `mentioned_in` by hand.
 
 **named_as:** the words the Quran uses for the figure's name, spelt as the
 Madani text spells them without harakat, marks or hamza (`named.plain`):

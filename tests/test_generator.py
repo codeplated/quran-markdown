@@ -745,7 +745,7 @@ class ProfileNotes(unittest.TestCase):
         self.assertIn("\ncssclasses: [profile]\n", note)
         self.assertIn("\n# Adam — آدَم\n\nآدم علیہ السلام\n\n> [[Personalities/index#Prophets and "
                       "Messengers|Prophet / Messenger]] · Straight Path · ", note)
-        self.assertIn(f"[[#Mentioned in Quran|{len(adam['mentioned_in'])} ayaat in ", note)
+        self.assertIn(f"[[#Mentioned in Quran|{len(personalities.references(adam))} ayaat in ", note)
         self.assertIn("> **Themes:** [[tags/story_adam|" + connections.THEMES["story_adam"][1] + "]]", note)
         self.assertEqual(len(re.findall(r"(?m)^# ", note)), 1)
         self.assertNotRegex(note, r"(?m)^#{4,} ")
@@ -755,7 +755,7 @@ class ProfileNotes(unittest.TestCase):
         musa = next(p for p in data.personalities if p["id"] == "musa")
         note = personalities.build(musa, data.personalities)
         ayaat = note[note.index("## Mentioned in Quran"):]
-        refs = ayah_list.unique(musa["mentioned_in"])
+        refs = personalities.references(musa)
         headings = re.findall(r'(?m)^### <span class="num">(\d+)</span> ', ayaat)
         self.assertEqual([int(n) for n in headings], sorted({s for s, _ in refs}))
         lines = re.findall(r'(?m)^- \[\[(\d+)_(\d+)\|\1:\2\]\] '
@@ -785,7 +785,7 @@ class ProfileNotes(unittest.TestCase):
             summary = personalities.summary(person)
             if not person.get("also_known_as"):
                 self.assertNotIn("Also known as", summary)
-            if not person.get("mentioned_in"):
+            if not personalities.references(person):
                 self.assertNotIn("Mentioned in Quran", summary)
 
     def test_a_type_link_lands_on_a_heading_the_page_has(self):
@@ -851,24 +851,46 @@ class NamedAyaat(unittest.TestCase):
         self.assertFalse(named.says(2, 51, ["عاد"]))
 
     def test_musa_is_named_in_some_of_his_ayaat(self):
-        refs = named.ayaat(self.person("musa"))
+        musa = self.person("musa")
+        refs = named.ayaat(musa, personalities.references(musa))
         self.assertIn((20, 11), refs)
         self.assertNotIn((20, 12), refs)  # "Indeed, I am your Lord": no name
-        self.assertEqual(len(refs), 123)
+        self.assertEqual(len(refs), 131)  # every ayah in the Quran that names him
+
+    def test_no_reference_is_left_out(self):
+        """Every ayah that says the name, and every ayah of the person's story."""
+        nuh, adam, maryam = self.person("nuh"), self.person("adam"), self.person("maryam")
+        self.assertIn((71, 21), personalities.references(nuh))  # "Noah said": not in mentioned_in
+        self.assertIn((71, 2), personalities.references(nuh))   # story_nuh, no name
+        self.assertIn((7, 27), personalities.references(adam))  # "O children of Adam"
+        self.assertIn((61, 6), personalities.references(maryam))  # "Jesus, the son of Mary"
+        muhammad = self.person("muhammad")
+        self.assertGreater(len(personalities.references(muhammad)), 200)  # story_muhammad
+
+    def test_a_common_word_is_not_taken_for_the_name(self):
+        """ملك is Malik and "king"; only the ayaat on Malik's page are tested."""
+        malik = self.person("malik")
+        self.assertEqual(personalities.references(malik), [(43, 77)])
+
+    def test_every_story_is_a_theme(self):
+        for person in data.personalities:
+            if person.get("story"):
+                self.assertIn(person["story"], connections.THEMES, person["id"])
 
     def test_the_note_marks_each_named_ayah_and_says_how_many(self):
         musa = self.person("musa")
         note = personalities.build(musa, data.personalities)
         ayaat = note[note.index("## Mentioned in Quran"):]
         marked = re.findall(r'(?m)^- \[\[(\d+)_(\d+)\|[^]]+\]\] <span class="named">', ayaat)
-        self.assertEqual({(int(s), int(a)) for s, a in marked}, named.ayaat(musa))
-        self.assertIn("**Named** in 123 ayaat: the Arabic names Musa. "
-                      "**Not named** in 244 ayaat: the ayah is about Musa, but the name is "
+        self.assertEqual({(int(s), int(a)) for s, a in marked},
+                         named.ayaat(musa, personalities.references(musa)))
+        self.assertIn("**Named** in 131 ayaat: the Arabic names Musa. "
+                      "**Not named** in 311 ayaat: the ayah is about Musa, but the name is "
                       "not in the Arabic (the English sometimes adds it).", ayaat)
 
     def test_no_marks_where_all_or_none_are_named(self):
         """The line says it once; a mark on every ayah, or on none, tells nothing."""
-        for person_id, line in (("ishaq", "Every one of these ayaat names Ishaq in the Arabic."),
+        for person_id, line in (("jalut", "Every one of these ayaat names Jalut in the Arabic."),
                                 ("abu_bakr", "None of these ayaat names Abu Bakr As-Siddiq in the Arabic.")):
             note = personalities.build(self.person(person_id), data.personalities)
             self.assertIn(line, note)
@@ -1002,7 +1024,7 @@ class PersonalitiesPage(unittest.TestCase):
         self.assertEqual(ranks, {"1": "Straight Path", "2": "Mixed Path", "3": "Deviated Path"})
 
     def test_a_figure_with_no_ayaat_listed_has_no_count(self):
-        silent = next(p for p in data.personalities if not p.get("mentioned_in"))
+        silent = next(p for p in data.personalities if not personalities.references(p))
         self.assertNotIn('class="count"', personalities.index_line(silent))
 
     def test_the_two_notes_on_paths_follow_the_lists(self):
