@@ -9,7 +9,9 @@ it said. A heading per surah lets the site build an index of the surahs beside
 the ayaat, as it does on a theme's page.
 
 The parts are marked as the site expects them: the surah's number and its
-count each in their own span, the translation in `<span lang="en">`.
+count each in their own span, the translation in `<span lang="en">`. On a
+person's note an ayah that says their name carries `<span class="named">`
+after its reference (see named.py).
 """
 
 import config
@@ -30,11 +32,16 @@ def count_line(refs) -> str:
             f"{surahs} {'surah' if surahs == 1 else 'surahs'}")
 
 
-def _ayah(surah: data.Surah, ayah: int) -> str:
-    """One ayah: its reference as a link to its page, the English, then its themes."""
+NAMED = '<span class="named">Named</span>'
+
+
+def _ayah(surah: data.Surah, ayah: int, named: bool = False) -> str:
+    """One ayah: its reference as a link to its page, "Named" if it says the
+    person's name, the English, then its themes."""
     english = data.english[str(surah.number)][ayah - 1]["text"]
     line = (f"- [[{surah.note_name(ayah)}|{surah.number}:{ayah}]] "
-            f'<span lang="en">{english}</span>')
+            + (f"{NAMED} " if named else "")
+            + f'<span lang="en">{english}</span>')
     themes = notes.theme_links(connections.get_ayah_themes(surah.number, ayah),
                                connections.THEMES, config.THEMES_DIR)
     if themes:
@@ -49,14 +56,16 @@ def _heading(surah: data.Surah, count: int) -> str:
             + notes.index_count(count, "ayah", "ayaat"))
 
 
-def by_surah(refs) -> str:
-    """Every ayah in `refs` under a heading for its surah, or '' if there are none."""
+def by_surah(refs, named=frozenset()) -> str:
+    """Every ayah in `refs` under a heading for its surah, or '' if there are
+    none; those in `named` are marked as saying the person's name."""
     groups = {}
     for surah, ayah in unique(refs):
         groups.setdefault(surah, []).append(ayah)
 
     return "\n\n".join(
         _heading(data.SURAHS[number], len(ayaat)) + "\n\n"
-        + "\n".join(_ayah(data.SURAHS[number], ayah) for ayah in ayaat)
+        + "\n".join(_ayah(data.SURAHS[number], ayah, (number, ayah) in named)
+                    for ayah in ayaat)
         for number, ayaat in groups.items()
     )

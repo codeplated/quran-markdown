@@ -18,7 +18,7 @@ from pathlib import Path
 import config
 import quranConnections as connections
 from tadabbur import (asma_notes, assets, audio, ayah_list, ayah_notes, data, explore,
-                      layout, mushaf, notes, personalities, surah_index, themes)
+                      layout, mushaf, named, notes, personalities, surah_index, themes)
 
 
 class GlobalAyahNumbering(unittest.TestCase):
@@ -758,7 +758,8 @@ class ProfileNotes(unittest.TestCase):
         refs = ayah_list.unique(musa["mentioned_in"])
         headings = re.findall(r'(?m)^### <span class="num">(\d+)</span> ', ayaat)
         self.assertEqual([int(n) for n in headings], sorted({s for s, _ in refs}))
-        lines = re.findall(r'(?m)^- \[\[(\d+)_(\d+)\|\1:\2\]\] <span lang="en">(.+)</span>$', ayaat)
+        lines = re.findall(r'(?m)^- \[\[(\d+)_(\d+)\|\1:\2\]\] '
+                           r'(?:<span class="named">Named</span> )?<span lang="en">(.+)</span>$', ayaat)
         self.assertEqual([(int(s), int(a)) for s, a, _ in lines], refs)
         surah, ayah = refs[0]
         self.assertEqual(lines[0][2], data.english[str(surah)][ayah - 1]["text"])
@@ -814,6 +815,68 @@ class ProfileNotes(unittest.TestCase):
             target = re.search(r"\[\[Asma Ul Husna/index#([^|]+)\|",
                                asma_notes.build(name, data.asma_ul_husna))
             self.assertIn(f"\n## {target.group(1)}\n", page)
+
+
+class NamedAyaat(unittest.TestCase):
+    """Which of a person's ayaat say their name (named.py)."""
+
+    def person(self, person_id):
+        return next(p for p in data.personalities if p["id"] == person_id)
+
+    def test_plain_takes_off_harakat_marks_and_hamza(self):
+        self.assertEqual(named.plain("يَٰمُوسَىٰٓ"), "يموسي")
+        self.assertEqual(named.plain("إِبۡرَٰهِـۧمَ"), "ابرهم")
+        self.assertEqual(named.plain("ءَادَمَ"), "ادم")
+
+    def test_every_form_is_plain_and_is_in_the_quran(self):
+        """A typo in `named_as` would quietly mark nothing."""
+        for person in data.personalities:
+            self.assertIn("named_as", person, person["id"])
+            for form in person["named_as"]:
+                self.assertEqual(named.plain(form), form, person["id"])
+                self.assertTrue(
+                    any(named.says(int(surah), verse["verse"], [form])
+                        for surah, verses in data.quran.items() for verse in verses),
+                    f"{person['id']}: {form}")
+
+    def test_a_name_with_what_joins_it(self):
+        self.assertTrue(named.says(20, 11, ["موسي"]))       # يَٰمُوسَىٰٓ
+        self.assertTrue(named.says(7, 59, ["نوح"]))         # نُوحًا
+        self.assertTrue(named.says(21, 87, ["ذا النون"]))   # وَذَا ٱلنُّونِ
+        self.assertTrue(named.says(5, 111, ["الحوارين"]))   # ٱلۡحَوَارِيِّـۧنَ
+
+    def test_a_word_that_holds_the_name_is_not_the_name(self):
+        """نُوحِيهِ (We reveal it) has نوح in it; بَعۡد (after) has عد."""
+        self.assertFalse(named.says(12, 102, ["نوح"]))
+        self.assertFalse(named.says(2, 51, ["عاد"]))
+
+    def test_musa_is_named_in_some_of_his_ayaat(self):
+        refs = named.ayaat(self.person("musa"))
+        self.assertIn((20, 11), refs)
+        self.assertNotIn((20, 12), refs)  # "Indeed, I am your Lord": no name
+        self.assertEqual(len(refs), 123)
+
+    def test_the_note_marks_each_named_ayah_and_says_how_many(self):
+        musa = self.person("musa")
+        note = personalities.build(musa, data.personalities)
+        ayaat = note[note.index("## Mentioned in Quran"):]
+        marked = re.findall(r'(?m)^- \[\[(\d+)_(\d+)\|[^]]+\]\] <span class="named">', ayaat)
+        self.assertEqual({(int(s), int(a)) for s, a in marked}, named.ayaat(musa))
+        self.assertIn("**Named** in 123 ayaat: the Arabic names Musa. "
+                      "**Not named** in 244 ayaat: the ayah is about Musa, but the name is "
+                      "not in the Arabic (the English sometimes adds it).", ayaat)
+
+    def test_no_marks_where_all_or_none_are_named(self):
+        """The line says it once; a mark on every ayah, or on none, tells nothing."""
+        for person_id, line in (("ishaq", "Every one of these ayaat names Ishaq in the Arabic."),
+                                ("abu_bakr", "None of these ayaat names Abu Bakr As-Siddiq in the Arabic.")):
+            note = personalities.build(self.person(person_id), data.personalities)
+            self.assertIn(line, note)
+            self.assertNotIn('class="named"', note)
+
+    def test_a_person_without_ayaat_has_no_line(self):
+        note = personalities.build(self.person("sumayyah"), data.personalities)
+        self.assertNotIn("names", note[note.index("## Mentioned in Quran"):])
 
 
 class RenamedNoteKeepsPersonalSection(unittest.TestCase):

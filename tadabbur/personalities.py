@@ -17,7 +17,7 @@ import json
 
 import config
 import quranConnections as connections
-from tadabbur import ayah_list, data, notes
+from tadabbur import ayah_list, data, named, notes
 
 # The class that says which listing this is; notes.INDEX_PAGE_CLASS says it is
 # one. The site's styling and script look for both.
@@ -126,13 +126,57 @@ def _by_id(person_id: str, everyone: list) -> str:
     return f"[[{note_name(match)}]]" if match else f"[[{person_id}]]"
 
 
+def short_name(person: dict) -> str:
+    """The name as a sentence says it: "Musa", not "Musa (Moses)"; "the
+    Hypocrites" and "the wife of Nuh" after the first word."""
+    name = person["name_english"].split(" (")[0]
+    if name.startswith("The "):
+        return "the" + name[3:]
+    if name.split()[0] in ("Wife", "Son", "Sons", "Brothers", "People"):
+        return "the " + name[0].lower() + name[1:]
+    return name
+
+
+def _ayaat(count: int) -> str:
+    return f"{count} {'ayah' if count == 1 else 'ayaat'}"
+
+
+def named_line(person: dict, named_refs: set) -> str:
+    """
+    The line over a person's ayaat that says which of them name the person.
+    With scripts off and in Obsidian it explains the "Named" marks; on the
+    site it is the key under the switch that shows either kind alone.
+    """
+    total = len(ayah_list.unique(person.get("mentioned_in", [])))
+    named_count = len(named_refs)
+    name = short_name(person)
+    # The Arabic, because the English adds a name the Arabic leaves out:
+    # "So Moses threw his staff" (7:107) is "فَأَلۡقَىٰ عَصَاهُ", "he threw".
+    if named_count == total:
+        return (f"This ayah names {name} in the Arabic." if total == 1
+                else f"Every one of these ayaat names {name} in the Arabic.")
+    if not named_count:
+        return (f"This ayah does not name {name} in the Arabic." if total == 1
+                else f"None of these ayaat names {name} in the Arabic.")
+    rest = total - named_count
+    return (f"**Named** in {_ayaat(named_count)}: the Arabic names {name}. "
+            f"**Not named** in {_ayaat(rest)}: the ayah is about {name}, but the "
+            f"name is not in the Arabic (the English sometimes adds it).")
+
+
 def build(person: dict, everyone: list) -> str:
     """Frontmatter plus the script-owned block for one personality."""
     path_en, path_ur = path_meta(person)
     type_en, _ = type_meta(person)
 
-    ayaat = ayah_list.by_surah(person.get("mentioned_in", [])) \
-        or "_No specific ayaat recorded._"
+    # Every ayah is marked "Named" only where some are and some are not;
+    # where all of them name the person, the line over them says so once.
+    named_refs = named.ayaat(person)
+    total = len(ayah_list.unique(person.get("mentioned_in", [])))
+    marked = named_refs if 0 < len(named_refs) < total else frozenset()
+    ayaat = ayah_list.by_surah(person.get("mentioned_in", []), marked)
+    ayaat = (f"{named_line(person, named_refs)}\n\n{ayaat}" if ayaat
+             else "_No specific ayaat recorded._")
 
     connections = "\n".join(
         f"- {_by_id(person_id, everyone)}"

@@ -352,8 +352,15 @@ run `python tag_audit.py` (`--write` refreshes the progress table,
 
 ### `data/quran_personalities.json`
 Fields: `id`, `name_arabic`, `name_english`, `name_urdu`, `also_known_as`,
-`type`, `path`, `path_reason`, `era`, `mentioned_in`, `story_summary`,
-`urdu_summary`, `lessons`, `connections`, `tags`
+`type`, `path`, `path_reason`, `era`, `mentioned_in`, `named_as`,
+`story_summary`, `urdu_summary`, `lessons`, `connections`, `tags`
+
+**named_as:** the words the Quran uses for the figure's name, spelt as the
+Madani text spells them without harakat, marks or hamza (`named.plain`):
+`موسي`, `ابرهيم` and `ابرهم`, `ذا النون`. An ayah in `mentioned_in` whose
+Arabic has one of them, with an attached و ف ب ل ك or يا, is marked "Named" on
+the note (`tadabbur/named.py`). `[]` means the Quran never names them. A test
+fails on a form that is not plain or occurs nowhere in the Quran.
 
 **Tags:** `THEMES` keys only, including the figure's `story_*` tag.
 Path and type are fields, not tags.
