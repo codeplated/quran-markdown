@@ -211,6 +211,18 @@ def index_count(number: int, one: str, many: str) -> str:
     return f'<span class="count">{number:,} <span class="unit">{unit}</span></span>'
 
 
+def named_counts(named: int, rest: int) -> str:
+    """
+    A figure's two numbers, named/not named: the ayaat whose Arabic says the
+    name, then those about it that do not (131/311). The site sets them as
+    one number pair, slashes in line down a list; with styles off and in
+    Obsidian each keeps its word: "131 named / 311 not named".
+    """
+    return (f'<span class="counts"><span class="count">{named:,} <span class="unit">named</span></span> '
+            f'<span class="sep">/</span> '
+            f'<span class="count not-named">{rest:,} <span class="unit">not named</span></span></span>')
+
+
 def theme_links(tags: list, themes: dict, folder: str) -> str:
     """A note's tags as links to their themes, by name: 'Tawheed · Sabr'."""
     return " · ".join(

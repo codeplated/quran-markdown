@@ -23,9 +23,19 @@ from tadabbur import ayah_list, data, named, notes
 # one. The site's styling and script look for both.
 INDEX_CLASS = "people-index"
 
-COUNTS_NOTE = ("The two numbers beside a name count its ayaat: **Named**, those "
-               "whose Arabic says the name, and **Not named**, those about it "
-               "that do not. Its page lists both, with a switch between them.")
+def counts_key(everyone: list) -> str:
+    """
+    What a figure's two numbers mean, said once, at the top of the page, with
+    the first figure's own pair as the example: "Musa's 131/311 is 131 ayaat
+    whose Arabic says the name and 311 about Musa without it."
+    """
+    first = max(everyone, key=named_count)
+    named_ayaat = named_count(first)
+    rest = ayah_count(first) - named_ayaat
+    name = short_name(first)
+    return (f"The numbers beside a name count those ayaat, named/not named: "
+            f"{name}'s {named_ayaat}/{rest} is {named_ayaat} ayaat whose Arabic "
+            f"says the name and {rest} about {name} without it.")
 
 PATH_META = {
     "straight": ("Straight Path", "صراط مستقیم"),
@@ -347,9 +357,7 @@ def index_line(person: dict) -> str:
     return " ".join(part for part in (
         f"- [[{note_name(person)}|{person['name_english']}]]",
         f'<span lang="ar">{person["name_arabic"]}</span>',
-        (f'<span class="count">{named_ayaat:,} <span class="unit">named</span></span> '
-         f'<span class="count not-named">{total - named_ayaat:,} <span class="unit">not named</span></span>')
-        if total else "",
+        notes.named_counts(named_ayaat, total - named_ayaat) if total else "",
         f"<small>{details}</small>",
     ) if part)
 
@@ -374,9 +382,8 @@ def _write_master_index(everyone: list, folder) -> None:
                            "cssclasses": notes.index_classes(INDEX_CLASS)}),
         f"The {len(everyone)} prophets, angels, companions, groups and other "
         "figures the Quran speaks about. Open one for its story, its lessons "
-        "and the ayaat that mention it.\n\n",
-        index_body(everyone) + "\n\n",
-        COUNTS_NOTE + "\n",
+        f"and the ayaat that mention it. {counts_key(everyone)}\n\n",
+        index_body(everyone) + "\n",
     ]
     for key, name in PATH_NAMES.items():
         if key in PATH_NOTES:

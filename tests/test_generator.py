@@ -354,7 +354,7 @@ class HomeAndSectionPages(unittest.TestCase):
         cards = re.split(r"^(?=- \[\[)", self.home, flags=re.MULTILINE)[1:]
         self.assertEqual(len(cards), 4)
         for card in cards:
-            entries = re.findall(r"^    - \[\[[^|\]]+\|[^\]]+\]\] <span class=\"count\">",
+            entries = re.findall(r"^    - \[\[[^|\]]+\|[^\]]+\]\] <span class=\"counts?\">",
                                  card, re.MULTILINE)
             self.assertEqual(len(entries), 3, card)
 
@@ -370,9 +370,7 @@ class HomeAndSectionPages(unittest.TestCase):
             person = people[key]
             named = personalities.named_count(person)
             self.assertIn(f"[[{personalities.note_name(person)}|{person['name_english']}]] "
-                          f'<span class="count">{named:,} <span class="unit">named</span></span> '
-                          f'<span class="count not-named">{personalities.ayah_count(person) - named:,} '
-                          '<span class="unit">not named</span></span>',
+                          + notes.named_counts(named, personalities.ayah_count(person) - named),
                           self.home)
         names = {name["transliteration"]: name for name in data.asma_ul_husna}
         for key in explore.NAME_EXAMPLES:
@@ -862,11 +860,20 @@ class NamedAyaat(unittest.TestCase):
 
     def test_the_listing_counts_the_named_ayaat(self):
         line = personalities.index_line(self.person("musa"))
+        self.assertIn(notes.named_counts(131, 311), line)
         self.assertIn('<span class="count">131 <span class="unit">named</span></span> '
+                      '<span class="sep">/</span> '
                       '<span class="count not-named">311 <span class="unit">not named</span></span>', line)
         # Never named: 0 named, and the ayaat about him
-        self.assertIn('<span class="count">0 <span class="unit">named</span>',
-                      personalities.index_line(self.person("abu_bakr")))
+        self.assertIn(notes.named_counts(0, 6), personalities.index_line(self.person("abu_bakr")))
+
+    def test_the_page_says_what_the_pair_means_before_the_list(self):
+        page = personalities.index_body(data.personalities)
+        key = personalities.counts_key(data.personalities)
+        self.assertEqual(key, "The numbers beside a name count those ayaat, named/not named: "
+                              "Musa's 131/311 is 131 ayaat whose Arabic says the name and "
+                              "311 about Musa without it.")
+        self.assertNotIn(key, page)
 
     def test_every_form_is_plain_and_is_in_the_quran(self):
         """A typo in `named_as` would quietly mark nothing."""
@@ -1056,8 +1063,9 @@ class PersonalitiesPage(unittest.TestCase):
         adam = next(p for p in data.personalities if p["id"] == "adam")
         self.assertRegex(personalities.index_line(adam),
                          r'^- \[\[Adam — [^|]+\|Adam\]\] <span lang="ar">[^<]+</span> '
-                         r'<span class="count">\d+ <span class="unit">named</span></span> '
-                         r'<span class="count not-named">\d+ <span class="unit">not named</span></span> '
+                         r'<span class="counts"><span class="count">\d+ <span class="unit">named</span></span> '
+                         r'<span class="sep">/</span> '
+                         r'<span class="count not-named">\d+ <span class="unit">not named</span></span></span> '
                          r'<small><span class="path" data-rank="1">Straight Path</span> · '
                          r'Beginning of humanity · <span lang="ur">[^<]+</span></small>$')
 
