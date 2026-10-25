@@ -152,12 +152,22 @@ def _quran_examples() -> list:
 
 
 def _person_examples() -> list:
+    """
+    Each figure with two numbers, as their page's switch has them: the ayaat
+    that name them, then those about them that do not (owner, 2026-10-25). The
+    site sets the two in columns under one heading, Named and Not named; with
+    styles off each number keeps its words.
+    """
     by_id = {person["id"]: person for person in data.personalities}
-    return [
-        _example(personalities.note_name(by_id[key]), by_id[key]["name_english"],
-                 notes.index_count(personalities.ayah_count(by_id[key]), "ayah", "ayaat"))
-        for key in PERSON_EXAMPLES
-    ]
+    lines = []
+    for key in PERSON_EXAMPLES:
+        person = by_id[key]
+        named = personalities.named_count(person)
+        rest = personalities.ayah_count(person) - named
+        counts = (f'<span class="count">{named:,} <span class="unit">named</span></span> '
+                  f'<span class="count not-named">{rest:,} <span class="unit">not named</span></span>')
+        lines.append(_example(personalities.note_name(person), person["name_english"], counts))
+    return lines
 
 
 def _name_examples() -> list:
@@ -210,8 +220,9 @@ def write_index() -> None:
               _name_examples()),
         _card(f"{config.PERSONALITIES_DIR}/index", "Personalities",
               f"The {len(data.personalities)} prophets, angels, jinn, companions, "
-              "people and nations the Quran speaks about. Filter by name, or "
-              "arrange by type, path, A–Z or most ayaat.",
+              "people and nations the Quran speaks about, with the ayaat that name "
+              "each one and those about them that do not. Filter by name, or "
+              "arrange by type, path, A–Z or most named.",
               _person_examples()),
     ])
 

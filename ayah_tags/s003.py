@@ -16,7 +16,7 @@ TAGS = {
     9: ["dua", "akhirah"],
     # 10–17 · Worldly allure vs. what is with Allah
     10: ["kufr", "dunya", "jahannam"],
-    11: ["history_lessons", "kufr", "warnings"],
+    11: ["story_firawn", "history_lessons", "kufr", "warnings"],
     12: ["kufr", "jahannam", "warnings", "success_failure"],
     13: ["battle_badr", "conflict", "tawakkul"],
     14: ["dunya", "wealth", "trial_test"],

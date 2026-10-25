@@ -9,7 +9,7 @@ TAGS = {
     3: ["dunya", "akhirah", "kufr"],
     4: ["prophethood", "hidayah", "qadr"],
     5: ["story_musa", "hidayah", "sabr", "shukr"],
-    6: ["story_musa", "story_bani_israil", "shukr", "oppression"],
+    6: ["story_musa", "story_bani_israil", "story_firawn", "shukr", "oppression"],
     7: ["shukr", "glad_tidings", "warnings"],
     8: ["story_musa", "tawheed"],
     # 9–23 · Messengers and their peoples; Shaytan disowns his followers
@@ -26,7 +26,7 @@ TAGS = {
     19: ["nature_signs", "qadr"],
     20: ["qadr"],
     21: ["akhirah", "leadership", "kibr"],
-    22: ["shaytan", "akhirah", "shirk"],
+    22: ["story_iblis", "shaytan", "akhirah", "shirk"],
     23: ["jannah", "iman", "glad_tidings"],
     # 24–34 · The good word and the bad word; countless favours
     24: ["parables", "tawheed", "iman", "speech_ethics"],

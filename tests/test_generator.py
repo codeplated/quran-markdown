@@ -368,8 +368,11 @@ class HomeAndSectionPages(unittest.TestCase):
         people = {person["id"]: person for person in data.personalities}
         for key in explore.PERSON_EXAMPLES:
             person = people[key]
+            named = personalities.named_count(person)
             self.assertIn(f"[[{personalities.note_name(person)}|{person['name_english']}]] "
-                          f'<span class="count">{personalities.ayah_count(person):,} ',
+                          f'<span class="count">{named:,} <span class="unit">named</span></span> '
+                          f'<span class="count not-named">{personalities.ayah_count(person) - named:,} '
+                          '<span class="unit">not named</span></span>',
                           self.home)
         names = {name["transliteration"]: name for name in data.asma_ul_husna}
         for key in explore.NAME_EXAMPLES:
@@ -906,10 +909,18 @@ class NamedAyaat(unittest.TestCase):
         malik = self.person("malik")
         self.assertEqual(personalities.references(malik), [(43, 77)])
 
-    def test_every_story_is_a_theme(self):
+    def test_every_story_is_a_theme_the_person_carries(self):
         for person in data.personalities:
             if person.get("story"):
                 self.assertIn(person["story"], connections.THEMES, person["id"])
+                self.assertIn(person["story"], person["tags"], person["id"])
+
+    def test_a_story_brings_the_ayaat_that_do_not_name_them(self):
+        """Khidr is never named; Pharaoh speaks in 26:25 without his name."""
+        self.assertIn((18, 65), personalities.references(self.person("khidr")))
+        self.assertIn((26, 25), personalities.references(self.person("firawn")))
+        self.assertIn((20, 88), personalities.references(self.person("samiri")))  # the calf
+        self.assertIn((27, 23), personalities.references(self.person("bilqis")))
 
     def test_the_note_marks_each_named_ayah_and_says_how_many(self):
         musa = self.person("musa")
@@ -924,7 +935,7 @@ class NamedAyaat(unittest.TestCase):
 
     def test_no_marks_where_all_or_none_are_named(self):
         """The line says it once; a mark on every ayah, or on none, tells nothing."""
-        for person_id, line in (("jalut", "Every one of these ayaat names Jalut in the Arabic."),
+        for person_id, line in (("imran", "Every one of these ayaat names Imran in the Arabic."),
                                 ("abu_bakr", "None of these ayaat names Abu Bakr As-Siddiq in the Arabic.")):
             note = personalities.build(self.person(person_id), data.personalities)
             self.assertIn(line, note)

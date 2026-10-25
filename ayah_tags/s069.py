@@ -12,7 +12,7 @@ TAGS = {
     6: ["story_hud", "history_lessons"],
     7: ["story_hud", "history_lessons", "nature_signs"],
     8: ["story_hud", "history_lessons"],
-    9: ["story_musa", "story_lut", "history_lessons", "kufr"],
+    9: ["story_musa", "story_lut", "story_firawn", "history_lessons", "kufr"],
     10: ["prophethood", "history_lessons", "warnings"],
     11: ["story_nuh", "history_lessons", "rahmah"],
     12: ["story_nuh", "dhikr", "knowledge"],

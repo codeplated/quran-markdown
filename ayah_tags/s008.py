@@ -59,9 +59,9 @@ TAGS = {
     49: ["nifaq", "tawakkul", "battle_badr"],
     50: ["death_reminder", "angels", "kufr", "jahannam"],
     51: ["adl"],
-    52: ["history_lessons", "kufr"],
-    53: ["tazkiyah", "shukr", "history_lessons"],
-    54: ["history_lessons", "kufr"],
+    52: ["story_firawn", "history_lessons", "kufr"],
+    53: ["story_firawn", "tazkiyah", "shukr", "history_lessons"],
+    54: ["story_firawn", "history_lessons", "kufr"],
     # 55–66 · Treaties, preparedness, peace and steadfastness
     55: ["kufr"],
     56: ["amanah", "conflict"],

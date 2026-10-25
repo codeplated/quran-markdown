@@ -137,7 +137,7 @@ TAGS = {
     121: ["story_ibrahim", "shukr", "hidayah"],
     122: ["story_ibrahim", "glad_tidings"],
     123: ["story_ibrahim", "story_muhammad", "tawheed"],
-    124: ["story_bani_israil", "akhirah"],
+    124: ["story_bani_israil", "story_ashab_al_sabt", "akhirah"],
     125: ["dawah", "knowledge", "speech_ethics", "commands"],
     126: ["criminal_law", "sabr", "hilm"],
     127: ["sabr", "story_muhammad", "grief_loss", "anxiety_fear"],

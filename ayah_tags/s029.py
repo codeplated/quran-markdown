@@ -43,8 +43,8 @@ TAGS = {
     36: ["story_shuayb", "tawheed", "akhirah", "environment"],
     37: ["story_shuayb", "history_lessons"],
     38: ["history_lessons", "shaytan"],
-    39: ["story_musa", "kibr", "history_lessons"],
-    40: ["history_lessons", "adl"],
+    39: ["story_musa", "story_qarun", "story_firawn", "kibr", "history_lessons"],
+    40: ["story_qarun", "story_firawn", "history_lessons", "adl"],
     # 41–55 · The spider's house; prayer restrains immorality; arguing with the People of the Book
     41: ["parables", "shirk", "wala_bara", "animals"],
     42: ["shirk", "knowledge"],

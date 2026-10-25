@@ -48,8 +48,8 @@ TAGS = {
     38: ["story_lut", "history_lessons"],
     39: ["story_lut", "warnings"],
     40: ["quran_recitation", "revelation", "dhikr"],
-    41: ["story_musa", "warnings"],
-    42: ["story_musa", "history_lessons", "qadr"],
+    41: ["story_musa", "story_firawn", "warnings"],
+    42: ["story_musa", "story_firawn", "history_lessons", "qadr"],
     # 43–55 · Everything created by decree; the righteous near the Sovereign
     43: ["kufr", "revelation"],
     44: ["kufr", "kibr"],

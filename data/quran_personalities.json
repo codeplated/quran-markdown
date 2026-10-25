@@ -425,7 +425,7 @@
     "named_as": [
       "ابليس"
     ],
-    "story": null,
+    "story": "story_iblis",
     "story_summary": "A jinn (not an angel) who had risen to the rank of angels through worship. When Allah commanded the angels to prostrate to Adam, Iblis refused — saying he was made of fire and Adam of clay, fire being superior. Allah expelled him. He asked for respite until the Day of Judgment and was granted it. He then declared he would mislead humanity from every direction. His fundamental sin was arrogance (kibr) — the first sin in creation. He admitted Allah's existence and power but allowed pride to override obedience.",
     "urdu_summary": "ایک جن جو عبادت سے فرشتوں کی صف میں پہنچ گیا تھا۔ آدم کو سجدہ کرنے سے انکار کیا — کہا آگ سے ہوں، مٹی سے بہتر ہوں۔ نکالا گیا۔ قیامت تک مہلت مانگی اور ملی۔ انسانیت کو گمراہ کرنے کا اعلان کیا۔ اس کا گناہ تکبر تھا۔",
     "lessons": [
@@ -445,6 +445,7 @@
       "shaytan",
       "jinn",
       "story_adam",
+      "story_iblis",
       "kibr"
     ]
   },
@@ -3836,7 +3837,7 @@
     "named_as": [
       "امرات العزيز"
     ],
-    "story": null,
+    "story": "story_wife_of_aziz",
     "story_summary": "Wife of the Egyptian nobleman (Al-Aziz) who bought Yusuf. She fell deeply in love with Yusuf and tried to seduce him. He refused and ran — she tore his shirt from behind. When her husband came, Yusuf said she seduced him; she said he tried to seduce her. The evidence of the torn shirt proved Yusuf's innocence. She then summoned the women of the city who were gossiping; they were so struck by Yusuf's beauty they cut their hands. She admitted privately that she had tried to seduce him. Eventually, before the king, she publicly confessed: 'Now the truth has come to light — it was I who tried to seduce him, and he is indeed of the truthful' (12:51).",
     "urdu_summary": "عزیز مصر کی بیوی جس نے یوسف کو ورغلانا چاہا۔ یوسف نے انکار کیا، بھاگے، قمیص پیچھے سے پھٹی — ثبوت یوسف کے حق میں۔ شہر کی عورتیں باتیں کرنے لگیں تو بلایا — سب نے ہاتھ کاٹ لیے۔ آخرکار بادشاہ کے سامنے اعتراف: 'میں نے ہی ورغلانا چاہا تھا، یوسف سچے ہیں' (12:51)۔",
     "lessons": [
@@ -3850,6 +3851,7 @@
     ],
     "tags": [
       "story_yusuf",
+      "story_wife_of_aziz",
       "women",
       "tazkiyah",
       "haya",
@@ -6494,7 +6496,7 @@
     "named_as": [
       "فرعون"
     ],
-    "story": null,
+    "story": "story_firawn",
     "story_summary": "The ultimate symbol of tyranny in the Quran. Claimed to be the highest lord ('Ana rabbukumul ala' 79:24). Enslaved and oppressed Bani Israel. Ordered the killing of all male Israelite babies. Rejected every sign brought by Musa. Called the magicians to defeat Musa — when the magicians believed, he had them crucified. Pursued Musa and Bani Israel to the Red Sea. As he was drowning, he declared: 'I believe that there is no god but the One the Children of Israel believe in.' Allah rejected his deathbed declaration — 'Now? When before you disobeyed.' His body was preserved as a sign for those who come after (10:92). The Quran describes him as 'a sign for those who come after him' — preserved as a lesson.",
     "urdu_summary": "قرآن میں ظلم کی سب سے بڑی علامت۔ 'انا ربکم الاعلیٰ' (79:24)۔ بنی اسرائیل کو غلام بنایا، لڑکوں کو قتل کرواتا رہا۔ موسیٰ کا ہر معجزہ جھٹلایا۔ جادوگروں کو مومن ہونے پر سولی دی۔ ڈوبتے وقت ایمان لایا — اللہ نے کہا: 'اب؟ پہلے کیوں نہ ایمان لائے؟' لاش محفوظ کی گئی نشانی کے طور پر (10:92)۔",
     "lessons": [
@@ -6514,6 +6516,7 @@
     ],
     "tags": [
       "story_musa",
+      "story_firawn",
       "oppression",
       "kibr",
       "shirk",
@@ -6687,7 +6690,7 @@
     "named_as": [
       "قارون"
     ],
-    "story": null,
+    "story": "story_qarun",
     "story_summary": "A man from Bani Israel who was given such enormous wealth that the keys to his treasures required a group of strong men to carry. He paraded before his people in his finery, causing some to wish they had what he had. The righteous advised him to seek the next world and not forget his share in this one, and to do good as Allah had done good to him. He replied: 'I have been given this because of knowledge I have.' He was swallowed into the earth along with his treasures. Those who had envied him said, 'It is Allah who extends provision to whom He wills... had Allah not favored us, He would have caused it to swallow us too.'",
     "urdu_summary": "بنی اسرائیل میں سے ایک شخص جسے اتنی دولت دی گئی کہ خزانوں کی چابیاں اٹھانے کے لیے قوی آدمیوں کی جماعت چاہیے تھی۔ کہا: 'یہ میرے اپنے علم کی وجہ سے ملا ہے'۔ زمین میں دھنس گیا اپنے خزانوں سمیت (28:81)۔",
     "lessons": [
@@ -6705,6 +6708,7 @@
     ],
     "tags": [
       "story_musa",
+      "story_qarun",
       "wealth",
       "kibr",
       "shukr",
@@ -6751,7 +6755,7 @@
     "named_as": [
       "السامري"
     ],
-    "story": null,
+    "story": "story_golden_calf",
     "story_summary": "A man among Bani Israel who, during Musa's absence to receive the Torah, collected the people's gold jewelry and melted it into a calf that made a lowing sound. He claimed he had taken a handful of dust from the footprint of the messenger (Jibreel) and cast it into the calf, giving it a special power. Musa returned furiously, challenged Samiri directly. Samiri's explanation: 'I saw what they did not see.' He was condemned by Musa to spend his life alone, saying 'touch me not' — and he would wander declaring 'no touch' for the rest of his life. His calf would be burned and scattered into the sea.",
     "urdu_summary": "بنی اسرائیل میں سے شخص جس نے غیاب موسیٰ میں سونے کا بچھڑا بنایا۔ کہا: 'فرشتے کے قدموں سے مٹی لی تھی'۔ موسیٰ نے سزا دی: باقی زندگی اکیلا رہے گا، کہے گا 'مجھے مت چھونا'۔ بچھڑا جلا کر سمندر میں بہا دیا گیا۔",
     "lessons": [
@@ -6768,6 +6772,7 @@
     "tags": [
       "story_musa",
       "story_bani_israil",
+      "story_golden_calf",
       "shirk",
       "trial_test"
     ]
@@ -6860,7 +6865,7 @@
       ]
     ],
     "named_as": [],
-    "story": null,
+    "story": "story_khidr",
     "story_summary": "Described as a servant of Allah 'upon whom We had bestowed mercy from Ourselves and had taught him knowledge from Ourselves' (18:65). Musa sought him out to learn. He agreed to accompany Musa on condition that Musa not question his actions. Three events followed: he scuttled a boat (to save it from a king who seized ships), killed a boy (whose parents were believers and who would have led them to disbelief), and rebuilt a wall in a town that refused them hospitality (to protect hidden treasure for two orphan boys). Each action appeared wrong on the surface; each had a divine mercy beneath. His story is the Quran's deepest teaching on the nature of divine wisdom and the limits of human judgment.",
     "urdu_summary": "اللہ کا خاص بندہ جسے خاص علم اور رحمت دی گئی (18:65)۔ موسیٰ نے سیکھنے کے لیے تلاش کیا۔ کشتی میں سوراخ کیا (ظالم بادشاہ سے بچانے)، لڑکے کو قتل کیا (مومن ماں باپ کو گمراہی سے بچانے)، دیوار بنائی (یتیموں کا خزانہ بچانے)۔ ہر عمل بظاہر غلط، باطناً رحمت۔",
     "lessons": [
@@ -6875,6 +6880,7 @@
     ],
     "tags": [
       "story_musa",
+      "story_khidr",
       "knowledge",
       "qadr",
       "rahmah",
@@ -7372,7 +7378,7 @@
       ]
     ],
     "named_as": [],
-    "story": null,
+    "story": "story_bilqis",
     "story_summary": "Queen of Yemen (Sheba) and her people worshipped the sun. The Hudhud reported her kingdom to Sulayman. He sent a letter: 'It is from Sulayman, and it is in the name of Allah, the Most Gracious, the Most Merciful — do not be arrogant with me and come to me in submission.' She consulted her council, tested Sulayman with gifts (he refused), then came herself. Her throne was transported to Sulayman before she arrived. When she saw it, she recognized divine power. She was then brought into a palace of glass — thinking it was water, she lifted her dress; Sulayman revealed it was smooth glass. She said: 'My Lord, indeed I have wronged myself, and I submit with Sulayman to Allah, Lord of the worlds' (27:44). A queen chose Islam.",
     "urdu_summary": "یمن کی ملکہ جو سورج کی پوجا کرتی تھیں۔ سلیمان کا خط آیا۔ سفارت کاری سے کام لیا۔ خود آئیں۔ محل کے شیشے کے فرش کو پانی سمجھ کر دامن اٹھایا۔ سلیمان نے بتایا — حقیقت کا ادراک ہوا۔ فوراً کہا: 'اے رب! میں نے اپنے آپ پر ظلم کیا، اللہ کے آگے سر تسلیم خم کرتی ہوں' (27:44)۔",
     "lessons": [
@@ -7387,6 +7393,7 @@
     ],
     "tags": [
       "story_sulayman",
+      "story_bilqis",
       "women",
       "leadership",
       "shura",
@@ -9081,7 +9088,7 @@
       ]
     ],
     "named_as": [],
-    "story": null,
+    "story": "incident_ifk",
     "story_summary": "Youngest wife of the Prophet ﷺ and daughter of Abu Bakr. The incident of Al-Ifk (the slander): hypocrites spread false accusations about her. Allah revealed ten ayaat (24:11-20) establishing her complete innocence and condemning those who spread the slander. One of the greatest scholars of Islam — narrated thousands of hadith. The Prophet ﷺ said 'Learn half your religion from Humaira.' She is an Umm al-Mu'minin — a mother of all believers.",
     "urdu_summary": "نبی ﷺ کی زوجہ، ابو بکر کی بیٹی۔ افک کا واقعہ: منافقین نے الزام لگایا، اللہ نے دس آیات سے براءت ظاہر کی (24:11-20)۔ ہزاروں حدیث کی راوی، اسلام کی عظیم عالمہ۔",
     "lessons": [
@@ -9141,7 +9148,7 @@
     "named_as": [
       "ابي لهب"
     ],
-    "story": null,
+    "story": "story_abu_lahab",
     "story_summary": "Uncle of the Prophet ﷺ (son of Abd al-Muttalib, making him a blood relative). Yet he was the most virulent enemy of the Prophet in Makkah. When the Prophet ﷺ called his clan to Islam, Abu Lahab responded: 'May you perish! Is this why you called us?' An entire surah (Al-Masad) is revealed condemning him and his wife by name — the only such specific condemnation in the Quran. He would follow the Prophet in the markets undoing his message. He and his wife are condemned to the Fire. His wife Umm Jamil would carry thorny branches to scatter in the Prophet's path.",
     "urdu_summary": "نبی ﷺ کے چچا لیکن سب سے بڑے دشمن۔ 'تیرے ہاتھ ٹوٹیں، تو ہلاک ہو' کہا۔ قرآن نے نام لے کر مذمت کی — واحد شخص (111:1-5)۔ بیوی کانٹے ڈالتی تھی راستے میں۔",
     "lessons": [
@@ -9156,6 +9163,7 @@
     ],
     "tags": [
       "story_muhammad",
+      "story_abu_lahab",
       "kufr",
       "family",
       "wealth",
@@ -9186,7 +9194,7 @@
       ]
     ],
     "named_as": [],
-    "story": null,
+    "story": "story_abu_lahab",
     "story_summary": "Wife of Abu Lahab and sister of Abu Sufyan. She would carry bundles of thorns and scatter them in the path where the Prophet ﷺ would walk, to hurt his feet. When Surah Al-Masad was revealed condemning her, she came to the Prophet ﷺ carrying a stone and said she had heard Muhammad was mocking her. Abu Bakr was with the Prophet — the Prophet sat silent, and she could not see him even though he was there. She is described in the Quran as carrying the fuel (firewood/thorns) in this world and will carry a rope of twisted fiber around her neck in Hell.",
     "urdu_summary": "ابو لہب کی بیوی جو نبی ﷺ کے راستے میں کانٹے بچھاتی تھی۔ قرآن نے 'حمالۃ الحطب' — کانٹے اٹھانے والی کہا (111:4)۔ جہنم میں رسی گردن میں ہوگی۔",
     "lessons": [
@@ -9200,6 +9208,7 @@
     ],
     "tags": [
       "story_muhammad",
+      "story_abu_lahab",
       "women",
       "oppression",
       "kufr",
@@ -9654,7 +9663,7 @@
       ]
     ],
     "named_as": [],
-    "story": null,
+    "story": "story_sons_of_adam",
     "story_summary": "Son of Adam whose sacrifice was accepted by Allah while his brother Qabil's was not. When Qabil threatened to kill him, Habil said: 'If you raise your hand against me to kill me — I shall not raise my hand against you to kill you. Indeed I fear Allah, Lord of the worlds. Indeed I want you to take upon yourself my sin and your sin so you will be among the companions of the Fire.' He was killed — the first death in human history. A raven showed Qabil how to bury him. His story establishes the sacredness of human life and the principle that killing one innocent soul is like killing all of humanity.",
     "urdu_summary": "آدم کا بیٹا جس کی قربانی قبول ہوئی۔ قابیل نے قتل کی دھمکی دی تو کہا: 'تو ہاتھ بڑھائے، میں نہ بڑھاؤں گا'۔ قتل ہوئے — انسانی تاریخ کا پہلا قتل۔ کوے نے دفن سکھایا۔",
     "lessons": [
@@ -9669,6 +9678,7 @@
     ],
     "tags": [
       "story_adam",
+      "story_sons_of_adam",
       "taqwa",
       "hilm",
       "criminal_law",
@@ -9714,7 +9724,7 @@
       ]
     ],
     "named_as": [],
-    "story": null,
+    "story": "story_sons_of_adam",
     "story_summary": "Son of Adam whose sacrifice was not accepted while his brother's was. Instead of correcting himself, he gave in to envy and killed Habil — the first murder in human history. He did not know what to do with the body until a raven showed him by scratching the ground. He said: 'Woe to me! Have I failed to be like this raven and bury my brother's body?' He became remorseful. The Quran establishes: whoever kills an innocent person, it is as if he killed all of humanity. Whoever revives one person, it is as if he revived all of humanity. Qabil bears the sin of every murder committed from his day until the Day of Judgment.",
     "urdu_summary": "آدم کا بیٹا جس کی قربانی مقبول نہ ہوئی۔ حسد میں بھائی کو قتل کیا — پہلا قتل۔ کوے سے دفن سیکھا۔ پچھتایا۔ قیامت تک ہر قتل کا بوجھ اس پر ہے (5:32)۔",
     "lessons": [
@@ -9730,6 +9740,7 @@
     ],
     "tags": [
       "story_adam",
+      "story_sons_of_adam",
       "hasad",
       "criminal_law",
       "family"
@@ -9764,7 +9775,7 @@
     "named_as": [
       "جالوت"
     ],
-    "story": null,
+    "story": "story_talut",
     "story_summary": "The giant warrior of the enemy forces against Bani Israel. The small believing army (those who passed the river test) faced him. Dawud, a young man, picked up five stones from a river. He killed Jalut with one. Allah gave Dawud kingship and wisdom. The story establishes: small in number but firm in faith overcomes large in number but absent in faith. 'How many a small company has overcome a large company by permission of Allah' (2:249).",
     "urdu_summary": "دشمن فوج کا دیوقامت سردار۔ نوجوان داؤد نے پتھر سے قتل کیا۔ داؤد کو ملک اور حکمت ملی۔ 'کتنی ہی چھوٹی جماعت بڑی جماعت پر غالب آئی اللہ کی اجازت سے' (2:249)۔",
     "lessons": [
@@ -9780,6 +9791,7 @@
     "tags": [
       "story_bani_israil",
       "story_dawud",
+      "story_talut",
       "conflict",
       "oppression"
     ]
@@ -9822,7 +9834,7 @@
     "named_as": [
       "طالوت"
     ],
-    "story": null,
+    "story": "story_talut",
     "story_summary": "Chosen by Allah as king of Bani Israel when they asked for a king to lead them against their enemies. They objected — he was not wealthy or of noble birth. The prophet told them: 'Allah has chosen him above you and has increased him abundantly in knowledge and stature. And Allah gives His sovereignty to whom He wills.' The test of the river — whoever drinks from it is not with him; only those who take a handful are of his company. Most drank; only a small group remained faithful. They went on to overcome Jalut's army.",
     "urdu_summary": "بنی اسرائیل نے بادشاہ مانگا — اللہ نے طالوت کو چنا۔ انہوں نے اعتراض کیا: نہ مالدار نہ خاندانی۔ نبی نے کہا: اللہ نے علم اور جسم میں فوقیت دی۔ دریا کا امتحان: جس نے پیا وہ ہمارے ساتھ نہیں — اکثر نے پیا، چند ثابت قدم رہے۔",
     "lessons": [
@@ -9838,6 +9850,7 @@
     ],
     "tags": [
       "story_bani_israil",
+      "story_talut",
       "leadership",
       "trial_test",
       "iman",
@@ -10111,7 +10124,7 @@
       "16:115": "transgressing",
       "36:39": "returns"
     },
-    "story": null,
+    "story": "story_hud",
     "story_summary": "A powerful, arrogant civilization in ancient Arabia known for their towering pillars (89:7). They asked: 'Who is mightier than us?' They rejected their prophet Hud and were destroyed by a violent wind (reeh sarsar) that lasted seven nights and eight days continuously — it left them like hollow trunks of palm trees (69:7). Their ruins are referenced in the Quran. They are the archetypal example of arrogance destroyed.",
     "urdu_summary": "قدیم عرب کی طاقتور قوم — 'ہم سے قوی کون ہے؟' ہود کو جھٹلایا۔ سات رات آٹھ دن کی تیز آندھی — کھجور کے ٹھونٹھوں کی طرح گرے (69:7)۔",
     "lessons": [
@@ -10286,7 +10299,7 @@
     "named_as": [
       "ثمود"
     ],
-    "story": null,
+    "story": "story_salih",
     "story_summary": "A people who carved homes in the mountains. Given the she-camel as a miracle and test. One man (the most wretched among them — 91:12) hamstrung her, though the Quran assigns collective responsibility to them all. They were warned of three days. On the third day the blast came. The Quran references them frequently as a clear sign for those who pass their area (27:52). Surah Ash-Shams (91) devotes its climax to their story.",
     "urdu_summary": "پہاڑ تراشنے والی قوم۔ اونٹنی کا معجزہ دیا — سب سے بدبخت نے کونچیں کاٹیں۔ تین دن بعد چنگھاڑ۔ 'اپنے رب کی نافرمانی کی تو انہیں ہلاک کر دیا' (91:14)۔",
     "lessons": [
@@ -10432,7 +10445,7 @@
       "ال لوط",
       "اخوان لوط"
     ],
-    "story": null,
+    "story": "story_lut",
     "story_summary": "The people of Sodom and Gomorrah who had normalized homosexual acts as a public practice (going beyond this to robbery and other transgressions). They rejected Lut's call. When the angels came as guests, the people rushed to Lut's house demanding access to them. The cities were destroyed — turned upside down with stones of hardened clay raining down on them (11:82-83). Their destruction is referenced extensively throughout the Quran as a warning.",
     "urdu_summary": "سدوم اور عمورہ کے لوگ جنہوں نے بدکاری کو عام کر لیا تھا۔ لوط کے مہمانوں سے بدکاری کا ارادہ کیا۔ شہر الٹے گئے، پکی مٹی کے پتھروں کی بارش ہوئی (11:82)۔",
     "lessons": [
@@ -10508,7 +10521,7 @@
     "named_as": [
       "مدين"
     ],
-    "story": null,
+    "story": "story_shuayb",
     "story_summary": "The people of Midian who cheated in weights and measures and engaged in highway robbery. Their prophet Shuayb called them to business ethics and justice. They rejected him. The earthquake destroyed them — 'and the people of Midian — the people of Shuayb were destroyed, and Musa's destination was also Midian' (29:36-37 context).",
     "urdu_summary": "مدین کے لوگ جو ناپ تول میں کمی اور ڈاکہ زنی کرتے تھے۔ شعیب کو جھٹلایا۔ زلزلے نے ہلاک کیا۔",
     "lessons": [
@@ -10571,7 +10584,7 @@
     "named_as": [
       "اصحاب السبت"
     ],
-    "story": null,
+    "story": "story_ashab_al_sabt",
     "story_summary": "A community by the sea who were forbidden from fishing on the Sabbath (Saturday). The fish would come abundantly on Saturday and be scarce other days — a specific test. They devised a trick: they set nets on Friday, collected fish on Sunday. They thought they were technically not violating the Sabbath. When they refused the warning of the righteous among them, Allah transformed them into apes as punishment. The Quran references this as a 'deterrent punishment' for those before them and a lesson for the righteous.",
     "urdu_summary": "سمندر کنارے قوم جن پر سبت کا پابندی تھی۔ ہفتے کو مچھلیاں کثرت سے آتیں — آزمائش۔ انہوں نے چال چلی: جمعہ کو جال ڈالیں، اتوار کو اٹھائیں۔ بندر بنا دیے گئے — 'ذلیل بندر ہو جاؤ' (7:166)۔",
     "lessons": [
@@ -10585,6 +10598,7 @@
     ],
     "tags": [
       "story_bani_israil",
+      "story_ashab_al_sabt",
       "trial_test",
       "dawah",
       "history_lessons"
@@ -10743,7 +10757,7 @@
     "named_as": [
       "اصحاب الاخدود"
     ],
-    "story": null,
+    "story": "story_ashab_al_ukhdud",
     "story_summary": "Rulers who dug a trench, filled it with fire, and burned alive believers who refused to renounce their faith. The Quran condemns the persecutors and says they are in the punishment of the burning fire (85:10). The believers who were thrown in and died are implied to be in Jannah — 'the companions of Paradise' (85:11). The story is referenced as one of the gravest crimes against believers. Their only crime was that they believed in Allah the Mighty, the Praiseworthy (85:8).",
     "urdu_summary": "آگ کی خندق کھودنے والوں نے ایمان والوں کو زندہ جلایا۔ ایمان والوں کا قصور صرف یہ تھا کہ وہ اللہ پر ایمان لائے تھے (85:8)۔ ظالم آگ کے عذاب میں، شہید جنت میں۔",
     "lessons": [
@@ -10754,6 +10768,7 @@
     ],
     "connections": [],
     "tags": [
+      "story_ashab_al_ukhdud",
       "oppression",
       "iman",
       "sabr",
@@ -11005,7 +11020,7 @@
       "المنافقون",
       "المنافقات"
     ],
-    "story": null,
+    "story": "nifaq",
     "story_summary": "The hypocrites of Madinah who outwardly professed Islam while concealing disbelief. Led by Abdullah ibn Ubayy ibn Salul (though he is not named in the Quran). They would say 'We believe' then privately say 'We are only mocking.' They undermined the Muslim community, spread discord, refused to fight, returned from battles, and threatened to expel the Prophet from Madinah. A whole surah (Al-Munafiqun) addresses them. They are described as 'in the lowest depths of the Fire' (4:145) — below even the open disbelievers.",
     "urdu_summary": "مدینہ کے منافقین جو ظاہر میں مسلمان، باطن میں کافر۔ اللہ ان کا مذاق اڑا رہا ہے (2:15)۔ مسجد اور جماعت میں شرکت — لیکن نماز میں سستی (4:142)۔ جہنم کے سب سے نچلے طبقے میں (4:145)۔",
     "lessons": [

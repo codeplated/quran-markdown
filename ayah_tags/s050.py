@@ -16,7 +16,7 @@ TAGS = {
     10: ["nature_signs", "rizq"],
     11: ["nature_signs", "resurrection", "rizq"],
     12: ["history_lessons"],
-    13: ["history_lessons"],
+    13: ["story_firawn", "history_lessons"],
     14: ["history_lessons", "prophethood", "warnings"],
     15: ["resurrection", "human_creation"],
     # 16–35 · Closer than the jugular vein; the two recorders; Hell and Paradise

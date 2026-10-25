@@ -139,6 +139,26 @@ and tag the next surahs."*
   - The theme leads the list on 14 ayaat that say nothing else (23:1, 87:14, 91:9,
     91:10, 103:2 and the like); elsewhere it is added at the end.
 
+### Stories of their own (2026-10-25, 140 → 152)
+- Twelve narratives that had no theme are now `story_*` themes in Narratives, each on
+  every ayah of its passages, named or not (rule 3): `story_iblis` (65 ayaat),
+  `story_firawn` (286), `story_khidr` (18:60–82), `story_qarun` (10),
+  `story_golden_calf` (30: 2:51–54, 2:92–93, 4:153, 7:148–154, 20:83–98),
+  `story_bilqis` (27:20–44), `story_wife_of_aziz` (12:21, 12:23–35, 12:50–53),
+  `story_talut` (2:246–251), `story_sons_of_adam` (5:27–32), `story_ashab_al_sabt`
+  (10), `story_ashab_al_ukhdud` (85:4–10) and `story_abu_lahab` (111).
+- Every passage was read in English before tagging. `story_firawn` is whole scenes
+  (7:103–137, 10:75–92, 20:42–80, 26:10–68, 28:3–21, 28:32–42, 40:23–46, 43:46–56,
+  44:17–31, 79:15–26 and shorter ones) plus every ayah that names him; the figure's
+  hand-made list had skipped ayaat where Pharaoh speaks without his name (26:25).
+  `story_iblis` leaves out ayaat about Satan in general (4:117, 4:120) and keeps his
+  own words (4:118–119, 14:22).
+- Each figure's `story` field in `data/quran_personalities.json` names the theme
+  that is their story, which brings its ayaat onto their page. Six take an existing
+  theme: Aisha `incident_ifk`, the Hypocrites `nifaq`, Aad `story_hud`, Thamud
+  `story_salih`, the people of Lut `story_lut`, Midian `story_shuayb`.
+- 2:249 and 66:11 now carry 7 tags; both are dense story ayaat.
+
 ### Personalities (197 free-form tags → shared vocabulary)
 - All 79 retagged with theme keys, 2–7 each, including a `story_*` tag that ties each
   figure to their narrative (so the `story_musa` tag page lists Musa, Harun, Firawn,
@@ -210,6 +230,7 @@ and tag the next surahs."*
 | 2026-09-18 | Phase 4 finished: surahs 73–114. All 6,236 ayaat tagged, all 138 themes in use. Phase 5 review done. |
 | 2026-09-18 | Emojis removed from `THEMES` (5-tuple → 4-tuple). Index gained a **Notes** column from `main.theme_counts()` — ayaat + personalities + Names per tag. |
 | 2026-10-13 | New theme `success_failure` on 196 ayaat (see the changelog). 140 themes. |
+| 2026-10-25 | Twelve story themes on 491 ayaat (see "Stories of their own"). 152 themes. |
 
 ---
 
@@ -222,62 +243,62 @@ seed = partial tags from the original seed set · deep = every ayah reviewed.
 - **Ayaat tagged:** 6236 / 6236 (100.0%)
 - **Surahs deep-tagged:** 114 / 114 (6236 ayaat, 100.0% of the Quran)
 - **Surahs with seed tags only:** 0 · **untouched:** 0
-- **Themes:** 140 · on ayaat: 140 · not yet on any ayah: 0
+- **Themes:** 152 · on ayaat: 152 · not yet on any ayah: 0
 - **Personalities tagged:** 79 / 79 · **Names of Allah tagged:** 99 / 99
 
 | # | Surah | Ayaat | Tagged | Tags/ayah | Status |
 |---|-------|-------|--------|-----------|--------|
 | 1 | Al-Fatihah | 7 | 7 | 3.1 | deep |
-| 2 | Al-Baqarah | 286 | 286 | 3.2 | deep |
+| 2 | Al-Baqarah | 286 | 286 | 3.3 | deep |
 | 3 | Ali 'Imran | 200 | 200 | 3.1 | deep |
 | 4 | An-Nisa | 176 | 176 | 3.0 | deep |
 | 5 | Al-Ma'idah | 120 | 120 | 3.3 | deep |
 | 6 | Al-An'am | 165 | 165 | 2.8 | deep |
-| 7 | Al-A'raf | 206 | 206 | 2.8 | deep |
+| 7 | Al-A'raf | 206 | 206 | 3.1 | deep |
 | 8 | Al-Anfal | 75 | 75 | 3.0 | deep |
 | 9 | At-Tawbah | 129 | 129 | 3.2 | deep |
-| 10 | Yunus | 109 | 109 | 2.6 | deep |
-| 11 | Hud | 123 | 123 | 2.7 | deep |
-| 12 | Yusuf | 111 | 111 | 2.8 | deep |
+| 10 | Yunus | 109 | 109 | 2.8 | deep |
+| 11 | Hud | 123 | 123 | 2.8 | deep |
+| 12 | Yusuf | 111 | 111 | 3.0 | deep |
 | 13 | Ar-Ra'd | 43 | 43 | 3.1 | deep |
 | 14 | Ibrahim | 52 | 52 | 2.9 | deep |
-| 15 | Al-Hijr | 99 | 99 | 2.1 | deep |
+| 15 | Al-Hijr | 99 | 99 | 2.3 | deep |
 | 16 | An-Nahl | 128 | 128 | 2.6 | deep |
-| 17 | Al-Isra | 111 | 111 | 2.5 | deep |
-| 18 | Al-Kahf | 110 | 110 | 2.5 | deep |
+| 17 | Al-Isra | 111 | 111 | 2.6 | deep |
+| 18 | Al-Kahf | 110 | 110 | 2.8 | deep |
 | 19 | Maryam | 98 | 98 | 2.6 | deep |
-| 20 | Taha | 135 | 135 | 2.5 | deep |
+| 20 | Taha | 135 | 135 | 2.9 | deep |
 | 21 | Al-Anbya | 112 | 112 | 2.4 | deep |
 | 22 | Al-Hajj | 78 | 78 | 2.7 | deep |
-| 23 | Al-Mu'minun | 118 | 118 | 2.1 | deep |
+| 23 | Al-Mu'minun | 118 | 118 | 2.2 | deep |
 | 24 | An-Nur | 64 | 64 | 3.0 | deep |
 | 25 | Al-Furqan | 77 | 77 | 2.4 | deep |
-| 26 | Ash-Shu'ara | 227 | 227 | 2.0 | deep |
-| 27 | An-Naml | 93 | 93 | 2.6 | deep |
-| 28 | Al-Qasas | 88 | 88 | 2.7 | deep |
-| 29 | Al-'Ankabut | 69 | 69 | 2.6 | deep |
+| 26 | Ash-Shu'ara | 227 | 227 | 2.3 | deep |
+| 27 | An-Naml | 93 | 93 | 2.9 | deep |
+| 28 | Al-Qasas | 88 | 88 | 3.1 | deep |
+| 29 | Al-'Ankabut | 69 | 69 | 2.7 | deep |
 | 30 | Ar-Rum | 60 | 60 | 2.4 | deep |
 | 31 | Luqman | 34 | 34 | 3.1 | deep |
 | 32 | As-Sajdah | 30 | 30 | 2.4 | deep |
 | 33 | Al-Ahzab | 73 | 73 | 3.0 | deep |
-| 34 | Saba | 54 | 54 | 2.5 | deep |
+| 34 | Saba | 54 | 54 | 2.6 | deep |
 | 35 | Fatir | 45 | 45 | 2.4 | deep |
 | 36 | Ya-Sin | 83 | 83 | 1.9 | deep |
 | 37 | As-Saffat | 182 | 182 | 1.9 | deep |
-| 38 | Sad | 88 | 88 | 2.2 | deep |
+| 38 | Sad | 88 | 88 | 2.4 | deep |
 | 39 | Az-Zumar | 75 | 75 | 2.5 | deep |
-| 40 | Ghafir | 85 | 85 | 2.5 | deep |
+| 40 | Ghafir | 85 | 85 | 2.8 | deep |
 | 41 | Fussilat | 54 | 54 | 2.7 | deep |
 | 42 | Ash-Shuraa | 53 | 53 | 3.0 | deep |
-| 43 | Az-Zukhruf | 89 | 89 | 2.6 | deep |
-| 44 | Ad-Dukhan | 59 | 59 | 2.1 | deep |
+| 43 | Az-Zukhruf | 89 | 89 | 2.7 | deep |
+| 44 | Ad-Dukhan | 59 | 59 | 2.3 | deep |
 | 45 | Al-Jathiyah | 37 | 37 | 2.8 | deep |
 | 46 | Al-Ahqaf | 35 | 35 | 3.1 | deep |
 | 47 | Muhammad | 38 | 38 | 3.2 | deep |
 | 48 | Al-Fath | 29 | 29 | 3.4 | deep |
 | 49 | Al-Hujurat | 18 | 18 | 3.8 | deep |
 | 50 | Qaf | 45 | 45 | 2.3 | deep |
-| 51 | Adh-Dhariyat | 60 | 60 | 2.4 | deep |
+| 51 | Adh-Dhariyat | 60 | 60 | 2.5 | deep |
 | 52 | At-Tur | 49 | 49 | 2.2 | deep |
 | 53 | An-Najm | 62 | 62 | 2.3 | deep |
 | 54 | Al-Qamar | 55 | 55 | 2.4 | deep |
@@ -292,26 +313,26 @@ seed = partial tags from the original seed set · deep = every ayah reviewed.
 | 63 | Al-Munafiqun | 11 | 11 | 3.5 | deep |
 | 64 | At-Taghabun | 18 | 18 | 3.3 | deep |
 | 65 | At-Talaq | 12 | 12 | 3.7 | deep |
-| 66 | At-Tahrim | 12 | 12 | 4.5 | deep |
+| 66 | At-Tahrim | 12 | 12 | 4.6 | deep |
 | 67 | Al-Mulk | 30 | 30 | 2.7 | deep |
 | 68 | Al-Qalam | 52 | 52 | 2.4 | deep |
-| 69 | Al-Haqqah | 52 | 52 | 2.1 | deep |
+| 69 | Al-Haqqah | 52 | 52 | 2.2 | deep |
 | 70 | Al-Ma'arij | 44 | 44 | 2.2 | deep |
 | 71 | Nuh | 28 | 28 | 3.2 | deep |
 | 72 | Al-Jinn | 28 | 28 | 3.2 | deep |
-| 73 | Al-Muzzammil | 20 | 20 | 2.6 | deep |
+| 73 | Al-Muzzammil | 20 | 20 | 2.7 | deep |
 | 74 | Al-Muddaththir | 56 | 56 | 2.2 | deep |
 | 75 | Al-Qiyamah | 40 | 40 | 2.0 | deep |
 | 76 | Al-Insan | 31 | 31 | 2.3 | deep |
 | 77 | Al-Mursalat | 50 | 50 | 1.9 | deep |
 | 78 | An-Naba | 40 | 40 | 2.0 | deep |
-| 79 | An-Nazi'at | 46 | 46 | 2.3 | deep |
+| 79 | An-Nazi'at | 46 | 46 | 2.5 | deep |
 | 80 | 'Abasa | 42 | 42 | 2.0 | deep |
 | 81 | At-Takwir | 29 | 29 | 2.3 | deep |
 | 82 | Al-Infitar | 19 | 19 | 2.1 | deep |
 | 83 | Al-Mutaffifin | 36 | 36 | 2.0 | deep |
 | 84 | Al-Inshiqaq | 25 | 25 | 2.4 | deep |
-| 85 | Al-Buruj | 22 | 22 | 2.5 | deep |
+| 85 | Al-Buruj | 22 | 22 | 2.9 | deep |
 | 86 | At-Tariq | 17 | 17 | 1.8 | deep |
 | 87 | Al-A'la | 19 | 19 | 2.3 | deep |
 | 88 | Al-Ghashiyah | 26 | 26 | 1.6 | deep |
@@ -337,7 +358,7 @@ seed = partial tags from the original seed set · deep = every ayah reviewed.
 | 108 | Al-Kawthar | 3 | 3 | 3.7 | deep |
 | 109 | Al-Kafirun | 6 | 6 | 2.8 | deep |
 | 110 | An-Nasr | 3 | 3 | 3.7 | deep |
-| 111 | Al-Masad | 5 | 5 | 3.2 | deep |
+| 111 | Al-Masad | 5 | 5 | 4.2 | deep |
 | 112 | Al-Ikhlas | 4 | 4 | 3.0 | deep |
 | 113 | Al-Falaq | 5 | 5 | 3.2 | deep |
 | 114 | An-Nas | 6 | 6 | 2.7 | deep |

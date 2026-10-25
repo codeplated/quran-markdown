@@ -25,8 +25,8 @@ TAGS = {
     17: ["history_lessons", "shukr", "kufr"],
     18: ["history_lessons", "rizq", "anxiety_fear"],
     19: ["history_lessons", "shukr", "sabr"],
-    20: ["shaytan", "history_lessons"],
-    21: ["shaytan", "trial_test", "akhirah"],
+    20: ["story_iblis", "shaytan", "history_lessons"],
+    21: ["story_iblis", "shaytan", "trial_test", "akhirah"],
     # 22–30 · Who provides for you? Sent to all of mankind
     22: ["shirk"],
     23: ["akhirah", "angels", "asma_ul_husna"],

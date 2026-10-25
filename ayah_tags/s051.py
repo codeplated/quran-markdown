@@ -43,9 +43,9 @@ TAGS = {
     36: ["story_lut", "iman"],
     37: ["story_lut", "history_lessons", "taqwa"],
     # 38–46 · Signs in Musa, 'Ad, Thamud and the people of Nuh
-    38: ["story_musa", "miracles"],
-    39: ["story_musa", "kibr", "kufr"],
-    40: ["story_musa", "history_lessons"],
+    38: ["story_musa", "story_firawn", "miracles"],
+    39: ["story_musa", "story_firawn", "kibr", "kufr"],
+    40: ["story_musa", "story_firawn", "history_lessons"],
     41: ["story_hud", "history_lessons"],
     42: ["story_hud", "history_lessons"],
     43: ["story_salih", "history_lessons"],

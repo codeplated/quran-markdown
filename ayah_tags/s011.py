@@ -106,10 +106,10 @@ TAGS = {
     94: ["story_shuayb", "history_lessons", "rahmah"],
     95: ["story_shuayb", "history_lessons"],
     # 96–99 · Musa and Pharaoh
-    96: ["story_musa", "prophethood"],
-    97: ["story_musa", "leadership", "oppression"],
-    98: ["story_musa", "leadership", "jahannam", "akhirah"],
-    99: ["story_musa", "history_lessons"],
+    96: ["story_musa", "story_firawn", "prophethood"],
+    97: ["story_musa", "story_firawn", "leadership", "oppression"],
+    98: ["story_musa", "story_firawn", "leadership", "jahannam", "akhirah"],
+    99: ["story_musa", "story_firawn", "history_lessons"],
     # 100–111 · The news of the towns; the wretched and the prosperous
     100: ["history_lessons", "revelation"],
     101: ["history_lessons", "shirk", "adl", "success_failure"],

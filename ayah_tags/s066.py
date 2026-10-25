@@ -16,6 +16,6 @@ TAGS = {
     9: ["story_muhammad", "conflict", "nifaq", "jahannam", "jihad"],
     # 10–12 · Four women as examples: the wives of Nuh and Lut, Asiya and Maryam
     10: ["story_nuh", "story_lut", "women", "parables", "amanah", "family"],
-    11: ["story_musa", "women", "parables", "dua", "jannah", "oppression"],
+    11: ["story_musa", "story_firawn", "women", "parables", "dua", "jannah", "oppression"],
     12: ["story_maryam", "women", "haya", "parables", "iman"],
 }

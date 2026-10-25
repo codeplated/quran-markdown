@@ -13,7 +13,7 @@ TAGS = {
     7: ["story_hud", "history_lessons"],
     8: ["story_hud", "history_lessons"],
     9: ["story_salih", "history_lessons"],
-    10: ["story_musa", "history_lessons", "oppression"],
+    10: ["story_musa", "story_firawn", "history_lessons", "oppression"],
     11: ["oppression", "history_lessons"],
     12: ["environment", "oppression", "history_lessons"],
     13: ["history_lessons", "warnings"],
