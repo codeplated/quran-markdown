@@ -70,6 +70,30 @@ requires an attribution notice and prohibits modifying the text.
 
 ---
 
+## 2a. Indo-Pak Quran text — `data/indopak/`
+
+| | |
+|---|---|
+| **File** | `data/indopak/digital-khatt-indopak-ayah-by-ayah-script.json` (6,236 ayaat), unmodified |
+| **Edition** | Digital Khatt Indo-Pak script, ayah by ayah |
+| **Source** | Tarteel's Quranic Universal Library, https://qul.tarteel.ai/resources/quran-script/566 (download needs a QUL login; the owner downloaded it on 2026-10-25) |
+| **Download** | `digital-khatt-indopak-ayah-by-ayah-script.json.zip`, sha256 `b22ea5186b0fb2af6955eb26f8457ff1d4bf62b1d862ad7945ff5500ae1f5245`; the json inside, sha256 `d2fb36ebe77a4e14ec361ad832d80bcca9125de8f20c1f82b94577b96e7e33ef` |
+| **Terms** | QUL's page for it says "We don't have copyright information for this resource." QUL's FAQ allows use of its data, commercial use included, subject to each resource's own terms; this one lists none. The same text ships in Digital Khatt's MIT-licensed website code (github.com/DigitalKhatt/digitalkhatt-js). Credit: Digital Khatt / Tarteel QUL. |
+| **Font** | It only renders correctly in its own font, DigitalKhatt IndoPak 0.1 (© 2024 Amine Anane, © 2024 Tarteel Inc.), SIL Open Font License 1.1, from the same QUL page (`DigitalKhattIndoPak.otf.zip`, sha256 `a97bbcdf9bfac86a0839c33053b115cf6cdd5ecc876db7e2757b9faaee561c7c`). The site serves it from `quartz/static/fonts/` with its licence. |
+
+Both editions are written into the notes exactly as published (`tadabbur/mushaf.py`;
+a test checks every ayah). The Indo-Pak text numbers Al-Fatihah as South Asian
+mushafs do, the Bismillah unnumbered, so its end-of-ayah signs there run one
+behind the ayah keys; its 1:1 ends in an unnumbered end-of-ayah sign, and is the
+Bismillah over every surah in Indo-Pak mode. Both are shown as published (owner's
+choice, 2026-10-25).
+
+We first looked at QUL's "Indopak Nastaleeq" text (also on Quran.com's API), but
+its font, AlQuran IndoPak by QuranWBW, says "NOT FOR DISTRIBUTION … WITHOUT
+WRITTEN NOTICE BY QURANWBW.COM", so it was not used.
+
+---
+
 ## 3. Translations — `data/en.json`, `data/ur.json`
 
 | File | Translation | Recorded source |

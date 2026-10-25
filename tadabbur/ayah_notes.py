@@ -6,7 +6,7 @@ import json
 
 import config
 import quranConnections as connections
-from tadabbur import audio, data, notes
+from tadabbur import audio, data, mushaf, notes
 
 
 def thumbnail_link(surah: int) -> str:
@@ -14,14 +14,16 @@ def thumbnail_link(surah: int) -> str:
     return f"/{config.ATTACHMENTS_DIR}/surah_{str(surah).zfill(3)}.png"
 
 
-def arabic_text(surah: int, ayah: int, raw_text: str) -> str:
+def arabic_text(surah: int, ayah: int) -> str:
     """
-    Prepends the Bismillah to the opening ayah of every surah except
-    Al-Fatihah, where it is already ayah 1, and At-Tawbah, which has none.
+    The ayah as a paragraph holding both editions (mushaf.py). The opening
+    ayah of every surah except Al-Fatihah, where it is already ayah 1, and
+    At-Tawbah, which has none, has the Bismillah's paragraph over it.
     """
+    text = f'<p lang="ar">{mushaf.spans(mushaf.texts(surah, ayah))}</p>'
     if surah > 1 and surah != 9 and ayah == 1:
-        return f"{config.BISMILLAH}\n\n{raw_text}"
-    return raw_text
+        return f'<p lang="ar">{mushaf.spans(mushaf.bismillah())}</p>\n\n{text}'
+    return text
 
 
 # Says what kind of page this is, so the site leaves out its own title,
@@ -145,7 +147,7 @@ def generate() -> tuple:
             index = ayah - 1
 
             texts = {
-                "arabic": arabic_text(surah.number, ayah, entry["text"]),
+                "arabic": arabic_text(surah.number, ayah),
                 "urdu": data.urdu[surah_number_str][index]["text"],
                 "english": data.english[surah_number_str][index]["text"],
                 "tafsir": data.load_tafsir(surah.number, ayah),

@@ -24,6 +24,7 @@ def load_json(path: Path):
 
 
 quran = load_json(config.QURAN_JSON)
+quran_indopak = load_json(config.QURAN_INDOPAK_JSON)
 english = load_json(config.ENGLISH_JSON)
 urdu = load_json(config.URDU_JSON)
 chapters_en = load_json(config.CHAPTERS_EN_JSON)

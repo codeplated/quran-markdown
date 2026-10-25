@@ -38,7 +38,8 @@ tadabbur-generator/
 ├── tests/                  ← python -m unittest discover -s tests -t .
 ├── docs/LICENSES.md        ← third-party content provenance & open questions
 ├── data/                   ← READ BELOW BEFORE TOUCHING
-│   ├── quran.json          ← Arabic text
+│   ├── quran.json          ← Arabic text, Madani
+│   ├── indopak/            ← Arabic text, Indo-Pak (Digital Khatt, from QUL; the .zip downloads are gitignored)
 │   ├── en.json             ← English translation (Sahih International)
 │   ├── ur.json             ← Urdu translation (Maududi, Tafheem ul Quran)
 │   ├── asma_ul_husna.json  ← 99 names of Allah
@@ -61,6 +62,7 @@ The files in `/data` are the raw Quran dataset. **Do not edit, restructure,
 rename, or delete any file here unless explicitly asked.**
 
 - `quran.json`, `en.json`, `ur.json` — never edit, these are the authoritative source
+- `indopak/digital-khatt-indopak-ayah-by-ayah-script.json` — never edit; the Indo-Pak edition exactly as QUL publishes it (docs/LICENSES.md §2a)
 - `ur-bayan-ul-quran/`, `ur-tazkirul-quran/` — 6,236 JSON files each, do not restructure (see docs/LICENSES.md §4)
 - `data/audio/`, `data/AlafasyAudio/` — gitignored, licensed, never commit these
 - If a data file seems wrong, report it — do not fix it silently
@@ -257,21 +259,28 @@ when there are more, then `## Ayaat`: the Bismillah where the surah has one,
 and one list item per ayah, a line each:
 
 ```
-- [[2_255|255]] <span lang="ar" id="255">…</span>
+- [[2_255|255]] <span lang="ar" id="255"><span data-script="madani">…</span><span data-script="indopak">…</span></span>
   <span lang="en">…</span>
   <span lang="ur">…</span>
   [[tags/tawheed|Tawheed]] · [[tags/asma_ul_husna|Asma ul Husna]]
 ```
 
 The Arabic's id is the ayah's number, so `index#255` lands on it; an ayah's
-page links back that way. Wikilinks stay outside HTML tags, where Obsidian
+page links back that way. It holds the ayah in both editions the site switches
+between, Madani and Indo-Pak (`tadabbur/mushaf.py`), each exactly as its
+edition has it: a test checks every ayah of both against its source. Indo-Pak
+numbers Al-Fatihah with the Bismillah unnumbered (1:2 ends ۝١), and its 1:1,
+with its unnumbered end sign, is the Bismillah over a surah: both as published
+(owner's choice, 2026-10-25). Obsidian shows both editions side by side.
+Wikilinks stay outside HTML tags, where Obsidian
 would print them as text.
 
 An ayah's note: `# Al-Baqarah 2:255` (plain text: the site's contents list and
 Obsidian's outline print a heading's markup as written), a line linking to the
 ayah in its surah's text, Prev, the player and Next on one line
 (`ayah_notes.step_links`, an empty `<span>` for a missing neighbour), the
-reciter, `## Arabic`, `## English (…)`, `## Urdu (…)`, `## Themes` by name,
+reciter, `## Arabic` (a `<p lang="ar">` holding both editions, the same way;
+over a surah's first ayah, a Bismillah paragraph too), `## English (…)`, `## Urdu (…)`, `## Themes` by name,
 then each tafsir in `<details class="tafsir">`. A tafsir passage that covers
 several ayaat is on every one of them, whole, under "This commentary is for
 ayaat 2:1 to 2:5." (`data._passage`); until 2026-10-16 only its first ayah

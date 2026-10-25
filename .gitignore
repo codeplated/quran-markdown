@@ -94,3 +94,6 @@ Thumbs.db
 # See docs/LICENSES.md for provenance and how to obtain the files.
 data/audio/
 data/AlafasyAudio/
+
+# The QUL downloads; the extracted json is what the generator reads
+data/indopak/*.zip

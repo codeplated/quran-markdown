@@ -98,6 +98,8 @@ AUDIO_EXT = _get("AUDIO_EXT", ".mp3")
 
 # ── Source data files ────────────────────────────────────────────────────────
 QURAN_JSON = DATA_DIR / "quran.json"
+# Digital Khatt Indo-Pak, ayah by ayah, from Tarteel's QUL (resource 566); unmodified
+QURAN_INDOPAK_JSON = DATA_DIR / "indopak" / "digital-khatt-indopak-ayah-by-ayah-script.json"
 ENGLISH_JSON = DATA_DIR / "en.json"
 URDU_JSON = DATA_DIR / "ur.json"
 CHAPTERS_EN_JSON = DATA_DIR / "chapters" / "en.json"
@@ -116,8 +118,6 @@ VAULT_FILES_SRC = _path("VAULT_FILES_SRC", "vault_files")
 # ── Note formatting ──────────────────────────────────────────────────────────
 SENTINEL_START = "<!-- GENERATED:START -->"
 SENTINEL_END = "<!-- GENERATED:END -->"
-
-BISMILLAH = "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ"
 
 
 class ConfigError(Exception):

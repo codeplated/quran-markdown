@@ -18,7 +18,7 @@ from pathlib import Path
 import config
 import quranConnections as connections
 from tadabbur import (asma_notes, assets, audio, ayah_list, ayah_notes, data, explore,
-                      layout, notes, personalities, surah_index, themes)
+                      layout, mushaf, notes, personalities, surah_index, themes)
 
 
 class GlobalAyahNumbering(unittest.TestCase):
@@ -305,13 +305,14 @@ class SurahIndexNote(unittest.TestCase):
     def test_holds_the_whole_text(self):
         for ayah in (1, 255, 286):
             key = str(2)
-            self.assertIn(f'<span lang="ar" id="{ayah}">{data.quran[key][ayah - 1]["text"]}</span>',
+            self.assertIn(f'<span lang="ar" id="{ayah}">{mushaf.spans(mushaf.texts(2, ayah))}</span>',
                           self.note)
             self.assertIn(f'<span lang="en">{data.english[key][ayah - 1]["text"]}</span>', self.note)
             self.assertIn(f'<span lang="ur">{data.urdu[key][ayah - 1]["text"]}</span>', self.note)
 
     def test_bismillah_once_over_the_text_where_the_surah_has_one(self):
-        self.assertEqual(self.note.count(config.BISMILLAH), 1)
+        self.assertEqual(self.note.count('class="bismillah"'), 1)
+        self.assertIn(mushaf.spans(mushaf.bismillah()), self.note)
         self.assertNotIn('class="bismillah"', surah_index.build(data.SURAHS[1]))
         self.assertNotIn('class="bismillah"', surah_index.build(data.SURAHS[9]))
 
@@ -1065,15 +1066,46 @@ class CanvasRelinking(unittest.TestCase):
 
 
 class BismillahPlacement(unittest.TestCase):
+    BISMILLAH = f'<p lang="ar">{mushaf.spans(mushaf.bismillah())}</p>'
+
     def test_prepended_to_opening_ayah(self):
-        self.assertTrue(ayah_notes.arabic_text(2, 1, "x").startswith(config.BISMILLAH))
+        self.assertTrue(ayah_notes.arabic_text(2, 1).startswith(self.BISMILLAH + "\n\n"))
 
     def test_skipped_for_fatihah_and_tawbah(self):
-        self.assertEqual(ayah_notes.arabic_text(1, 1, "x"), "x")
-        self.assertEqual(ayah_notes.arabic_text(9, 1, "x"), "x")
+        self.assertEqual(ayah_notes.arabic_text(1, 1).count("بِس"), 2)  # 1:1 itself, once per edition
+        self.assertNotIn(self.BISMILLAH, ayah_notes.arabic_text(9, 1))
 
     def test_not_added_mid_surah(self):
-        self.assertEqual(ayah_notes.arabic_text(2, 2, "x"), "x")
+        self.assertNotIn(self.BISMILLAH, ayah_notes.arabic_text(2, 2))
+
+
+class BothEditionsAsPublished(unittest.TestCase):
+    """
+    The site switches between the Madani and Indo-Pak texts and must show
+    each exactly as its edition has it: no character changed, none dropped.
+    """
+
+    def test_the_two_editions_cover_the_same_ayaat(self):
+        madani = {f"{s}:{entry['verse']}" for s, ayaat in data.quran.items() for entry in ayaat}
+        self.assertEqual(len(madani), 6236)
+        self.assertEqual(set(data.quran_indopak), madani)
+
+    def test_every_ayah_is_written_in_both_editions_unchanged(self):
+        for number, surah in data.SURAHS.items():
+            note = surah_index.build(surah)
+            for entry in data.quran[str(number)]:
+                ayah = entry["verse"]
+                for edition, text in (
+                    ("madani", entry["text"]),
+                    ("indopak", data.quran_indopak[f"{number}:{ayah}"]["text"]),
+                ):
+                    self.assertIn(f'<span data-script="{edition}">{text}</span>', note,
+                                  f"{number}:{ayah} {edition}")
+
+    def test_an_ayah_page_holds_both(self):
+        text = ayah_notes.arabic_text(2, 255)
+        self.assertIn(data.quran["2"][254]["text"], text)
+        self.assertIn(data.quran_indopak["2:255"]["text"], text)
 
 
 if __name__ == "__main__":

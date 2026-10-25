@@ -14,7 +14,7 @@ it, and under it is the whole text, ayah by ayah, each a link to its own page.
 
 import config
 import quranConnections as connections
-from tadabbur import data, notes
+from tadabbur import data, mushaf, notes
 
 # Says what kind of page this is, so the site leaves out its own title,
 # properties box and reading time: the note's head says them.
@@ -97,13 +97,14 @@ def _ayah(surah: data.Surah, ayah: int, texts: dict) -> str:
     and the site can lay the parts out and hide a language.
 
     The Arabic carries the ayah's number as its id, so a link to #255 lands
-    on it; the ayah's own page links back that way.
+    on it; the ayah's own page links back that way. It holds the ayah in both
+    editions (mushaf.py), and the site shows the one the reader chose.
     """
     tags = connections.get_ayah_themes(surah.number, ayah)
     themes = notes.theme_links(tags, connections.THEMES, config.THEMES_DIR)
     lines = [
         f"- [[{surah.note_name(ayah)}|{ayah}]] "
-        f'<span lang="ar" id="{ayah}">{texts["arabic"]}</span>',
+        f'<span lang="ar" id="{ayah}">{mushaf.spans(mushaf.texts(surah.number, ayah))}</span>',
         f'  <span lang="en">{texts["english"]}</span>',
         f'  <span lang="ur">{texts["urdu"]}</span>',
     ]
@@ -116,12 +117,11 @@ def _text(surah: data.Surah) -> str:
     """The whole surah, ayah by ayah, with the Bismillah over it where it has one."""
     key = str(surah.number)
     opening = (
-        f'<p class="bismillah" lang="ar">{config.BISMILLAH}</p>\n\n'
+        f'<p class="bismillah" lang="ar">{mushaf.spans(mushaf.bismillah())}</p>\n\n'
         if surah.number not in (1, 9) else ""
     )
     ayaat = "".join(
         _ayah(surah, ayah, {
-            "arabic": data.quran[key][ayah - 1]["text"],
             "english": data.english[key][ayah - 1]["text"],
             "urdu": data.urdu[key][ayah - 1]["text"],
         })
