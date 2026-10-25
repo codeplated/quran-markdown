@@ -824,9 +824,43 @@ class NamedAyaat(unittest.TestCase):
         return next(p for p in data.personalities if p["id"] == person_id)
 
     def test_plain_takes_off_harakat_marks_and_hamza(self):
-        self.assertEqual(named.plain("يَٰمُوسَىٰٓ"), "يموسي")
-        self.assertEqual(named.plain("إِبۡرَٰهِـۧمَ"), "ابرهم")
+        self.assertEqual(named.plain("يَٰمُوسَىٰٓ"), "ياموسي")
+        self.assertEqual(named.plain("إِبۡرَٰهِـۧمَ"), "ابراهم")
         self.assertEqual(named.plain("ءَادَمَ"), "ادم")
+
+    def test_the_dagger_alif_keeps_two_words_apart(self):
+        self.assertEqual(named.plain("قَٰرُونَ"), "قارون")         # Qarun
+        self.assertEqual(named.plain("قُرُونًا"), "قرونا")          # generations
+        self.assertEqual(named.plain("ٱلۡمُنَٰفِقِينَ"), "المنافقين")  # the hypocrites
+        self.assertEqual(named.plain("وَٱلۡمُنفِقِينَ"), "والمنفقين")  # and those who spend
+
+    def test_only_a_written_vocative_is_o(self):
+        """يَزِيدُ ("increases") starts with ي but is not "O Zayd"."""
+        self.assertFalse(named.says(17, 82, ["زيد"]))
+        self.assertTrue(named.says(33, 37, ["زيد"]))
+
+    def test_names_that_are_also_words_count_as_the_quran_does(self):
+        """Each of these was read ayah by ayah; the counts are the Quran's own."""
+        for person_id, count in (("yahya", 5), ("hud", 7), ("salih", 9), ("malik", 1),
+                                 ("people_of_aad", 23), ("qarun", 4), ("zayd", 1),
+                                 ("munafiqqun", 24)):
+            self.assertEqual(len(named.naming(self.person(person_id))), count, person_id)
+
+    def test_every_other_word_is_a_match_and_not_on_the_page(self):
+        """An entry in not_the_name that no longer matches is stale; one in
+        mentioned_in contradicts it."""
+        for person in data.personalities:
+            listed = {tuple(ref) for ref in person["mentioned_in"]}
+            for ref in person.get("not_the_name", {}):
+                surah, ayah = (int(n) for n in ref.split(":"))
+                self.assertTrue(named.says(surah, ayah, person["named_as"]), f"{person['id']} {ref}")
+                self.assertNotIn((surah, ayah), listed, f"{person['id']} {ref}")
+                self.assertNotIn((surah, ayah), personalities.references(person), ref)
+
+    def test_the_listing_counts_the_named_ayaat(self):
+        line = personalities.index_line(self.person("musa"))
+        self.assertIn('<span class="count">131 <span class="unit">ayaat by name</span>', line)
+        self.assertNotIn('class="count"', personalities.index_line(self.person("abu_bakr")))
 
     def test_every_form_is_plain_and_is_in_the_quran(self):
         """A typo in `named_as` would quietly mark nothing."""
@@ -1008,7 +1042,7 @@ class PersonalitiesPage(unittest.TestCase):
         adam = next(p for p in data.personalities if p["id"] == "adam")
         self.assertRegex(personalities.index_line(adam),
                          r'^- \[\[Adam — [^|]+\|Adam\]\] <span lang="ar">[^<]+</span> '
-                         r'<span class="count">\d+ <span class="unit">ayaat</span></span> '
+                         r'<span class="count">\d+ <span class="unit">ayaat by name</span></span> '
                          r'<small><span class="path" data-rank="1">Straight Path</span> · '
                          r'Beginning of humanity · <span lang="ur">[^<]+</span></small>$')
 

@@ -353,7 +353,7 @@ run `python tag_audit.py` (`--write` refreshes the progress table,
 ### `data/quran_personalities.json`
 Fields: `id`, `name_arabic`, `name_english`, `name_urdu`, `also_known_as`,
 `type`, `path`, `path_reason`, `era`, `mentioned_in`, `named_as`,
-`name_is_common_word` (optional), `story`, `story_summary`, `urdu_summary`,
+`not_the_name` (optional), `story`, `story_summary`, `urdu_summary`,
 `lessons`, `connections`, `tags`
 
 **A person's ayaat** (`personalities.references`) are `mentioned_in`, plus
@@ -361,10 +361,19 @@ every ayah in the Quran that says the name (`named_as`), plus every ayah
 tagged with the person's own `story` theme (story_nuh; `null` for those
 without one). None is left out (owner, 2026-10-25: "Children of Adam" is about
 Adam in a way, "Isa son of Maryam" about both); the site's switch shows the
-named ones or the rest. `name_is_common_word: true` turns the whole-Quran
-search off where a word of the name is also an ordinary word (صالح
-"righteous", ملك "king", قرون "generations", يحيي "gives life"); add such a
-person's other named ayaat to `mentioned_in` by hand.
+named ones or the rest. `not_the_name` lists, by "surah:ayah", the ayaat
+where a word of the name is spelt, harakat and all, like an ordinary word, with
+what it means there: يَحۡيَىٰ "he lives" (Yahya), هُود "Jews" (Hud), صَٰلِح
+"righteous" (Salih), عَاد "returns" (Aad), مَٰلِك "Sovereign" (Malik). Each was
+read (2026-10-25), and the named counts then match the Quran's own (Yahya 5,
+Hud 7, Salih 9, Aad 23); a test holds them. Spellings the harakat already
+separate need no entry: `plain` keeps the dagger alif (قَٰرُون Qarun, قُرُون
+"generations") and takes only a written يَٰ as the vocative (يَزِيدُ is not "O
+Zayd"). A new form must be checked the same way: run `named.everywhere` on it
+and read every ayah it finds.
+
+The Personalities page's number is the named ayaat (`named_count`); a note
+lists all of `references`.
 
 **named_as:** the words the Quran uses for the figure's name, spelt as the
 Madani text spells them without harakat, marks or hamza (`named.plain`):

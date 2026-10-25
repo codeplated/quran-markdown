@@ -1168,7 +1168,11 @@
     "named_as": [
       "هود"
     ],
-    "name_is_common_word": true,
+    "not_the_name": {
+      "2:111": "Jews",
+      "2:135": "Jews",
+      "2:140": "Jews"
+    },
     "story": "story_hud",
     "story_summary": "Sent to the people of Aad — a powerful civilization in ancient Arabia known for their towering pillars and physical strength. They were arrogant about their power ('Who is mightier than us?'). Hud called them to worship Allah alone, abandon arrogance, and stop oppressing others. They rejected and mocked him. Allah sent a violent wind that destroyed them for seven nights and eight days (69:6-7). Hud and the believers were saved.",
     "urdu_summary": "عاد قوم کی طرف بھیجے گئے — طاقتور اور متکبر لوگ۔ توحید کی دعوت دی، انہوں نے انکار کیا۔ سات راتیں آٹھ دن کی آندھی نے انہیں تباہ کر دیا۔ ہود اور مومنین بچ گئے۔",
@@ -1428,9 +1432,44 @@
       ]
     ],
     "named_as": [
-      "صلح"
+      "صالح"
     ],
-    "name_is_common_word": true,
+    "not_the_name": {
+      "2:62": "righteous",
+      "5:69": "righteous",
+      "7:189": "righteous",
+      "7:190": "righteous",
+      "9:102": "righteous",
+      "9:120": "righteous",
+      "11:46": "righteous",
+      "16:97": "righteous",
+      "18:82": "righteous",
+      "18:88": "righteous",
+      "18:110": "righteous",
+      "19:60": "righteous",
+      "20:82": "righteous",
+      "23:51": "righteous",
+      "23:100": "righteous",
+      "25:70": "righteous",
+      "25:71": "righteous",
+      "27:19": "righteous",
+      "28:67": "righteous",
+      "28:80": "righteous",
+      "30:44": "righteous",
+      "32:12": "righteous",
+      "33:31": "righteous",
+      "34:11": "righteous",
+      "34:37": "righteous",
+      "35:37": "righteous",
+      "40:40": "righteous",
+      "41:33": "righteous",
+      "41:46": "righteous",
+      "45:15": "righteous",
+      "46:15": "righteous",
+      "64:9": "righteous",
+      "65:11": "righteous",
+      "66:4": "the righteous (of the believers)"
+    },
     "story": "story_salih",
     "story_summary": "Sent to Thamud, a people who carved homes in mountains. Given the miracle of the she-camel of Allah — a sign, told to let her graze freely and drink from the water. If they harmed her, punishment would come. They hamstrung the she-camel. Salih warned them of three days. On the third day, a mighty blast (sayhah) destroyed them. The story is a stark lesson about respecting divine signs and the consequences of crossing clear boundaries.",
     "urdu_summary": "ثمود قوم کی طرف بھیجے گئے جو پہاڑوں میں گھر تراشتے تھے۔ اونٹنی کا معجزہ دیا گیا — اسے آزاد چھوڑیں، پانی پینے دیں۔ انہوں نے اونٹنی کی کونچیں کاٹ دیں۔ تین دن کی مہلت دی گئی۔ تیسرے دن چنگھاڑ نے سب کو ہلاک کر دیا۔",
@@ -2144,8 +2183,8 @@
       ]
     ],
     "named_as": [
-      "ابرهيم",
-      "ابرهم"
+      "ابراهيم",
+      "ابراهم"
     ],
     "story": "story_ibrahim",
     "story_summary": "Born in Ur (Iraq), raised in a polytheist family where his father Azar carved idols. As a youth he questioned the idols, stars, moon, and sun — rejecting each when they set or proved powerless. He smashed the idols of his people, was thrown into a fire by Nimrod — the fire was made cool and safe for him. He left his homeland, traveled to multiple lands. He took his wife Hajar and infant son Ismail to the barren valley of Makkah and left them by Allah's command. The well of Zamzam appeared. Later commanded to sacrifice his son Ismail — both submitted, and Allah ransomed Ismail with a great sacrifice. He built the Kaaba with Ismail and made the famous dua for his descendants. His whole life was a series of tests, all of which he passed. Allah called him 'Khalilullah' — His close friend.",
@@ -2420,7 +2459,7 @@
       ]
     ],
     "named_as": [
-      "اسمعيل"
+      "اسماعيل"
     ],
     "story": "story_ismail",
     "story_summary": "Son of Ibrahim and Hajar, left as an infant in the barren valley of Makkah. The Zamzam well appeared for him. When old enough, Ibrahim told him of the dream command to sacrifice him. Ismail's response was immediate and complete submission: 'Do what you are commanded; you will find me, if Allah wills, of the patient' (37:102). He laid himself down. Allah ransomed him with a great sacrifice. Later he helped his father build the Kaaba. He is the ancestor of the Prophet Muhammad ﷺ.",
@@ -3048,7 +3087,7 @@
       ]
     ],
     "named_as": [
-      "اسحق"
+      "اسحاق"
     ],
     "story": "story_ishaq",
     "story_summary": "Son of Ibrahim and Sarah, born miraculously to an elderly barren woman. Promised by angels as a bearer of knowledge (37:113). Father of Yaqub (Jacob), grandfather of Yusuf. Ancestor of all the Israelite prophets. His miraculous birth from an old mother confirmed the unlimited power of Allah.",
@@ -5895,7 +5934,7 @@
       ]
     ],
     "named_as": [
-      "هرون"
+      "هارون"
     ],
     "story": "story_harun",
     "story_summary": "Brother of Musa, given as a helper/prophet to assist in the mission to Pharaoh. When Musa went to receive the Torah, he left Harun in charge. During the forty days, the Samiri led the Israelites into golden calf worship. Harun tried to stop them but was nearly killed — he prioritized not causing division over maintaining order. When Musa returned furiously, he grabbed Harun by the head and beard. Harun explained he had tried but feared causing disunity. Musa prayed for both himself and Harun. Harun died before reaching the promised land.",
@@ -6573,7 +6612,7 @@
       ]
     ],
     "named_as": [
-      "همن"
+      "هامان"
     ],
     "story": null,
     "story_summary": "Fir'awn's chief minister and close ally in oppression. Fir'awn commanded him to build a tower so high they could 'reach Moses's God' — a mockery of divine transcendence. He was the architect of a system of oppression. He and Fir'awn and Qarun are cited together as a trio of those who were destroyed (29:39). His role represents those who enable and implement tyrants — not the tyrant themselves, but their architects of oppression.",
@@ -6646,9 +6685,8 @@
       ]
     ],
     "named_as": [
-      "قرون"
+      "قارون"
     ],
-    "name_is_common_word": true,
     "story": null,
     "story_summary": "A man from Bani Israel who was given such enormous wealth that the keys to his treasures required a group of strong men to carry. He paraded before his people in his finery, causing some to wish they had what he had. The righteous advised him to seek the next world and not forget his share in this one, and to do good as Allah had done good to him. He replied: 'I have been given this because of knowledge I have.' He was swallowed into the earth along with his treasures. Those who had envied him said, 'It is Allah who extends provision to whom He wills... had Allah not favored us, He would have caused it to swallow us too.'",
     "urdu_summary": "بنی اسرائیل میں سے ایک شخص جسے اتنی دولت دی گئی کہ خزانوں کی چابیاں اٹھانے کے لیے قوی آدمیوں کی جماعت چاہیے تھی۔ کہا: 'یہ میرے اپنے علم کی وجہ سے ملا ہے'۔ زمین میں دھنس گیا اپنے خزانوں سمیت (28:81)۔",
@@ -7208,7 +7246,7 @@
       ]
     ],
     "named_as": [
-      "سليمن"
+      "سليمان"
     ],
     "story": "story_sulayman",
     "story_summary": "Son of Dawud, given an unrivalled kingdom (38:35) — command over wind, jinn, birds, and human armies. Could understand the language of all creatures. The ant's speech (27:18-19) — he heard the ant warning others and smiled in gratitude, making dua to do righteous deeds pleasing to Allah. Communicated with the Hudhud (hoopoe bird) about Bilqis, Queen of Sheba. Her throne was transported from Yemen to Palestine by a jinn before she arrived. The Quran corrects the biblical account — Sulayman did not practice magic; those who claimed he did were liars (2:102). He tested himself when his kingdom was shaken and prayed for forgiveness and an unrivalled kingdom — it was granted.",
@@ -8384,7 +8422,11 @@
     "named_as": [
       "يحيي"
     ],
-    "name_is_common_word": true,
+    "not_the_name": {
+      "8:42": "he lives",
+      "20:74": "he lives",
+      "87:13": "living"
+    },
     "story": "story_yahya",
     "story_summary": "Son of Zakariyya, named by Allah before his birth — a unique honor. Given wisdom while still a child. Described as having tenderness, purity, and righteousness from his very nature. Kind to his parents, not arrogant or disobedient. Peace upon him the day he was born, the day he dies, and the day he is raised alive — the same blessing given to Isa (19:33). He was the first to confirm Isa as a prophet.",
     "urdu_summary": "زکریا کے بیٹے، پیدائش سے پہلے اللہ نے نام رکھا۔ بچپن سے حکمت دی گئی۔ والدین کا مطیع، گناہ سے پاک، غرور سے دور۔ پیدائش، موت اور اٹھائے جانے کے دن سلام (19:15)۔",
@@ -8773,9 +8815,12 @@
       ]
     ],
     "named_as": [
-      "ملك"
+      "مالك"
     ],
-    "name_is_common_word": true,
+    "not_the_name": {
+      "1:4": "Sovereign (Allah)",
+      "3:26": "Owner (Allah)"
+    },
     "story": null,
     "story_summary": "Named in the Quran in 43:77 where the people of Hell will call out to him: 'O Malik, let your Lord put an end to us!' He will reply: 'Indeed, you will remain.' He is the stern, powerful guardian of Jahannam who carries out divine justice.",
     "urdu_summary": "جہنم کا داروغہ۔ اہل جہنم پکاریں گے: 'اے مالک! تیرا رب ہمیں فنا کر دے' — وہ کہے گا: 'تم رہو گے' (43:77)۔",
@@ -8839,8 +8884,8 @@
       ]
     ],
     "named_as": [
-      "هروت",
-      "مروت"
+      "هاروت",
+      "ماروت"
     ],
     "story": null,
     "story_summary": "Mentioned in 2:102 in the context of correcting the falsehood that Sulayman practiced magic. The two angels were in Babylon and taught people magic — but not without first warning them: 'We are only a trial, so do not disbelieve.' What they taught separated husband from wife. They could harm no one except by Allah's permission. Those who chose to learn from them chose harm over benefit. This ayah establishes: magic is real, it is disbelief, and it was not connected to Sulayman.",
@@ -9331,7 +9376,6 @@
     "named_as": [
       "زيد"
     ],
-    "name_is_common_word": true,
     "story": null,
     "story_summary": "The freed slave and adopted son of the Prophet ﷺ. The only companion mentioned by name in the Quran. When he divorced his wife Zaynab bint Jahsh, Allah commanded the Prophet ﷺ to marry her — to establish that adoption does not create biological son status, and that a man may marry his adopted son's ex-wife. The Prophet had hidden the command out of fear of people's reaction — Allah addressed this in 33:37. A profound lesson about following divine command despite social pressure.",
     "urdu_summary": "نبی ﷺ کے آزاد کردہ غلام اور متبنیٰ بیٹے — قرآن میں نام سے ذکر ہونے والے واحد صحابی (33:37)۔ اپنی بیوی کو طلاق دی تو اللہ نے نبی کو اس سے نکاح کا حکم دیا — متبنیٰ کا رشتہ ختم کرنے کی شرعی وضاحت کے لیے۔",
@@ -9400,7 +9444,7 @@
       ]
     ],
     "named_as": [
-      "لقمن"
+      "لقمان"
     ],
     "story": "story_luqman",
     "story_summary": "A wise man mentioned in the Quran who was given wisdom by Allah (31:12). Not confirmed as a prophet. The Quran records his advice to his son across seven ayaat — a complete guide to raising a God-conscious child: do not associate partners with Allah, honor your parents (but not into disobedience to Allah), even if a deed is the weight of a mustard seed Allah will bring it forth, establish prayer, command good, forbid evil, be patient on what befalls you, do not turn your face from people in pride, walk with modesty, lower your voice.",
@@ -9553,7 +9597,7 @@
       ]
     ],
     "named_as": [
-      "عمرن"
+      "عمران"
     ],
     "story": null,
     "story_summary": "Father of Maryam, chosen by Allah among the families (3:33). His wife Hannah made a vow to dedicate her unborn child to Allah's service — the child turned out to be a girl (Maryam), not the boy she expected. Hannah said: 'The male is not like the female' — acknowledging her surprise. Allah accepted the dedication and made Maryam among the greatest of people. Imran is the grandfather of Isa through Maryam.",
@@ -9873,7 +9917,7 @@
       ]
     ],
     "named_as": [
-      "بني اسريل"
+      "بني اسرايل"
     ],
     "story": "story_bani_israil",
     "story_summary": "The descendants of Yaqub (Israel), given immense blessings: prophets, scripture, miracles, liberation from Pharaoh, the split sea, provision of manna and quail, forgiveness of the golden calf. Yet they repeatedly broke their covenant, asked to see Allah directly, worshipped the golden calf, killed their prophets, altered their scriptures, and violated the Sabbath. The Quran addresses them extensively — both to remind them of their blessings and to warn them of their transgressions. The pattern: blessing → ingratitude → punishment → repentance → blessing — repeated.",
@@ -10059,7 +10103,14 @@
     "named_as": [
       "عاد"
     ],
-    "name_is_common_word": true,
+    "not_the_name": {
+      "2:173": "transgressing",
+      "2:275": "returns",
+      "5:95": "returns",
+      "6:145": "transgressing",
+      "16:115": "transgressing",
+      "36:39": "returns"
+    },
     "story": null,
     "story_summary": "A powerful, arrogant civilization in ancient Arabia known for their towering pillars (89:7). They asked: 'Who is mightier than us?' They rejected their prophet Hud and were destroyed by a violent wind (reeh sarsar) that lasted seven nights and eight days continuously — it left them like hollow trunks of palm trees (69:7). Their ruins are referenced in the Quran. They are the archetypal example of arrogance destroyed.",
     "urdu_summary": "قدیم عرب کی طاقتور قوم — 'ہم سے قوی کون ہے؟' ہود کو جھٹلایا۔ سات رات آٹھ دن کی تیز آندھی — کھجور کے ٹھونٹھوں کی طرح گرے (69:7)۔",
@@ -10379,7 +10430,7 @@
     "named_as": [
       "قوم لوط",
       "ال لوط",
-      "اخون لوط"
+      "اخوان لوط"
     ],
     "story": null,
     "story_summary": "The people of Sodom and Gomorrah who had normalized homosexual acts as a public practice (going beyond this to robbery and other transgressions). They rejected Lut's call. When the angels came as guests, the people rushed to Lut's house demanding access to them. The cities were destroyed — turned upside down with stones of hardened clay raining down on them (11:82-83). Their destruction is referenced extensively throughout the Quran as a warning.",
@@ -10518,7 +10569,7 @@
       ]
     ],
     "named_as": [
-      "اصحب السبت"
+      "اصحاب السبت"
     ],
     "story": null,
     "story_summary": "A community by the sea who were forbidden from fishing on the Sabbath (Saturday). The fish would come abundantly on Saturday and be scarce other days — a specific test. They devised a trick: they set nets on Friday, collected fish on Sunday. They thought they were technically not violating the Sabbath. When they refused the warning of the righteous among them, Allah transformed them into apes as punishment. The Quran references this as a 'deterrent punishment' for those before them and a lesson for the righteous.",
@@ -10626,7 +10677,7 @@
       ]
     ],
     "named_as": [
-      "اصحب الكهف"
+      "اصحاب الكهف"
     ],
     "story": "story_ashab_al_kahf",
     "story_summary": "A group of young men (with their dog) who rejected the polytheism of their society and took refuge in a cave. 'They were youths who believed in their Lord, and We increased them in guidance.' They prayed: 'Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.' Allah caused them to sleep for 309 years. When they awoke they thought they had slept a day or part of a day. They sent one with money to buy food, warning him to be quiet about them. The city had changed to a believing community. Their story confirmed the resurrection — a direct divine proof that sleep is a kind of death and waking is a kind of resurrection.",
@@ -10690,7 +10741,7 @@
       ]
     ],
     "named_as": [
-      "اصحب الاخدود"
+      "اصحاب الاخدود"
     ],
     "story": null,
     "story_summary": "Rulers who dug a trench, filled it with fire, and burned alive believers who refused to renounce their faith. The Quran condemns the persecutors and says they are in the punishment of the burning fire (85:10). The believers who were thrown in and died are implied to be in Jannah — 'the companions of Paradise' (85:11). The story is referenced as one of the gravest crimes against believers. Their only crime was that they believed in Allah the Mighty, the Praiseworthy (85:8).",
@@ -10950,11 +11001,10 @@
       ]
     ],
     "named_as": [
-      "المنفقين",
-      "المنفقون",
-      "المنفقت"
+      "المنافقين",
+      "المنافقون",
+      "المنافقات"
     ],
-    "name_is_common_word": true,
     "story": null,
     "story_summary": "The hypocrites of Madinah who outwardly professed Islam while concealing disbelief. Led by Abdullah ibn Ubayy ibn Salul (though he is not named in the Quran). They would say 'We believe' then privately say 'We are only mocking.' They undermined the Muslim community, spread discord, refused to fight, returned from battles, and threatened to expel the Prophet from Madinah. A whole surah (Al-Munafiqun) addresses them. They are described as 'in the lowest depths of the Fire' (4:145) — below even the open disbelievers.",
     "urdu_summary": "مدینہ کے منافقین جو ظاہر میں مسلمان، باطن میں کافر۔ اللہ ان کا مذاق اڑا رہا ہے (2:15)۔ مسجد اور جماعت میں شرکت — لیکن نماز میں سستی (4:142)۔ جہنم کے سب سے نچلے طبقے میں (4:145)۔",

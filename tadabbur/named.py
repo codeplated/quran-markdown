@@ -15,28 +15,41 @@ the Quran never names them (Abu Bakr, Hawwa, Khidr).
 
 `everywhere` finds every ayah in the Quran that says the name, so a person's
 page lists all of them (personalities.references), "children of Adam" and
-"Isa son of Maryam" included. Where a word of the name is also an ordinary
-word (صالح "righteous", ملك "king", قرون "generations"), the person is marked
-`name_is_common_word` and only the ayaat already on their page are tested.
+"Isa son of Maryam" included. A few names are spelt, harakat and all, like an
+ordinary word: يَحۡيَىٰ is Yahya and "he lives", هُود is Hud and "Jews", صَٰلِح
+Salih and "righteous", عَاد Aad and "returns". Every such ayah was read and is
+listed in the person's `not_the_name`, with what the word means there; those
+are neither on the page nor marked "Named".
 """
 
+import re
 import unicodedata
 from functools import lru_cache
 
 from tadabbur import data
 
 # What may be joined to the front of a name: and, so, with, for, as, and the
-# vocative يا, which the Madani text writes onto the name (يَٰمُوسَىٰٓ) and
-# which `plain` leaves as ي or يا.
-_BEFORE = ("", "و", "ف", "ب", "ل", "ك", "ي", "يا",
-           "وب", "ول", "فب", "فل", "وي", "ويا")
+# vocative يا, which the Madani text writes onto the name (يَٰمُوسَىٰٓ).
+_BEFORE = ("", "و", "ف", "ب", "ل", "ك", "يا", "وب", "ول", "فب", "فل", "ويا")
+
+# The vocative as the Madani text writes it, at the front of a word: ي, a
+# fatha, then the dagger alif (يَٰ, or يَـٰ before a hamza). Only this is "O";
+# a word that merely starts with ي (يَزِيدُ, "increases") is not "O Zayd".
+_VOCATIVE = re.compile("^([وف]?)\u064A\u064E\u0640?\u0670")
 # And to the end: the alif of the accusative (نُوحًا, لُوطًا).
 _AFTER = ("", "ا")
 
 
 def plain(text: str) -> str:
-    """Arabic without harakat, Quranic marks, tatweel or hamza, its alifs and
-    final letters made one: what `named_as` is written in."""
+    """
+    Arabic without harakat, Quranic marks, tatweel or hamza, its alifs and
+    final letters made one: what `named_as` is written in. The dagger alif is
+    kept as an alif (قَٰرُونَ is قارون, not قرون, "generations"; ٱلۡمُنَٰفِقِينَ is
+    المنافقين, not المنفقين, "those who spend"), except over a final ى, where it
+    only says how ى is read (مُوسَىٰ). The vocative is written يا.
+    """
+    text = " ".join(_VOCATIVE.sub("\\1يا", word) for word in text.split(" "))
+    text = text.replace("\u0649\u0670", "\u0649")
     letters = []
     for char in text:
         if char in "ٱأإآ":
@@ -45,6 +58,8 @@ def plain(text: str) -> str:
             char = "ي"
         elif char == "ة":
             char = "ه"
+        elif char == "\u0670":
+            char = "ا"
         elif char in "ـء" or "ۖ" <= char <= "ۭ":
             continue
         elif unicodedata.category(char) in ("Mn", "Me", "Cf"):
@@ -93,8 +108,16 @@ def everywhere(forms: tuple) -> frozenset:
             for verse in verses if says(int(surah), verse["verse"], forms)})
 
 
+def _other_word(person: dict) -> set:
+    """The ayaat where a word of the name means something else."""
+    return {tuple(int(n) for n in ref.split(":")) for ref in person.get("not_the_name", {})}
+
+
+def naming(person: dict) -> set:
+    """Every (surah, ayah) in the Quran that says the person's name."""
+    return everywhere(tuple(person.get("named_as", []))) - _other_word(person)
+
+
 def ayaat(person: dict, refs) -> set:
     """The (surah, ayah) pairs in `refs` that say the person's name."""
-    forms = person.get("named_as", [])
-    return {(surah, ayah) for surah, ayah in refs
-            if forms and says(surah, ayah, forms)}
+    return set(refs) & naming(person)
