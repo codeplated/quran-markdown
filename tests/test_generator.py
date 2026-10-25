@@ -862,8 +862,11 @@ class NamedAyaat(unittest.TestCase):
 
     def test_the_listing_counts_the_named_ayaat(self):
         line = personalities.index_line(self.person("musa"))
-        self.assertIn('<span class="count">131 <span class="unit">ayaat by name</span>', line)
-        self.assertNotIn('class="count"', personalities.index_line(self.person("abu_bakr")))
+        self.assertIn('<span class="count">131 <span class="unit">named</span></span> '
+                      '<span class="count not-named">311 <span class="unit">not named</span></span>', line)
+        # Never named: 0 named, and the ayaat about him
+        self.assertIn('<span class="count">0 <span class="unit">named</span>',
+                      personalities.index_line(self.person("abu_bakr")))
 
     def test_every_form_is_plain_and_is_in_the_quran(self):
         """A typo in `named_as` would quietly mark nothing."""
@@ -1053,7 +1056,8 @@ class PersonalitiesPage(unittest.TestCase):
         adam = next(p for p in data.personalities if p["id"] == "adam")
         self.assertRegex(personalities.index_line(adam),
                          r'^- \[\[Adam — [^|]+\|Adam\]\] <span lang="ar">[^<]+</span> '
-                         r'<span class="count">\d+ <span class="unit">ayaat by name</span></span> '
+                         r'<span class="count">\d+ <span class="unit">named</span></span> '
+                         r'<span class="count not-named">\d+ <span class="unit">not named</span></span> '
                          r'<small><span class="path" data-rank="1">Straight Path</span> · '
                          r'Beginning of humanity · <span lang="ur">[^<]+</span></small>$')
 

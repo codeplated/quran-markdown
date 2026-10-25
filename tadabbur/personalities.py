@@ -23,8 +23,9 @@ from tadabbur import ayah_list, data, named, notes
 # one. The site's styling and script look for both.
 INDEX_CLASS = "people-index"
 
-COUNTS_NOTE = ("The number beside a name is how many ayaat say that name in "
-               "the Arabic. Its page lists those and every other ayah about it.")
+COUNTS_NOTE = ("The two numbers beside a name count its ayaat: **Named**, those "
+               "whose Arabic says the name, and **Not named**, those about it "
+               "that do not. Its page lists both, with a switch between them.")
 
 PATH_META = {
     "straight": ("Straight Path", "صراط مستقیم"),
@@ -324,9 +325,10 @@ def generate() -> tuple:
 def index_line(person: dict) -> str:
     """
     One figure on the Personalities page: the name as a link, the Arabic name,
-    how many ayaat say the name (owner, 2026-10-25: the page's number is the
-    named ayaat; the note lists the rest too), and in the details its path, its
-    era and its name in Urdu.
+    how many ayaat say the name and how many are about it without the name
+    (owner, 2026-10-25: both numbers, as the switch on its page has them; the
+    named one is what "Most Named" sorts by), and in the details its path, its
+    era and its name in Urdu. A figure with no ayaat has no numbers.
 
     Each part is in its own element so the site can lay them out, filter on
     them, sort by the count and group by the path. The path carries its place
@@ -334,7 +336,7 @@ def index_line(person: dict) -> str:
     are marked here, at the source: the two share most of their letters, so the
     site could only guess.
     """
-    count = named_count(person)
+    total, named_ayaat = ayah_count(person), named_count(person)
     rank = list(PATH_NAMES).index(person["path"]) + 1 if person["path"] in PATH_NAMES else 0
     details = " · ".join(part for part in (
         f'<span class="path" data-rank="{rank}">{path_name(person)}</span>',
@@ -345,7 +347,9 @@ def index_line(person: dict) -> str:
     return " ".join(part for part in (
         f"- [[{note_name(person)}|{person['name_english']}]]",
         f'<span lang="ar">{person["name_arabic"]}</span>',
-        notes.index_count(count, "ayah by name", "ayaat by name") if count else "",
+        (f'<span class="count">{named_ayaat:,} <span class="unit">named</span></span> '
+         f'<span class="count not-named">{total - named_ayaat:,} <span class="unit">not named</span></span>')
+        if total else "",
         f"<small>{details}</small>",
     ) if part)
 
