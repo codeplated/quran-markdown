@@ -194,8 +194,8 @@ and tag the next surahs."*
 - `data/quran_personalities.py` is out of sync with the JSON: `connections` already
   differed for 6 entries before this work, and tags now differ for all 79.
   `main.py` reads only the JSON.
-- `munkar_nakeer` and `sumayyah` have no `mentioned_in` ayaat (neither is named in the
-  Quran).
+- `munkar_nakeer` and `sumayyah` had no ayaat at all, named or not (both are known from
+  hadith); removed 2026-10-25 at the owner's request. 77 figures.
 - Asma notes are written without reading back the personal section after
   `GENERATED:END`, so anything written there would be overwritten on the next run.
 
@@ -231,6 +231,7 @@ and tag the next surahs."*
 | 2026-09-18 | Emojis removed from `THEMES` (5-tuple → 4-tuple). Index gained a **Notes** column from `main.theme_counts()` — ayaat + personalities + Names per tag. |
 | 2026-10-13 | New theme `success_failure` on 196 ayaat (see the changelog). 140 themes. |
 | 2026-10-25 | Twelve story themes on 491 ayaat (see "Stories of their own"). 152 themes. |
+| 2026-10-25 | Munkar and Nakeer and Sumayyah removed: no ayaat named or not. 77 personalities. |
 
 ---
 

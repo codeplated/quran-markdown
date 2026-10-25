@@ -8777,33 +8777,6 @@
     ]
   },
   {
-    "id": "munkar_nakeer",
-    "name_arabic": "مُنكَر وَنَكِير",
-    "name_english": "Munkar and Nakeer",
-    "name_urdu": "منکر و نکیر",
-    "also_known_as": [
-      "The Two Questioners of the Grave"
-    ],
-    "type": "angel",
-    "path": "straight",
-    "path_reason": "Carry out Allah's will in questioning the dead; referenced in hadith extensively though not named in Quran",
-    "era": "The realm of the grave (Barzakh)",
-    "mentioned_in": [],
-    "named_as": [],
-    "story": null,
-    "story_summary": "Referenced in hadith rather than named in the Quran, but connected to Quranic ayaat about the life of Barzakh (the grave). Allah affirms the believers in the grave (14:27): 'Allah keeps firm those who believe, with the firm word, in worldly life and in the Hereafter.' These two angels question the soul about its Lord, its religion, and its prophet.",
-    "urdu_summary": "قبر کے دو سوال کرنے والے فرشتے — رب کون، دین کیا، نبی کون؟ قرآن میں بالواسطہ اشارہ (14:27)۔",
-    "lessons": [
-      "The answers you give in the grave reflect the life you lived above it"
-    ],
-    "connections": [],
-    "tags": [
-      "angels",
-      "death_reminder",
-      "iman"
-    ]
-  },
-  {
     "id": "malik",
     "name_arabic": "مَالِك",
     "name_english": "Malik (Keeper of Hell)",
@@ -9280,8 +9253,7 @@
       "Despite great social power and intellect, he chose destruction"
     ],
     "connections": [
-      "muhammad",
-      "sumayyah"
+      "muhammad"
     ],
     "tags": [
       "story_muhammad",
@@ -9289,41 +9261,6 @@
       "kufr",
       "kibr",
       "battle_badr"
-    ]
-  },
-  {
-    "id": "sumayyah",
-    "name_arabic": "سُمَيَّة",
-    "name_english": "Sumayyah bint Khayyat",
-    "name_urdu": "سمیہ رضی اللہ عنہا",
-    "also_known_as": [
-      "First Martyr of Islam",
-      "Umm Ammar"
-    ],
-    "type": "companion",
-    "path": "straight",
-    "path_reason": "First martyr of Islam; died under torture refusing to renounce faith",
-    "era": "Early Islam, Makkah",
-    "mentioned_in": [],
-    "named_as": [],
-    "story": null,
-    "story_summary": "Though not named in the Quran directly, she is the first martyr of Islam — an elderly freed slave woman who was tortured by Abu Jahl for her faith. She refused to renounce Islam and was killed by Abu Jahl with a spear. Her husband Yasir and son Ammar were also tortured. The Prophet ﷺ would pass by them saying 'Be patient, family of Yasir — your promised place is Paradise.' The Quran's general ayaat about those who are oppressed for their faith (16:106, 22:58-59) encompass her story.",
-    "urdu_summary": "اسلام کی پہلی شہیدہ — بوڑھی خاتون۔ ابو جہل نے نیزہ مار کر شہید کیا۔ نبی ﷺ نے کہا: 'صبر کرو، جنت وعدہ ہے'۔",
-    "lessons": [
-      "The first blood shed for Islam was that of an elderly woman — weakness in worldly terms, greatest strength in faith",
-      "Patience under torture rather than renouncing truth",
-      "Divine promise of paradise for those killed in faith"
-    ],
-    "connections": [
-      "abu_jahl",
-      "ammar"
-    ],
-    "tags": [
-      "sahabah",
-      "women",
-      "sabr",
-      "oppression",
-      "iman"
     ]
   },
   {
@@ -9352,7 +9289,6 @@
       "Weeping at the perceived failure — the sincerity of Ammar's faith"
     ],
     "connections": [
-      "sumayyah",
       "abu_jahl",
       "muhammad"
     ],

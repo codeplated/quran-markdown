@@ -951,9 +951,11 @@ class NamedAyaat(unittest.TestCase):
             self.assertIn(line, note)
             self.assertNotIn('class="named"', note)
 
-    def test_a_person_without_ayaat_has_no_line(self):
-        note = personalities.build(self.person("sumayyah"), data.personalities)
-        self.assertNotIn("names", note[note.index("## Mentioned in Quran"):])
+    def test_every_figure_has_ayaat(self):
+        """A figure with none, named or not, is not listed (Munkar and Nakeer
+        and Sumayyah were removed for it, 2026-10-25)."""
+        for person in data.personalities:
+            self.assertTrue(personalities.references(person), person["id"])
 
 
 class RenamedNoteKeepsPersonalSection(unittest.TestCase):
@@ -1081,7 +1083,8 @@ class PersonalitiesPage(unittest.TestCase):
         self.assertEqual(ranks, {"1": "Straight Path", "2": "Mixed Path", "3": "Deviated Path"})
 
     def test_a_figure_with_no_ayaat_listed_has_no_count(self):
-        silent = next(p for p in data.personalities if not personalities.references(p))
+        # None is listed now; a made-up one stands in.
+        silent = dict(data.personalities[0], id="silent", mentioned_in=[], named_as=[], story=None)
         self.assertNotIn('class="count"', personalities.index_line(silent))
 
     def test_the_two_notes_on_paths_follow_the_lists(self):

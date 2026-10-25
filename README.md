@@ -5,7 +5,7 @@ structured Quran dataset into a cross-linked [Obsidian](https://obsidian.md)
 vault — every ayah of all 114 surahs with recitation audio, Arabic text, Urdu
 and English translation, tafsir, and thematic links between them.
 
-It generates **6,400+ notes**: 6,236 ayaat, 99 Names of Allah, 79 Quranic
+It generates **6,400+ notes**: 6,236 ayaat, 99 Names of Allah, 77 Quranic
 personalities, and the indexes that tie them together.
 
 > **Your own writing is safe.** Everything you write below the
@@ -69,7 +69,7 @@ what to fix.
 | [`tadabbur/notes.py`](tadabbur/notes.py) | writing notes, preserving personal sections |
 | [`tadabbur/ayah_notes.py`](tadabbur/ayah_notes.py) | the 6,236 ayah notes |
 | [`tadabbur/asma_notes.py`](tadabbur/asma_notes.py) | the 99 Names of Allah |
-| [`tadabbur/personalities.py`](tadabbur/personalities.py) | the 79 figures and their indexes |
+| [`tadabbur/personalities.py`](tadabbur/personalities.py) | the 77 figures and their indexes |
 | [`tadabbur/explore.py`](tadabbur/explore.py) | the home page's four cards and the Quran's page |
 | [`tadabbur/themes.py`](tadabbur/themes.py) | one note per theme, and the Themes page listing them by category |
 | [`tadabbur/layout.py`](tadabbur/layout.py) | moves an older vault into the section folders |

@@ -26,7 +26,7 @@ tadabbur-generator/
 │   ├── notes.py            ← writing notes & preserving personal sections
 │   ├── ayah_notes.py       ← the 6,236 ayah notes
 │   ├── asma_notes.py       ← the 99 Names of Allah + the Asma Ul Husna page (every Name by category)
-│   ├── personalities.py    ← the 79 figures + the Personalities page (every figure by type)
+│   ├── personalities.py    ← the 77 figures + the Personalities page (every figure by type)
 │   ├── themes.py           ← one note per theme + the Themes page (every theme by category)
 │   ├── explore.py          ← home page (four cards, three entries in each) and the Quran's page
 │   ├── layout.py           ← moves an older vault into the section folders
@@ -43,7 +43,7 @@ tadabbur-generator/
 │   ├── en.json             ← English translation (Sahih International)
 │   ├── ur.json             ← Urdu translation (Maududi, Tafheem ul Quran)
 │   ├── asma_ul_husna.json  ← 99 names of Allah
-│   ├── quran_personalities.json  ← 79 personalities
+│   ├── quran_personalities.json  ← 77 personalities
 │   ├── chapters/{en,ur}.json     ← surah names
 │   ├── ur-bayan-ul-quran/  ← Urdu tafsir (Dr. Israr Ahmad), one JSON per ayah
 │   ├── ur-tazkirul-quran/  ← Urdu tafsir (Maulana Wahiduddin Khan), one JSON per ayah
