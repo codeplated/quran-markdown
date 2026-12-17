@@ -139,6 +139,7 @@ folder a reader lands on therefore writes its own:
 | Folder | Written by | Holds |
 |---|---|---|
 | vault root | `explore.write_index` | the home page: one line on what the site is, the four cards, then what Tadabbur means. A card says what its section holds and how its page can be arranged, then lists three entries from it with their counts. The entries are named in `explore.py` (`THEME_EXAMPLES` …); the counts are computed. The arrangements a card names are the ones the site's listing script offers, so the two change together |
+| vault root | `sources.write_sources` | `Sources.md`: every text, recording and font the site uses, who made it, who publishes it and where the generator took it from, read from `docs/LICENSES.md`'s findings. The site's footer links to it. It names no permission status. Tests check that it credits every tafsir, translation heading, the reciter and every font |
 | `The Quran/` | `explore.write_quran_index` | the Quran page: every surah, one line each, as a listing like the three below |
 | `The Quran/2 - The Cow/` | `surah_index.generate` | the surah itself: a short head (names, place, themes), then every ayah in Arabic, English and Urdu with its themes |
 | `Personalities/` | `personalities._write_master_index` | the Personalities page: every figure under its type, as headings and lists |

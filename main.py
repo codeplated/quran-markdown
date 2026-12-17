@@ -31,7 +31,7 @@ def build(parts: set, quiet: bool) -> None:
     # Imported here so that --help and config errors are reported before the
     # dataset is read into memory.
     from tadabbur import (assets, asma_notes, ayah_notes, explore, layout,
-                          personalities, surah_index, themes)
+                          personalities, sources, surah_index, themes)
 
     moved = layout.migrate()
     if moved and not quiet:
@@ -42,7 +42,8 @@ def build(parts: set, quiet: bool) -> None:
     if "index" in parts:
         explore.write_index()
         explore.write_quran_index()
-        results.append(("Home & Quran pages", None, None))
+        sources.write_sources()
+        results.append(("Home, Quran & Sources pages", None, None))
 
     if "themes" in parts:
         results.append(("Themes", themes.generate(), None))

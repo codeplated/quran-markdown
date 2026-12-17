@@ -18,7 +18,8 @@ from pathlib import Path
 import config
 import quranConnections as connections
 from tadabbur import (asma_notes, assets, audio, ayah_list, ayah_notes, data, explore,
-                      layout, mushaf, named, notes, personalities, surah_index, themes)
+                      layout, mushaf, named, notes, personalities, sources, surah_index,
+                      themes)
 
 
 class GlobalAyahNumbering(unittest.TestCase):
@@ -1273,3 +1274,44 @@ class BothEditionsAsPublished(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SourcesPage(unittest.TestCase):
+    """The Sources page credits what the ayah pages show, and nothing else."""
+
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as vault:
+            saved = config.VAULT_PATH
+            config.VAULT_PATH = Path(vault)
+            try:
+                sources.write_sources()
+                cls.page = (Path(vault) / sources.SOURCES_NOTE).read_text(encoding="utf-8")
+            finally:
+                config.VAULT_PATH = saved
+
+    def test_every_tafsir_on_the_ayah_pages_is_credited(self):
+        for _, title, author in ayah_notes.TAFSIRS:
+            self.assertIn(f"### {title} (Urdu)", self.page)
+            self.assertIn(f"- **By** {author}", self.page)
+
+    def test_every_translation_heading_on_the_ayah_pages_is_credited(self):
+        template = Path(ayah_notes.__file__).read_text(encoding="utf-8")
+        for title, language, *_ in sources.TRANSLATIONS:
+            self.assertIn(f"## {language} ({title})", template)
+            self.assertIn(f"### {language}: {title}", self.page)
+
+    def test_the_reciter_is_credited(self):
+        self.assertIn(config.AUDIO_RECITER_NAME, self.page)
+
+    def test_every_font_the_site_serves_is_credited(self):
+        for font, *_ in sources.FONTS:
+            self.assertIn(f"**{font}**", self.page)
+
+    def test_links_are_https(self):
+        for url in re.findall(r"\]\((\S+?)\)", self.page):
+            self.assertTrue(url.startswith("https://"), url)
+
+    def test_no_permission_status_is_claimed(self):
+        for word in ("permission", "licensed to", "with kind"):
+            self.assertNotIn(word, self.page.lower())

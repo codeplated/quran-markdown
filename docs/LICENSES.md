@@ -62,11 +62,14 @@ compliance is unverifiable today.
 
 The Arabic text of the Quran is not itself under copyright. A *particular
 digital edition* can carry rights in its encoding, vocalisation and metadata.
-This file records no source.
-
-**Needed from you:** confirm which edition this is (Tanzil, King Fahd Complex,
-QuranEnc, …) and add it to the table below. Tanzil, the most common source,
-requires an attribution notice and prohibits modifying the text.
+**Source, checked on 2026-12-17:** the King Fahd Glorious Quran Printing
+Complex's Uthmani Hafs text, as Quran.com serves it (`text_qpc_hafs`,
+`https://api.quran.com/api/v4/quran/verses/qpc_hafs`). Of the 6,236 ayaat,
+5,095 match it exactly once the ayah number Quran.com appends is removed, and
+all 6,236 have the same letters and harakat; the rest differ only in tatweel
+(U+0640) and in spaces. It matches neither Tanzil's Uthmani text nor
+Quran.com's `text_uthmani`. The owner believed it came from Quran.com. The Sources
+page credits the Complex as publisher and Quran.com as where it was taken from.
 
 ---
 
@@ -98,17 +101,21 @@ WRITTEN NOTICE BY QURANWBW.COM", so it was not used.
 
 | File | Translation | Recorded source |
 |---|---|---|
-| `en.json` | Sahih International | none in the repo |
-| `ur.json` | Syed Abul A'la Maududi (Tafheem ul Quran); earlier notes said Jalandhry, but the text matches Maududi's (checked on 2026-09-29 against quran.com translation 97) | none in the repo |
+| `en.json` | Sahih International | fawazahmed0/quran-api, edition `eng-ummmuhammad` |
+| `ur.json` | Syed Abul A'la Maududi (Tafheem ul Quran); earlier notes said Jalandhry, but the text matches Maududi's (checked on 2026-09-29 against quran.com translation 97) | fawazahmed0/quran-api, edition `urd-abulaalamaududi` |
+
+Both sources were found on 2026-12-17: the files have that API's
+`{chapter, verse, text}` format, and every ayah of Al-Baqarah matches those two
+editions exactly (https://github.com/fawazahmed0/quran-api). The API does not
+license the translations; their rights stay with their publishers.
 
 Both are modern works. Sahih International in particular is widely mirrored
 but is **not** public domain, and its publisher's terms are usually
 non-commercial with attribution.
 
-**Needed from you:** identify where these were obtained and under what terms,
-then add an attribution line to the generated notes or the site footer. This
-is usually the cheapest item on the list to fix — attribution is normally all
-that is asked.
+**Needed from you:** the publishers' terms. Permission requests are drafted
+in the vault's task "Permissions for the tafsirs, translations and audio".
+Attribution is on the Sources page (`tadabbur/sources.py`).
 
 ---
 
@@ -139,6 +146,10 @@ Tazkirul Quran by Maulana Wahiduddin Khan, one JSON file per ayah, shown
 below Bayan ul Quran. It was once published under the heading "Bayan ul
 Quran" by mistake. The source repeats a passage in full on every ayah it
 covers; `data.load_tazkirul` treats a run of identical ayaat as one passage.
+
+Source, found on 2026-12-17: spa5k/tafsir_api
+(https://github.com/spa5k/tafsir_api), slug `ur-tazkirul-quran`. Surah 95's
+file is identical to the API's.
 
 This is a work under copyright (CPS International / Goodword Books).
 
