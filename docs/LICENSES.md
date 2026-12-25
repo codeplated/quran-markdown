@@ -119,6 +119,28 @@ Attribution is on the Sources page (`tadabbur/sources.py`).
 
 ---
 
+## 3a. Word table — `data/words/words.tsv`
+
+Built by `words_table.py`, 2026-12-25: 77,424 words with an English and an Urdu
+meaning, lemma and root. Not on the site yet. **Both credits below must be on the
+Sources page before anything built from this table goes live.**
+
+| | Lemma and root | Word meanings |
+|---|---|---|
+| **Source** | Quranic Arabic Corpus, morphology version 0.4, © 2011 Kais Dukes | Word-by-word English and Urdu, as the Quran.com API serves them (`/api/v4/verses/by_chapter/{surah}?words=true`), fetched on 2026-12-25 |
+| **Taken from** | A copy at github.com/cltk/arabic_morphology_quranic-corpus, byte-identical to one at github.com/bnjasim/quranic-corpus (the corpus's own page asks for an email address) | https://api.quran.com. Quran.com lists the translator as "Unknown" (English, id 59) and "Quran.com" (Urdu) |
+| **Checksum** | sha256 `a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46` | none: the API has no versions |
+| **Terms** | GNU GPL. The file may be copied but not changed; any website may use the annotation if it names the Quranic Arabic Corpus and links to http://corpus.quran.com | QUL lists its "Urdu wbw translation" under the QUL Licence: free in any project while reading the Quran stays free, not sold as data, with a link to the licence page and errors reported to QUL. That the API's Urdu is the same set as QUL's is likely, not checked: QUL's download needs an account |
+
+The corpus file also carries the Tanzil Uthmani text (CC BY-ND 3.0). The table
+does not use it: its Arabic is `data/quran.json`.
+
+Errors in the Urdu source, to report to QUL: at 2:181, 2:275, 29:56 and 38:3 the
+meanings stand one or two words off. They are left empty (`URDU_SLID`). A shift
+over fewer than about three words would not have been found.
+
+---
+
 ## 4. Urdu tafsir — `data/ur-bayan-ul-quran/`
 
 Bayan ul Quran by Dr. Israr Ahmad, one JSON file per ayah (6,236). Downloaded
@@ -162,8 +184,16 @@ This is a work under copyright (CPS International / Goodword Books).
 Generated locally with ComfyUI (`batch_generate.py` posts to a local instance).
 Rights depend on the checkpoint used and its licence.
 
-**Needed from you:** note which model produced them, so the question can be
-answered later without guessing.
+**Settled, 2026-12-25 (owner):** the Sources page says the pictures are made by
+AI with ComfyUI; the model is not named.
+
+---
+
+## 6. Themes, Names' explanations, personalities' stories
+
+Written by Claude (Anthropic), as the owner stated on 2026-12-25: the themes and
+the tagging, the explanations of the Names of Allah and the stories of the
+personalities. The Sources page says so under "Made with AI".
 
 ---
 
@@ -175,7 +205,7 @@ answered later without guessing.
 | 2 | Quran text | Identify the edition, add attribution | Low risk |
 | 3 | Translations | Identify source, add attribution | **Yes** — attribution is expected |
 | 4, 4b | Both tafsirs | Get permission for each | **Yes** |
-| 5 | Thumbnails | Record the model | Low risk |
+| 3a | Word table | Credit both sources on the Sources page | **Yes**, for the word features |
 
 When each is settled, replace the "needed from you" line with the answer and
 a link to where it is recorded.

@@ -131,6 +131,22 @@ def _recitation() -> str:
     )
 
 
+def _written_here() -> str:
+    """What no source above holds: written or drawn for this site, by AI (owner, 2026-12-25)."""
+    return (
+        "## Made with AI\n\n"
+        "Some of what you read here comes from none of the works above. It was "
+        "written for this site by [Claude](https://claude.com), an AI model made "
+        "by Anthropic, and not by a scholar:\n\n"
+        "- the themes, and the choice of ayaat under each one\n"
+        "- the explanations of the Names of Allah\n"
+        "- the stories of the personalities\n\n"
+        "The pictures of the surahs are also made by AI, with "
+        "[ComfyUI](https://www.comfy.org).\n\n"
+        "AI makes mistakes. Where something here differs from the Quran's text or "
+        "from the tafsir, follow those, and please tell us with the Feedback button.\n\n"
+    )
+
 def _tools() -> str:
     fonts = "".join(f"- **{font}** by {designer}, for {use}\n" for font, designer, use in FONTS)
     return (
@@ -152,5 +168,5 @@ def write_sources() -> None:
         "If you made or publish one of these works and something here is wrong, "
         "please tell us with the Feedback button on any page.\n\n"
     )
-    body = lede + _quran() + _translations() + _tafsir() + _recitation() + _tools()
+    body = lede + _quran() + _translations() + _tafsir() + _recitation() + _written_here() + _tools()
     notes.write_plain(config.VAULT_PATH, SOURCES_NOTE, head + body.rstrip("\n") + "\n")

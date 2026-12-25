@@ -16,5 +16,5 @@ dependencies = []
 thumbnails = ["Pillow", "requests"]
 
 [tool.setuptools]
-py-modules = ["main", "config", "quranConnections", "tag_audit"]
+py-modules = ["main", "config", "quranConnections", "tag_audit", "words_table"]
 packages = ["tadabbur", "ayah_tags"]

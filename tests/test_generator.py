@@ -12,14 +12,16 @@ built from, and the promise that hand-written sections survive a rebuild.
 
 import re
 import tempfile
+import unicodedata
 import unittest
 from pathlib import Path
 
 import config
 import quranConnections as connections
+import words_table
 from tadabbur import (asma_notes, assets, audio, ayah_list, ayah_notes, data, explore,
                       layout, mushaf, named, notes, personalities, sources, surah_index,
-                      themes)
+                      themes, words)
 
 
 class GlobalAyahNumbering(unittest.TestCase):
@@ -1276,6 +1278,61 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class WordTable(unittest.TestCase):
+    """data/words/words.tsv: a meaning on the wrong word is worse than none."""
+
+    def test_the_words_of_every_ayah_are_exactly_its_text(self):
+        for verses in data.quran.values():
+            for verse in verses:
+                found = words.of_ayah(verse["chapter"], verse["verse"])
+                self.assertEqual(" ".join(word.arabic for word in found), verse["text"])
+                self.assertEqual([word.position for word in found],
+                                 list(range(1, len(found) + 1)))
+
+    def test_no_ayah_is_there_that_the_quran_has_not(self):
+        self.assertEqual(len(words.table()), 6236)
+        self.assertEqual(sum(map(len, words.table().values())), 77424)
+
+    def test_every_word_has_an_english_meaning(self):
+        self.assertEqual([w for ws in words.table().values() for w in ws if not w.english], [])
+
+    def test_allah_is_translated_as_allah(self):
+        # 2,699 words across the text: a slid column would show here.
+        for word in words.by_lemma()["ٱللَّه"]:
+            self.assertIn("Allah", word.english)
+            if word.urdu:
+                letters = "".join(c for c in word.urdu if not unicodedata.combining(c))
+                self.assertRegex(letters, "اللہ|الله|الہ")
+
+    def test_urdu_is_empty_where_the_source_slid(self):
+        for (surah, ayah), (first, last) in words_table.URDU_SLID.items():
+            for word in words.of_ayah(surah, ayah)[first - 1:last]:
+                self.assertEqual(word.urdu, "", word)
+
+    def test_lemma_and_root(self):
+        word = words.of_ayah(2, 2)[6]
+        self.assertEqual((word.lemmas, word.roots), (("مُتَّقِين",), ("وقي",)))
+        self.assertEqual(len(words.by_lemma()["صَبْر"]), 15)
+        self.assertTrue(all(unicodedata.is_normalized("NFC", lemma) for lemma in words.by_lemma()))
+        self.assertEqual(words.lemma_text("عَاد2"), "عَاد")
+
+    def test_indopak_words_or_none(self):
+        self.assertEqual(len(words.indopak_words(2, 255)), len(words.of_ayah(2, 255)))
+        apart = [key for key in words.table() if words.indopak_words(*key) is None]
+        self.assertEqual(apart, [(2, 181), (8, 6), (13, 37), (15, 7), (27, 20), (36, 22),
+                                 (37, 164), (41, 47), (72, 16)])
+
+    def test_align_joins_what_one_side_splits(self):
+        self.assertEqual(words_table.align(["بعد", "ما", "سمع"], ["بعد ما", "سمع"]),
+                         [("بعد ما", [0]), ("سمع", [1])])
+        self.assertEqual(words_table.align(["مالي", "لا"], ["ما", "لي", "لا"]),
+                         [("مالي", [0, 1]), ("لا", [2])])
+
+    def test_align_refuses_other_words(self):
+        for theirs in (["قال", "رب"], ["قال"], ["قال", "رب", "هم"]):
+            with self.assertRaises(ValueError):
+                words_table.align(["قال", "هم"], theirs)
+
 class SourcesPage(unittest.TestCase):
     """The Sources page credits what the ayah pages show, and nothing else."""
 
@@ -1307,6 +1364,11 @@ class SourcesPage(unittest.TestCase):
     def test_every_font_the_site_serves_is_credited(self):
         for font, *_ in sources.FONTS:
             self.assertIn(f"**{font}**", self.page)
+
+    def test_what_ai_made_is_said(self):
+        section = self.page.split("## Made with AI")[1].split("\n## ")[0]
+        for made in ("Claude", "themes", "Names of Allah", "personalities", "pictures"):
+            self.assertIn(made, section)
 
     def test_links_are_https(self):
         for url in re.findall(r"\]\((\S+?)\)", self.page):

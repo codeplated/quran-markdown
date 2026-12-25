@@ -30,9 +30,11 @@ tadabbur-generator/
 │   ├── themes.py           ← one note per theme + the Themes page (every theme by category)
 │   ├── explore.py          ← home page (four cards, three entries in each) and the Quran's page
 │   ├── layout.py           ← moves an older vault into the section folders
+│   ├── words.py            ← reads the word table: meaning, lemma and root of every word
 │   └── assets.py           ← thumbnails & vault_files copying
 ├── quranConnections.py     ← tag vocabulary (THEMES), retired names, related topics
 ├── ayah_tags/              ← ayah→theme map, one file per surah (s001.py … s114.py)
+├── words_table.py          ← builds data/words/words.tsv (--fetch, --check)
 ├── tag_audit.py            ← validates every tag + tracks tagging progress
 ├── TAGGING_PROGRESS.md     ← tagging rules, changelog & per-surah status
 ├── tests/                  ← python -m unittest discover -s tests -t .
@@ -47,6 +49,7 @@ tadabbur-generator/
 │   ├── chapters/{en,ur}.json     ← surah names
 │   ├── ur-bayan-ul-quran/  ← Urdu tafsir (Dr. Israr Ahmad), one JSON per ayah
 │   ├── ur-tazkirul-quran/  ← Urdu tafsir (Maulana Wahiduddin Khan), one JSON per ayah
+│   ├── words/words.tsv     ← every word: Arabic, English, Urdu, lemma, root (built; its source/ is gitignored)
 │   ├── audio/              ← gitignored, local only, licensed
 │   └── AlafasyAudio/       ← gitignored, local only, licensed
 └── thumbnailGenerator/
@@ -65,6 +68,7 @@ rename, or delete any file here unless explicitly asked.**
 - `indopak/digital-khatt-indopak-ayah-by-ayah-script.json` — never edit; the Indo-Pak edition exactly as QUL publishes it (docs/LICENSES.md §2a)
 - `ur-bayan-ul-quran/`, `ur-tazkirul-quran/` — 6,236 JSON files each, do not restructure (see docs/LICENSES.md §4)
 - `data/audio/`, `data/AlafasyAudio/` — gitignored, licensed, never commit these
+- `words/words.tsv` — built by `words_table.py`, never edit by hand. `words/source/` is gitignored: the morphology file may not be changed (docs/LICENSES.md §3a)
 - If a data file seems wrong, report it — do not fix it silently
 
 ### Sentinel blocks in vault notes
@@ -117,7 +121,7 @@ python main.py --only ayaat         # one part: ayaat|surahs|asma|personalities|
 python main.py --vault ../Test      # write elsewhere without touching .env
 python main.py --quiet              # summary only
 
-python -m unittest discover -s tests -t .    # 64 tests, no deps
+python -m unittest discover -s tests -t .    # no deps; one class: python -m unittest tests.test_generator.WordTable
 python tag_audit.py                          # validate every tag
 ```
 
@@ -454,6 +458,7 @@ global_ayah(114, 6)  →  6236   # last ayah
 | Continue the deep tagging pass | follow `TAGGING_PROGRESS.md` |
 | Add/fix a personality | `data/quran_personalities.json` |
 | Add/fix an Asma note | `data/asma_ul_husna.json` |
+| Rebuild the word table | `python words_table.py --fetch`; read it with `tadabbur/words.py` |
 | Change any setting | `.env` (see `.env.example`) |
 | Change what a note looks like | the matching `tadabbur/*_notes.py` builder |
 | Rename a note type | build the name in one place, then call `notes.rename_note` before writing |

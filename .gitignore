@@ -97,3 +97,6 @@ data/AlafasyAudio/
 
 # The QUL downloads; the extracted json is what the generator reads
 data/indopak/*.zip
+
+# The sources of the word table; words.tsv is built from them
+data/words/source/

@@ -106,6 +106,8 @@ CHAPTERS_EN_JSON = DATA_DIR / "chapters" / "en.json"
 CHAPTERS_UR_JSON = DATA_DIR / "chapters" / "ur.json"
 ASMA_JSON = DATA_DIR / "asma_ul_husna.json"
 PERSONALITIES_JSON = DATA_DIR / "quran_personalities.json"
+# Every word with its meaning, lemma and root; built by words_table.py
+WORDS_TSV = DATA_DIR / "words" / "words.tsv"
 BAYAN_DIR = DATA_DIR / "ur-bayan-ul-quran"          # Dr. Israr Ahmad
 TAZKIRUL_DIR = DATA_DIR / "ur-tazkirul-quran"       # Maulana Wahiduddin Khan
 
