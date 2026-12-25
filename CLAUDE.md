@@ -42,7 +42,8 @@ tadabbur-generator/
 ├── data/                   ← READ BELOW BEFORE TOUCHING
 │   ├── quran.json          ← Arabic text, Madani
 │   ├── indopak/            ← Arabic text, Indo-Pak (Digital Khatt, from QUL; the .zip downloads are gitignored)
-│   ├── en.json             ← English translation (Sahih International)
+│   ├── en-saheeh/          ← English translation (Saheeh International, QuranEnc.com v1.1.2, with footnotes)
+│   ├── en.json             ← no longer read: the older copy used until 2026-12-25
 │   ├── ur.json             ← Urdu translation (Maududi, Tafheem ul Quran)
 │   ├── asma_ul_husna.json  ← 99 names of Allah
 │   ├── quran_personalities.json  ← 77 personalities
@@ -64,7 +65,8 @@ tadabbur-generator/
 The files in `/data` are the raw Quran dataset. **Do not edit, restructure,
 rename, or delete any file here unless explicitly asked.**
 
-- `quran.json`, `en.json`, `ur.json` — never edit, these are the authoritative source
+- `quran.json`, `en-saheeh/`, `ur.json` — never edit, these are the authoritative source
+- `en-saheeh/` — QuranEnc allows republishing only if nothing is changed, added or left out, the footnotes included, and the version is shown and kept current. To update: put the new CSV there, change `ENGLISH_CSV` and `ENGLISH_VERSION` in `config.py`, run the tests
 - `indopak/digital-khatt-indopak-ayah-by-ayah-script.json` — never edit; the Indo-Pak edition exactly as QUL publishes it (docs/LICENSES.md §2a)
 - `ur-bayan-ul-quran/`, `ur-tazkirul-quran/` — 6,236 JSON files each, do not restructure (see docs/LICENSES.md §4)
 - `data/audio/`, `data/AlafasyAudio/` — gitignored, licensed, never commit these

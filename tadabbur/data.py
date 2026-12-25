@@ -5,11 +5,18 @@ Everything downstream reads from here rather than opening files itself, so
 there is a single place to look when you want to know what data exists.
 """
 
+import csv
+import io
 import json
+import re
 from functools import cache
+from html import escape
 from pathlib import Path
 
 import config
+
+# A footnote marker in the English, as QuranEnc writes it: "[8]"
+MARKER = re.compile(r"\[(\d+)\]")
 
 
 def load_json(path: Path):
@@ -23,9 +30,31 @@ def load_json(path: Path):
         raise ValueError(f"{path} is not valid JSON: {error}") from None
 
 
+def load_english(path: Path) -> dict:
+    """
+    The English translation, in the shape of quran.json: {surah: [{chapter,
+    verse, text, footnotes}]}. The text is QuranEnc's to the letter, with its
+    footnote markers ("[8]"); footnotes is [("8", "Literally, …")].
+    """
+    with open(path, encoding="utf-8-sig", newline="") as handle:
+        # A block of information about the translation stands before the table.
+        table = handle.read().partition("\nid,sura,aya,")
+    surahs: dict = {}
+    for row in csv.DictReader(io.StringIO("id,sura,aya," + table[2], newline="")):
+        parts = re.split(r"^\[(\d+)\]\s*", row["footnotes"], flags=re.MULTILINE)[1:]
+        footnotes = [(number, text.strip()) for number, text in zip(parts[::2], parts[1::2])]
+        if [number for number, _ in footnotes] != MARKER.findall(row["translation"]):
+            raise ValueError(f"{path}: {row['sura']}:{row['aya']} has markers without footnotes")
+        surahs.setdefault(row["sura"], []).append({
+            "chapter": int(row["sura"]), "verse": int(row["aya"]),
+            "text": row["translation"], "footnotes": footnotes,
+        })
+    return surahs
+
+
 quran = load_json(config.QURAN_JSON)
 quran_indopak = load_json(config.QURAN_INDOPAK_JSON)
-english = load_json(config.ENGLISH_JSON)
+english = load_english(config.ENGLISH_CSV)
 urdu = load_json(config.URDU_JSON)
 chapters_en = load_json(config.CHAPTERS_EN_JSON)
 chapters_ur = load_json(config.CHAPTERS_UR_JSON)
@@ -99,6 +128,20 @@ class Surah:
 
 # Built once so any module can turn a surah number into its names.
 SURAHS = {number: Surah(number) for number in range(1, SURAH_COUNT + 1)}
+
+
+def english_text(surah: int, ayah: int) -> str:
+    """An ayah's English for a note: the text unchanged, its footnote markers raised."""
+    return MARKER.sub(r"<sup>[\1]</sup>", english[str(surah)][ayah - 1]["text"])
+
+
+def english_footnotes(surah: int, ayah: int) -> str:
+    """The translation's footnotes on an ayah, a paragraph each, or ''."""
+    return "\n\n".join(
+        f'<p class="footnote"><sup>[{number}]</sup> '
+        + "<br>".join(escape(text, quote=False).splitlines()) + "</p>"
+        for number, text in english[str(surah)][ayah - 1]["footnotes"]
+    )
 
 
 def wikilink(surah: int, ayah: int) -> str:

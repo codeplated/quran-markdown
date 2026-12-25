@@ -122,7 +122,7 @@ def _text(surah: data.Surah) -> str:
     )
     ayaat = "".join(
         _ayah(surah, ayah, {
-            "english": data.english[key][ayah - 1]["text"],
+            "english": data.english_text(surah.number, ayah),
             "urdu": data.urdu[key][ayah - 1]["text"],
         })
         for ayah in range(1, surah.total_ayaat + 1)

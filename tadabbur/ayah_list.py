@@ -38,7 +38,7 @@ NAMED = '<span class="named">Named</span>'
 def _ayah(surah: data.Surah, ayah: int, named: bool = False) -> str:
     """One ayah: its reference as a link to its page, "Named" if it says the
     person's name, the English, then its themes."""
-    english = data.english[str(surah.number)][ayah - 1]["text"]
+    english = data.english_text(surah.number, ayah)
     line = (f"- [[{surah.note_name(ayah)}|{surah.number}:{ayah}]] "
             + (f"{NAMED} " if named else "")
             + f'<span lang="en">{english}</span>')

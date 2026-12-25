@@ -149,7 +149,9 @@ def generate() -> tuple:
             texts = {
                 "arabic": arabic_text(surah.number, ayah),
                 "urdu": data.urdu[surah_number_str][index]["text"],
-                "english": data.english[surah_number_str][index]["text"],
+                "english": "\n\n".join(filter(None, (
+                    data.english_text(surah.number, ayah),
+                    data.english_footnotes(surah.number, ayah)))),
                 "tafsir": data.load_tafsir(surah.number, ayah),
                 "tazkirul": data.load_tazkirul(surah.number, ayah),
             }

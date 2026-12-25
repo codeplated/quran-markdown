@@ -101,19 +101,27 @@ WRITTEN NOTICE BY QURANWBW.COM", so it was not used.
 
 | File | Translation | Recorded source |
 |---|---|---|
-| `en.json` | Sahih International | fawazahmed0/quran-api, edition `eng-ummmuhammad` |
+| `en-saheeh/english_saheeh_v1.1.2-csv.1.csv` | Saheeh International, issued by Noor International Center | QuranEnc.com, https://quranenc.com/en/browse/english_saheeh, version 1.1.2 of 2025-06-24, downloaded on 2026-12-25, unmodified. sha256 `6029cb17db0365e93856f2fec15561db64f3609dba90e28c72358ce71cacbc5e` |
+| `en.json` (not used since 2026-12-25) | Sahih International, an older and faulty copy ("your gods" for "our gods" at 43:58) | fawazahmed0/quran-api, edition `eng-ummmuhammad` |
 | `ur.json` | Syed Abul A'la Maududi (Tafheem ul Quran); earlier notes said Jalandhry, but the text matches Maududi's (checked on 2026-09-29 against quran.com translation 97) | fawazahmed0/quran-api, edition `urd-abulaalamaududi` |
 
-Both sources were found on 2026-12-17: the files have that API's
+**QuranEnc's terms** (on its home page, read on 2026-12-25) allow downloading and
+republishing if: nothing is modified, added or deleted; the publisher and
+QuranEnc.com are named; the version number is shown; notes on the translation are
+reported to them; the translation is updated to their latest version; no
+inappropriate ads stand beside it. The footnotes are therefore shown on each ayah's
+page, and the Sources page shows the version. We have not verified QuranEnc's own
+agreement with the first publisher, Dar Abul-Qasim. Check for a new version:
+https://quranenc.com/check/english_saheeh/v1.1.2-csv.1
+
+The sources of `en.json` and `ur.json` were found on 2026-12-17: the files have that API's
 `{chapter, verse, text}` format, and every ayah of Al-Baqarah matches those two
 editions exactly (https://github.com/fawazahmed0/quran-api). The API does not
 license the translations; their rights stay with their publishers.
 
-Both are modern works. Sahih International in particular is widely mirrored
-but is **not** public domain, and its publisher's terms are usually
-non-commercial with attribution.
+Both are modern works under copyright.
 
-**Needed from you:** the publishers' terms. Permission requests are drafted
+**Needed from you:** permission for Maududi's translation. Permission requests are drafted
 in the vault's task "Permissions for the tafsirs, translations and audio".
 Attribution is on the Sources page (`tadabbur/sources.py`).
 

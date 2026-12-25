@@ -46,8 +46,9 @@ QURAN = (
 TRANSLATIONS = (
     ("Sahih International", "English",
      "Saheeh International",
-     "Dar Abul-Qasim, Jeddah",
-     QURAN_API,
+     "Noor International Center; first published by Dar Abul-Qasim, Jeddah",
+     "[QuranEnc.com](https://quranenc.com/en/browse/english_saheeh), "
+     f"version {config.ENGLISH_VERSION}, unchanged, with its footnotes",
      "the English under every ayah"),
     ("Syed Abul A'la Maududi", "Urdu",
      "Syed Abul A'la Maududi, from Tafheem ul Quran",

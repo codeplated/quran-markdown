@@ -17,6 +17,7 @@ import sys
 from collections import Counter
 
 import quranConnections as qc
+from tadabbur import data
 
 PROGRESS_FILE = "TAGGING_PROGRESS.md"
 TABLE_START   = "<!-- AUDIT:START -->"
@@ -190,7 +191,7 @@ def write_progress() -> None:
 
 def print_surah(surah: int, start: int, end: int) -> None:
     ch = chapters[surah - 1]
-    english = load_json("data/en.json")[str(surah)]
+    english = data.english[str(surah)]
     print(f"# {surah} {ch['transliteration']} — {ch['translation']} "
           f"({ch['total_verses']} ayaat, {ch['type']}) · status: {qc.SURAH_STATUS[surah]}")
     for ayah in english:

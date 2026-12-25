@@ -17,6 +17,7 @@ import unittest
 from pathlib import Path
 
 import config
+import html
 import quranConnections as connections
 import words_table
 from tadabbur import (asma_notes, assets, audio, ayah_list, ayah_notes, data, explore,
@@ -310,7 +311,7 @@ class SurahIndexNote(unittest.TestCase):
             key = str(2)
             self.assertIn(f'<span lang="ar" id="{ayah}">{mushaf.spans(mushaf.texts(2, ayah))}</span>',
                           self.note)
-            self.assertIn(f'<span lang="en">{data.english[key][ayah - 1]["text"]}</span>', self.note)
+            self.assertIn(f'<span lang="en">{data.english_text(2, ayah)}</span>', self.note)
             self.assertIn(f'<span lang="ur">{data.urdu[key][ayah - 1]["text"]}</span>', self.note)
 
     def test_bismillah_once_over_the_text_where_the_surah_has_one(self):
@@ -766,7 +767,7 @@ class ProfileNotes(unittest.TestCase):
                            r'(?:<span class="named">Named</span> )?<span lang="en">(.+)</span>$', ayaat)
         self.assertEqual([(int(s), int(a)) for s, a, _ in lines], refs)
         surah, ayah = refs[0]
-        self.assertEqual(lines[0][2], data.english[str(surah)][ayah - 1]["text"])
+        self.assertEqual(lines[0][2], data.english_text(surah, ayah))
 
     def test_the_ayaat_close_a_profile(self):
         """The longest part of the note comes last, after the short lists."""
@@ -1277,6 +1278,38 @@ class BothEditionsAsPublished(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
+
+class English(unittest.TestCase):
+    """QuranEnc's terms: nothing changed, added or left out."""
+
+    def test_every_ayah_is_there(self):
+        for surah, verses in data.quran.items():
+            self.assertEqual([v["verse"] for v in data.english[surah]],
+                             [v["verse"] for v in verses])
+            self.assertTrue(all(v["text"].strip() for v in data.english[surah]))
+
+    def test_the_note_holds_the_text_and_every_footnote_unchanged(self):
+        def plain(markup):
+            return html.unescape(re.sub(r"</?(?:sup|p)[^>]*>", "", markup).replace("<br>", "\n"))
+
+        with open(config.ENGLISH_CSV, encoding="utf-8-sig") as handle:
+            source = handle.read().replace('""', '"')
+        count = 0
+        for surah, verses in data.english.items():
+            for verse in verses:
+                key = int(surah), verse["verse"]
+                self.assertEqual(plain(data.english_text(*key)), verse["text"])
+                self.assertIn(verse["text"], source)
+                notes_text = plain(data.english_footnotes(*key))
+                for number, footnote in verse["footnotes"]:
+                    self.assertIn(f"[{number}] {footnote}", notes_text)
+                    self.assertIn(footnote, source)
+                    count += 1
+        self.assertEqual(count, 1904)
+
+    def test_the_file_is_the_version_we_say(self):
+        with open(config.ENGLISH_CSV, encoding="utf-8-sig") as handle:
+            self.assertIn(f"(v{config.ENGLISH_VERSION}-csv", handle.read(1000))
 
 class WordTable(unittest.TestCase):
     """data/words/words.tsv: a meaning on the wrong word is worse than none."""

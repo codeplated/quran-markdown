@@ -100,7 +100,10 @@ AUDIO_EXT = _get("AUDIO_EXT", ".mp3")
 QURAN_JSON = DATA_DIR / "quran.json"
 # Digital Khatt Indo-Pak, ayah by ayah, from Tarteel's QUL (resource 566); unmodified
 QURAN_INDOPAK_JSON = DATA_DIR / "indopak" / "digital-khatt-indopak-ayah-by-ayah-script.json"
-ENGLISH_JSON = DATA_DIR / "en.json"
+# Saheeh International as QuranEnc.com publishes it, unmodified (docs/LICENSES.md, 3).
+# Its terms ask for the version to be shown and for updates to be taken over.
+ENGLISH_CSV = DATA_DIR / "en-saheeh" / "english_saheeh_v1.1.2-csv.1.csv"
+ENGLISH_VERSION = "1.1.2"
 URDU_JSON = DATA_DIR / "ur.json"
 CHAPTERS_EN_JSON = DATA_DIR / "chapters" / "en.json"
 CHAPTERS_UR_JSON = DATA_DIR / "chapters" / "ur.json"
@@ -157,7 +160,7 @@ def validate() -> None:
                 f"expected one of {sorted(valid_layouts)}"
             )
 
-    missing = [p for p in (QURAN_JSON, ENGLISH_JSON, URDU_JSON, ASMA_JSON,
+    missing = [p for p in (QURAN_JSON, ENGLISH_CSV, URDU_JSON, ASMA_JSON,
                            PERSONALITIES_JSON) if not p.is_file()]
     if missing:
         listed = "\n          ".join(str(p) for p in missing)
