@@ -183,7 +183,12 @@ file is identical to the API's.
 
 This is a work under copyright (CPS International / Goodword Books).
 
-**Needed from you:** permission or a licence to republish it.
+**Settled: permission granted** by email from Goodword Books (Saniyasnain Khan),
+recorded on 2026-12-25. The commentary may be included in our app or website; the
+reply calls it "copyright-free". Condition: name Maulana Wahiduddin Khan and
+Prof. Farida Khanam, and Goodword Books and CPS International as the publishers.
+The Sources page does. The full reply is in the vault's task "Permissions for the
+tafsirs, translations and audio".
 
 ---
 
@@ -212,7 +217,7 @@ personalities. The Sources page says so under "Made with AI".
 | 1 | Recitation audio | Get terms in writing, or re-source | Only if you self-host audio |
 | 2 | Quran text | Identify the edition, add attribution | Low risk |
 | 3 | Translations | Identify source, add attribution | **Yes** — attribution is expected |
-| 4, 4b | Both tafsirs | Get permission for each | **Yes** |
+| 4 | Bayan ul Quran | Get permission (asked, waiting) | **Yes** |
 | 3a | Word table | Credit both sources on the Sources page | **Yes**, for the word features |
 
 When each is settled, replace the "needed from you" line with the answer and

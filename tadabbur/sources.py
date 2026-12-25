@@ -57,6 +57,10 @@ TRANSLATIONS = (
      "the Urdu under every ayah"),
 )
 
+# Named beside the author, as Goodword Books asked when it gave its permission
+# (docs/LICENSES.md, 4b).
+TAFSIR_WITH = {"Tazkirul Quran": "Prof. Farida Khanam"}
+
 # Keyed by the tafsir's title in ayah_notes.TAFSIRS.
 TAFSIR_PUBLISHERS = {
     "Bayan ul Quran": (
@@ -64,7 +68,7 @@ TAFSIR_PUBLISHERS = {
         "the [Quran.com API](https://api.quran.com), tafsir 159",
     ),
     "Tazkirul Quran": (
-        "CPS International and Goodword Books, New Delhi",
+        "Goodword Books and CPS International, New Delhi",
         "[spa5k/tafsir_api](https://github.com/spa5k/tafsir_api)",
     ),
 }
@@ -112,7 +116,8 @@ def _tafsir() -> str:
     body = ""
     for _, title, author in ayah_notes.TAFSIRS:
         publisher, taken_from = TAFSIR_PUBLISHERS[title]
-        body += _entry(f"{title} (Urdu)", author, publisher, taken_from,
+        by = f"{author} and {TAFSIR_WITH[title]}" if title in TAFSIR_WITH else author
+        body += _entry(f"{title} (Urdu)", by, publisher, taken_from,
                        "the tafsir on every ayah's page")
     return "## Tafsir\n\n" + body
 

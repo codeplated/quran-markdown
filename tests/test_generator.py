@@ -1385,6 +1385,12 @@ class SourcesPage(unittest.TestCase):
             self.assertIn(f"### {title} (Urdu)", self.page)
             self.assertIn(f"- **By** {author}", self.page)
 
+    def test_tazkirul_quran_is_credited_as_its_publisher_asked(self):
+        entry = self.page.split("### Tazkirul Quran (Urdu)")[1].split("\n## ")[0]
+        for name in ("Maulana Wahiduddin Khan", "Prof. Farida Khanam",
+                     "Goodword Books", "CPS International"):
+            self.assertIn(name, entry)
+
     def test_every_translation_heading_on_the_ayah_pages_is_credited(self):
         template = Path(ayah_notes.__file__).read_text(encoding="utf-8")
         for title, language, *_ in sources.TRANSLATIONS:
