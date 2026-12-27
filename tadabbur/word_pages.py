@@ -133,7 +133,7 @@ def _related(lemma: str) -> str:
                   f'{notes.index_count(len(uses), "use", "uses")}\n')
     root = " ".join(words.root_of()[lemma])
     return notes.related_pages(
-        f"{len(family)} related {'word' if len(family) == 1 else 'words'}", lines,
+        f"{len(family)} related {'word' if len(family) == 1 else 'words'}", lines, "Uses",
         f'From the same root, <span lang="ar">{root}</span>') + "\n"
 
 

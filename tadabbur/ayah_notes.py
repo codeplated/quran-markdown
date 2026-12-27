@@ -119,9 +119,12 @@ def theme_block(tags: list) -> str:
 
 
 def who_block(surah: int, ayah: int) -> str:
+    names = _names_by_ayah().get((surah, ayah), [])
+    rows = [asma_notes.link_row(name) for name in names]
+    if rows:
+        rows[-1] += asma_notes.count_note(names)
     return _links("who", [
-        ("Names of Allah", [
-            asma_notes.link_row(name) for name in _names_by_ayah().get((surah, ayah), [])]),
+        ("Names of Allah", rows),
         ("Personalities", [personalities.link_row(person)
                            for person in _people_by_ayah().get((surah, ayah), [])]),
     ])

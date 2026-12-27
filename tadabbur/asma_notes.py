@@ -123,11 +123,20 @@ def related(name: dict, everyone: list, limit: int = RELATED_LIMIT) -> list:
 
 def link_row(name: dict) -> str:
     """A Name as a row of a list beside a page: the Name, the Name in Arabic, and
-    how often the Quran has it, left out where it is not there in this form."""
-    count = name["quran_occurrences"]
-    return (f"- [[{note_name(name)}|{name['transliteration']} {name['arabic']}]]"
-            + (f' {notes.index_count(count, "time in the Quran", "times in the Quran")}'
-               if count else ""))
+    how often the Quran has it. A dash where it is not there in this form (not
+    0: 3:9 has Al-Jami' as "jami'u n-nas"), explained by `count_note`."""
+    count = (notes.index_count(name["quran_occurrences"], "time", "times")
+             if name["quran_occurrences"] else
+             '<span class="count">– <span class="unit">not in this form</span></span>')
+    return (f"- [[{note_name(name)}|{name['transliteration']} {name['arabic']}]] "
+            + count)
+
+
+def count_note(names: list) -> str:
+    """What the dash means, under a list that has one."""
+    if all(name["quran_occurrences"] for name in names):
+        return ""
+    return '\n\n<p class="count-note">– not in the Quran in this form</p>'
 
 
 def _related(name: dict, everyone: list) -> str:
@@ -137,9 +146,9 @@ def _related(name: dict, everyone: list) -> str:
                     key=lambda other: (-other["quran_occurrences"], other["number"]))
     if not others:
         return ""
-    rows = "\n".join(map(link_row, others))
+    rows = "\n".join(map(link_row, others)) + count_note(others)
     return "\n" + notes.related_pages(
-        f"{len(others)} related {'Name' if len(others) == 1 else 'Names'}", rows)
+        f"{len(others)} related {'Name' if len(others) == 1 else 'Names'}", rows, "Times in Quran")
 
 
 def build(name: dict, everyone: list) -> str:

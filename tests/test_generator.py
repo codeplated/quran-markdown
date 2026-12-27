@@ -797,6 +797,13 @@ class ProfileNotes(unittest.TestCase):
         self.assertLess(note.index('<details class="related-pages">'), note.index("## Mentioned in Quran"))
         name = asma_notes.build(data.asma_ul_husna[1], data.asma_ul_husna)
         self.assertLess(name.index('<details class="related-pages">'), name.index("## Key Ayaat"))
+        # What the numbers count is said, and no row is without one.
+        self.assertIn('<summary data-counted="Times in Quran">', name)
+        self.assertIn('<summary data-counted="Ayaat">', note)
+        rows = [line for line in name.split("</details>")[0].splitlines()
+                if line.startswith("- [[")]
+        self.assertTrue(rows)
+        self.assertTrue(all('<span class="count">' in row for row in rows), rows)
         self.assertNotIn("---\n\n---", name)
 
     def test_a_repeated_reference_is_listed_and_counted_once(self):

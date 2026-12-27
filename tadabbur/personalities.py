@@ -170,7 +170,7 @@ def _connected(person: dict, everyone: list) -> str:
         return ""
     return "\n" + notes.related_pages(
         f"{len(others)} connected {'personality' if len(others) == 1 else 'personalities'}",
-        "\n".join(map(link_row, others)))
+        "\n".join(map(link_row, others)), "Ayaat")
 
 
 def short_name(person: dict) -> str:
