@@ -1,7 +1,7 @@
 """
 Builds data/words/words.tsv, the word table tadabbur/words.py reads.
 
-    python words_table.py --fetch    download the sources that are missing, then build
+    python words_table.py --fetch    download the corpus if it is missing, then build
     python words_table.py            build from the sources already on disk
     python words_table.py --check    build in memory and compare with the file
 
@@ -9,9 +9,10 @@ Sources, kept in data/words/source/ (not in git, see docs/LICENSES.md):
 
 - The Quranic Arabic Corpus morphology 0.4 (lemma and root). Its terms forbid
   changing the file, so it is read as it is and checked against a checksum.
-- The word-by-word English meanings, as the Quran.com API serves them.
-- The word-by-word Urdu meanings, from the file QUL offers for download. It needs
-  a login there, so --fetch cannot get it: the owner downloads it by hand.
+- The word-by-word English and Urdu meanings, from the files QUL offers for
+  download. It needs a login there, so --fetch cannot get them: the owner
+  downloads them by hand. No API is asked for anything (owner's rule, 2026-12-27:
+  data is kept locally, an API is the last resort).
 
 Both count the same words. The Madani text of data/quran.json writes nine ayaat
 with a space more or less than they do; there the pieces are put together, so
@@ -25,14 +26,12 @@ when the table is built again.
 
 import argparse
 import hashlib
-import json
 import re
 import sys
 import time
 import unicodedata
 import urllib.request
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
 
 import config
 from tadabbur import data
@@ -45,15 +44,23 @@ CORPUS_SHA256 = "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c4
 # byte-identical copy, and the checksum holds it to that.
 CORPUS_URL = ("https://raw.githubusercontent.com/cltk/arabic_morphology_quranic-corpus/"
               "HEAD/quranic-corpus-morphology-0.4.txt")
-API = ("https://api.quran.com/api/v4/verses/by_chapter/{surah}?words=true&language={lang}"
-       "&word_fields=text_qpc_hafs&per_page=50&page={page}")
-LANGUAGES = {"en": "english"}
-QUL_URDU = SOURCE_DIR / "qul-urdu-wbw-2025-05-27.json"
-QUL_URDU_SHA256 = "005f2ad0cdcb0bb18ed1e368c4d622162569e62ca78d17e0434a95f0848f4ace"
-QUL_URDU_PAGE = "https://qul.tarteel.ai/resources/translation/urdu-wbw-translation"
+QUL_PAGE = "https://qul.tarteel.ai/resources/translation/"
+# language: (file, sha256, its page at QUL)
+QUL_FILES = {
+    "English": ("qul-english-wbw-2025-12-04.json",
+                "42992eec66ae5dd98659cda9bff9d350def46d953edb2622a8e3a444d56313b9",
+                QUL_PAGE + "english-word-by-word-translation"),
+    "Urdu": ("qul-urdu-wbw-2025-05-27.json",
+             "005f2ad0cdcb0bb18ed1e368c4d622162569e62ca78d17e0434a95f0848f4ace",
+             QUL_PAGE + "urdu-wbw-translation"),
+}
 
-# QUL counts this as two words, the Quran.com API as one, in 2:181, 8:6 and 13:37.
+# QUL counts this as two words, the corpus as one, in 2:181, 8:6 and 13:37.
 TWO_WORDS_AT_QUL = "بعدما"
+
+# The corpus writes some letters as the older text it was made from does.
+ONE_LETTER = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا",
+                            "ى": "ي", "ئ": "ي", "ؤ": "و"})
 
 # Where the Urdu source has slid: each meaning stands on the word before or
 # after its own, until an empty one evens it out. Found on 2026-12-25 by
@@ -99,26 +106,10 @@ def _get(url: str) -> bytes:
     raise last
 
 
-def _fetch_meanings(job: tuple[str, int]) -> None:
-    lang, surah = job
-    path = SOURCE_DIR / f"{lang}-{surah:03}.json"
-    if path.is_file():
-        return
-    verses, page = [], 1
-    while page:
-        answer = json.loads(_get(API.format(surah=surah, lang=lang, page=page)))
-        verses += answer["verses"]
-        page = answer["pagination"]["next_page"]
-    path.write_text(json.dumps(verses, ensure_ascii=False), encoding="utf-8")
-
-
 def fetch() -> None:
     SOURCE_DIR.mkdir(parents=True, exist_ok=True)
     if not CORPUS.is_file():
         CORPUS.write_bytes(_get(CORPUS_URL))
-    jobs = [(lang, surah) for lang in LANGUAGES for surah in range(1, data.SURAH_COUNT + 1)]
-    with ThreadPoolExecutor(6) as pool:
-        list(pool.map(_fetch_meanings, jobs))
 
 
 def load_corpus() -> dict[tuple[int, int, int], tuple[list[str], list[str]]]:
@@ -141,48 +132,45 @@ def load_corpus() -> dict[tuple[int, int, int], tuple[list[str], list[str]]]:
     return dict(words)
 
 
-def load_meanings(lang: str) -> dict[tuple[int, int], list[tuple[str, str]]]:
-    """[(arabic, meaning)] of every ayah."""
-    ayaat = {}
-    for surah in range(1, data.SURAH_COUNT + 1):
-        for verse in data.load_json(SOURCE_DIR / f"{lang}-{surah:03}.json"):
-            pairs = []
-            for word in verse["words"]:
-                if word["char_type_name"] != "word":
-                    continue
-                meaning = word["translation"]
-                if meaning["language_name"] != LANGUAGES[lang]:
-                    raise ValueError(f"{verse['verse_key']}: a meaning in "
-                                     f"{meaning['language_name']}, not {LANGUAGES[lang]}")
-                pairs.append((word["text_qpc_hafs"], " ".join((meaning["text"] or "").split())))
-            ayaat[surah, int(verse["verse_number"])] = pairs
-    return ayaat
+def load_forms() -> dict[tuple[int, int], list[str]]:
+    """The corpus's own Arabic words of every ayah, to line its words up with ours."""
+    forms: dict = defaultdict(dict)
+    for line in CORPUS.read_text(encoding="utf-8").splitlines():
+        if line.startswith("("):
+            location, form, _, _ = line.split("\t")
+            surah, ayah, word, _ = map(int, location[1:-1].split(":"))
+            forms[surah, ayah][word] = forms[surah, ayah].get(word, "") + form.translate(BUCKWALTER)
+    # 12:39 and 12:41 seat the dagger alif of this word on a letter we do not write.
+    return {key: [found[word].replace("صَىٰحِبَ", "صَٰحِبَ") for word in sorted(found)]
+            for key, found in forms.items()}
 
 
-def load_urdu(english: dict) -> dict[tuple[int, int], list[tuple[str, str]]]:
-    """[(arabic, meaning)] of every ayah, by the words of the English."""
-    if not QUL_URDU.is_file():
-        raise ValueError(f"{QUL_URDU} is missing: download the JSON from {QUL_URDU_PAGE}")
-    if hashlib.sha256(QUL_URDU.read_bytes()).hexdigest() != QUL_URDU_SHA256:
-        raise ValueError(f"{QUL_URDU} is not the file of 27 May 2025")
+def load_meanings(language: str, forms: dict) -> dict[tuple[int, int], list[str]]:
+    """The meaning of every word of every ayah, in the corpus's count of words."""
+    name, checksum, page = QUL_FILES[language]
+    path = SOURCE_DIR / name
+    if not path.is_file():
+        raise ValueError(f"{path} is missing: download the JSON from {page}")
+    if hashlib.sha256(path.read_bytes()).hexdigest() != checksum:
+        raise ValueError(f"{path} is not the file the table was built from")
     theirs: dict = defaultdict(dict)
-    for key, meaning in data.load_json(QUL_URDU).items():
+    for key, meaning in data.load_json(path).items():
         surah, ayah, word = map(int, key.split(":"))
         theirs[surah, ayah][word] = meaning or ""
     ayaat = {}
-    for key, pairs in english.items():
+    for key, arabic in forms.items():
         # The ayah's number comes last, as a word of its own.
         count = max(theirs[key]) - 1
-        split = count == len(pairs) + 1
-        pairs_urdu, at = [], 1
-        for arabic, _ in pairs:
-            taken = 2 if split and _bare(arabic) == TWO_WORDS_AT_QUL else 1
+        split = count == len(arabic) + 1
+        meanings, at = [], 1
+        for word in arabic:
+            taken = 2 if split and _bare(word) == TWO_WORDS_AT_QUL else 1
             meaning = " ".join(theirs[key].get(at + k, "") for k in range(taken))
-            pairs_urdu.append((arabic, " ".join(meaning.split())))
+            meanings.append(" ".join(meaning.split()))
             at += taken
         if at != count + 1:
             raise ValueError(f"{key[0]}:{key[1]}: QUL counts {count} words, not {at - 1}")
-        ayaat[key] = pairs_urdu
+        ayaat[key] = meanings
     return ayaat
 
 
@@ -191,7 +179,8 @@ def load_urdu(english: dict) -> dict[tuple[int, int], list[tuple[str, str]]]:
 def _bare(text: str) -> str:
     """The letters alone, without the marks, spaces, tatweel and hamzas the two
     editions write differently."""
-    return "".join(char for char in text if unicodedata.category(char) == "Lo" and char != "ء")
+    letters = "".join(char for char in text if unicodedata.category(char) == "Lo" and char != "ء")
+    return letters.translate(ONE_LETTER)
 
 
 def align(ours: list[str], theirs: list[str]) -> list[tuple[str, list[int]]]:
@@ -230,26 +219,22 @@ def _join(values, separator: str) -> str:
 
 def build() -> str:
     corpus = load_corpus()
-    english = load_meanings("en")
-    urdu = load_urdu(english)
+    forms = load_forms()
+    english, urdu = load_meanings("English", forms), load_meanings("Urdu", forms)
     lines = ["\t".join(COLUMNS)]
     for (surah, ayah), (first, last) in URDU_SLID.items():
         for k in range(first - 1, last):
-            urdu[surah, ayah][k] = (urdu[surah, ayah][k][0], "")
+            urdu[surah, ayah][k] = ""
     used = 0
     for verses in data.quran.values():
         for verse in verses:
             key = surah, ayah = verse["chapter"], verse["verse"]
-            theirs = [arabic for arabic, _ in english[key]]
-            if theirs != [arabic for arabic, _ in urdu[key]]:
-                raise ValueError(f"{surah}:{ayah}: English and Urdu have different words")
-            if (surah, ayah, len(theirs)) not in corpus or (surah, ayah, len(theirs) + 1) in corpus:
-                raise ValueError(f"{surah}:{ayah}: the corpus counts its words differently")
+            theirs = forms[key]
             for position, (arabic, indexes) in enumerate(align(verse["text"].split(" "), theirs), 1):
                 morphology = [corpus[surah, ayah, index + 1] for index in indexes]
                 row = (surah, ayah, position, arabic,
-                       _join((english[key][k][1] for k in indexes), " "),
-                       _join((urdu[key][k][1] for k in indexes), " "),
+                       _join((english[key][k] for k in indexes), " "),
+                       _join((urdu[key][k] for k in indexes), " "),
                        _join((lemma for lemmas, _ in morphology for lemma in lemmas), "+"),
                        _join((root for _, roots in morphology for root in roots), "+"))
                 lines.append("\t".join(map(str, row)))

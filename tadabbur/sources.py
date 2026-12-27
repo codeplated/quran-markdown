@@ -23,6 +23,7 @@ SOURCES_TITLE = "Sources"
 QURAN_COM = "[Quran.com](https://quran.com)"
 QURAN_API = "[fawazahmed0/quran-api](https://github.com/fawazahmed0/quran-api)"
 QUL = "[Tarteel's Quranic Universal Library](https://qul.tarteel.ai)"
+QUL_ENGLISH_WORDS = "https://qul.tarteel.ai/resources/translation/english-word-by-word-translation"
 QUL_URDU_WORDS = "https://qul.tarteel.ai/resources/translation/urdu-wbw-translation"
 
 # One entry per work: (name, made by, published by, taken from, used for).
@@ -86,12 +87,12 @@ WORDS = (
      "Shehnaz Shaikh and Kausar Khatri, revised by the "
      "[Quranic Arabic Corpus](https://corpus.quran.com), Kais Dukes",
      None,
-     "the [Quran.com API](https://api.quran.com), word by word",
+     f"{QUL}, [its download]({QUL_ENGLISH_WORDS}) of 4 December 2025",
      "the card on each Arabic word of an ayah's page, and the word's own page"),
     ("Meaning of each word, Urdu",
      None,
      f"{QUL}, under the [QUL Licence]({QUL_URDU_WORDS}?tab=licence)",
-     f"[QUL's download]({QUL_URDU_WORDS}), the file of 27 May 2025",
+     f"{QUL}, [its download]({QUL_URDU_WORDS}) of 27 May 2025",
      "the card on each Arabic word of an ayah's page, and the word's own page"),
     ("Dictionary form of each word",
      "[Quranic Arabic Corpus](https://corpus.quran.com), Kais Dukes",

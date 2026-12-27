@@ -157,19 +157,20 @@ puts the credits on the Sources page.
   2026-12-27, where uploaders have marked copies "public domain" without showing
   a right to). QUL's other English set belongs to Darussalam, also all rights
   reserved. No openly licensed English set was found.
-- **The API as the source.** Quran Foundation's Developer Terms (last updated
-  2026-11-20) forbid storing its content for more than a week outside its sync
-  APIs. The Urdu therefore comes from QUL's own download since 2026-12-27
-  (`words_table.py`, checksum there); the table it gives is byte-identical to the
-  one built from the API. The English still comes from the API.
+- **No API.** Both languages come from QUL's own downloads since 2026-12-27
+  (`words_table.py`, with their checksums), and the Arabic is lined up with the
+  corpus's own words. Quran Foundation's Developer Terms (last updated 2026-11-20)
+  forbid storing the API's content for more than a week. Against the table built
+  from the API, 172 English meanings changed, nearly all in "O you who believe",
+  where each word now has its own part.
 - `data/words/words.tsv` has been in the public generator repo since `93a1a7c2`,
   the English included.
 
 | | Lemma and root | Word meanings |
 |---|---|---|
-| **Source** | Quranic Arabic Corpus, morphology version 0.4, © 2011 Kais Dukes | Word-by-word English and Urdu, as the Quran.com API serves them (`/api/v4/verses/by_chapter/{surah}?words=true`), fetched on 2026-12-25 |
-| **Taken from** | A copy at github.com/cltk/arabic_morphology_quranic-corpus, byte-identical to one at github.com/bnjasim/quranic-corpus (the corpus's own page asks for an email address) | https://api.quran.com. Quran.com lists the translator as "Unknown" (English, id 59) and "Quran.com" (Urdu) |
-| **Checksum** | sha256 `a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46` | none: the API has no versions |
+| **Source** | Quranic Arabic Corpus, morphology version 0.4, © 2011 Kais Dukes | QUL's "English Word by Word Translation" (file of 2025-12-04) and "Urdu wbw translation" (file of 2025-05-27), downloaded by the owner on 2026-12-27 |
+| **Taken from** | A copy at github.com/cltk/arabic_morphology_quranic-corpus, byte-identical to one at github.com/bnjasim/quranic-corpus (the corpus's own page asks for an email address) | https://qul.tarteel.ai/resources/translation/english-word-by-word-translation and https://qul.tarteel.ai/resources/translation/urdu-wbw-translation (login needed) |
+| **Checksum** | sha256 `a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46` | in `words_table.py`, `QUL_FILES` |
 | **Terms** | GNU GPL. The file may be copied but not changed; any website may use the annotation if it names the Quranic Arabic Corpus and links to http://corpus.quran.com | QUL lists its "Urdu wbw translation" under the QUL Licence: free in any project while reading the Quran stays free, not sold as data, with a link to the licence page and errors reported to QUL. The English is not cleared, see above |
 
 The corpus file also carries the Tanzil Uthmani text (CC BY-ND 3.0). The table

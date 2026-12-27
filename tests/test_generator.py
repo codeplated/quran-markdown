@@ -1405,7 +1405,7 @@ class WordTable(unittest.TestCase):
     def test_the_word_sources_are_credited_when_shown(self):
         with mock.patch.object(config, "WORD_MEANINGS", "on"):
             self.assertIn("https://corpus.quran.com", sources._words())
-            self.assertIn("Quran.com API", sources._words())
+            self.assertNotIn("Quran.com API", sources._words())
             # QUL's licence asks for a link to its licence page.
             self.assertIn(f"{sources.QUL_URDU_WORDS}?tab=licence", sources._words())
             self.assertIn("Shehnaz Shaikh and Kausar Khatri", sources._words())
