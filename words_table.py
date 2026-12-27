@@ -9,7 +9,9 @@ Sources, kept in data/words/source/ (not in git, see docs/LICENSES.md):
 
 - The Quranic Arabic Corpus morphology 0.4 (lemma and root). Its terms forbid
   changing the file, so it is read as it is and checked against a checksum.
-- The word-by-word English and Urdu meanings, as the Quran.com API serves them.
+- The word-by-word English meanings, as the Quran.com API serves them.
+- The word-by-word Urdu meanings, from the file QUL offers for download. It needs
+  a login there, so --fetch cannot get it: the owner downloads it by hand.
 
 Both count the same words. The Madani text of data/quran.json writes nine ayaat
 with a space more or less than they do; there the pieces are put together, so
@@ -45,7 +47,13 @@ CORPUS_URL = ("https://raw.githubusercontent.com/cltk/arabic_morphology_quranic-
               "HEAD/quranic-corpus-morphology-0.4.txt")
 API = ("https://api.quran.com/api/v4/verses/by_chapter/{surah}?words=true&language={lang}"
        "&word_fields=text_qpc_hafs&per_page=50&page={page}")
-LANGUAGES = {"en": "english", "ur": "urdu"}
+LANGUAGES = {"en": "english"}
+QUL_URDU = SOURCE_DIR / "qul-urdu-wbw-2025-05-27.json"
+QUL_URDU_SHA256 = "005f2ad0cdcb0bb18ed1e368c4d622162569e62ca78d17e0434a95f0848f4ace"
+QUL_URDU_PAGE = "https://qul.tarteel.ai/resources/translation/urdu-wbw-translation"
+
+# QUL counts this as two words, the Quran.com API as one, in 2:181, 8:6 and 13:37.
+TWO_WORDS_AT_QUL = "بعدما"
 
 # Where the Urdu source has slid: each meaning stands on the word before or
 # after its own, until an empty one evens it out. Found on 2026-12-25 by
@@ -151,6 +159,33 @@ def load_meanings(lang: str) -> dict[tuple[int, int], list[tuple[str, str]]]:
     return ayaat
 
 
+def load_urdu(english: dict) -> dict[tuple[int, int], list[tuple[str, str]]]:
+    """[(arabic, meaning)] of every ayah, by the words of the English."""
+    if not QUL_URDU.is_file():
+        raise ValueError(f"{QUL_URDU} is missing: download the JSON from {QUL_URDU_PAGE}")
+    if hashlib.sha256(QUL_URDU.read_bytes()).hexdigest() != QUL_URDU_SHA256:
+        raise ValueError(f"{QUL_URDU} is not the file of 27 May 2025")
+    theirs: dict = defaultdict(dict)
+    for key, meaning in data.load_json(QUL_URDU).items():
+        surah, ayah, word = map(int, key.split(":"))
+        theirs[surah, ayah][word] = meaning or ""
+    ayaat = {}
+    for key, pairs in english.items():
+        # The ayah's number comes last, as a word of its own.
+        count = max(theirs[key]) - 1
+        split = count == len(pairs) + 1
+        pairs_urdu, at = [], 1
+        for arabic, _ in pairs:
+            taken = 2 if split and _bare(arabic) == TWO_WORDS_AT_QUL else 1
+            meaning = " ".join(theirs[key].get(at + k, "") for k in range(taken))
+            pairs_urdu.append((arabic, " ".join(meaning.split())))
+            at += taken
+        if at != count + 1:
+            raise ValueError(f"{key[0]}:{key[1]}: QUL counts {count} words, not {at - 1}")
+        ayaat[key] = pairs_urdu
+    return ayaat
+
+
 # ── The table ─────────────────────────────────────────────────────────────────
 
 def _bare(text: str) -> str:
@@ -195,7 +230,8 @@ def _join(values, separator: str) -> str:
 
 def build() -> str:
     corpus = load_corpus()
-    english, urdu = load_meanings("en"), load_meanings("ur")
+    english = load_meanings("en")
+    urdu = load_urdu(english)
     lines = ["\t".join(COLUMNS)]
     for (surah, ayah), (first, last) in URDU_SLID.items():
         for k in range(first - 1, last):

@@ -1406,6 +1406,9 @@ class WordTable(unittest.TestCase):
         with mock.patch.object(config, "WORD_MEANINGS", "on"):
             self.assertIn("https://corpus.quran.com", sources._words())
             self.assertIn("Quran.com API", sources._words())
+            # QUL's licence asks for a link to its licence page.
+            self.assertIn(f"{sources.QUL_URDU_WORDS}?tab=licence", sources._words())
+            self.assertIn("Shehnaz Shaikh and Kausar Khatri", sources._words())
 
     def test_align_joins_what_one_side_splits(self):
         self.assertEqual(words_table.align(["بعد", "ما", "سمع"], ["بعد ما", "سمع"]),

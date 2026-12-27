@@ -131,18 +131,46 @@ Attribution is on the Sources page (`tadabbur/sources.py`).
 
 Built by `words_table.py`, 2026-12-25: 77,424 words with an English and an Urdu
 meaning, lemma and root. The word card on an ayah's page uses it, when the vault is
-built with `WORD_MEANINGS=on` (off by default, and not live yet). The same setting
-puts both credits on the Sources page. **Open before launch:** if the Urdu is QUL's
-set, the QUL Licence asks for a link to its licence page. The page names only the
-Quran.com API for now, because that the two are the same is not checked, and no
-public address for the licence was found on 2026-12-25.
+built with `WORD_MEANINGS=on` (the default since 2026-12-27; `off` takes it out). The same setting
+puts the credits on the Sources page.
+
+**State, 2026-12-27:**
+
+- **Urdu: may be used.** It is QUL's "Urdu wbw translation" (QUL id 104). The API
+  names the same id, 8 ayaat compared with QUL's public word pages agree (263 of
+  266 meanings found), and the four ayaat with shifted meanings are shifted the
+  same way there. The QUL Licence allows use and changes, also commercial, while
+  reading the Quran stays free and the data is not sold. It asks for a link to the
+  licence page, https://qul.tarteel.ai/resources/translation/urdu-wbw-translation?tab=licence
+  (on the Sources page), and for errors to be reported.
+- **English: not cleared, published on the owner's decision** (2026-12-27): it goes
+  live with credit, the owner then writes to the rights holders with the link, and
+  it is taken down if they ask. QUL lists the set (id 59) as
+  "Permission required", rights holder Kais Dukes, and marks that entry
+  "unverified":
+  https://qul.tarteel.ai/resources/translation/english-word-by-word-translation?tab=licence
+  The corpus's site puts the corpus under the GNU licence, but says its word by
+  word translation "is derived from work originally compiled by Shehnaz Shaikh and
+  Kausar Khatri" (https://corpus.quran.com/contact.jsp). Their
+  book reserves all rights and asks for the compilers' prior written permission; its
+  PDF is free for personal use only (July 2007 edition, read on archive.org on
+  2026-12-27, where uploaders have marked copies "public domain" without showing
+  a right to). QUL's other English set belongs to Darussalam, also all rights
+  reserved. No openly licensed English set was found.
+- **The API as the source.** Quran Foundation's Developer Terms (last updated
+  2026-11-20) forbid storing its content for more than a week outside its sync
+  APIs. The Urdu therefore comes from QUL's own download since 2026-12-27
+  (`words_table.py`, checksum there); the table it gives is byte-identical to the
+  one built from the API. The English still comes from the API.
+- `data/words/words.tsv` has been in the public generator repo since `93a1a7c2`,
+  the English included.
 
 | | Lemma and root | Word meanings |
 |---|---|---|
 | **Source** | Quranic Arabic Corpus, morphology version 0.4, © 2011 Kais Dukes | Word-by-word English and Urdu, as the Quran.com API serves them (`/api/v4/verses/by_chapter/{surah}?words=true`), fetched on 2026-12-25 |
 | **Taken from** | A copy at github.com/cltk/arabic_morphology_quranic-corpus, byte-identical to one at github.com/bnjasim/quranic-corpus (the corpus's own page asks for an email address) | https://api.quran.com. Quran.com lists the translator as "Unknown" (English, id 59) and "Quran.com" (Urdu) |
 | **Checksum** | sha256 `a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46` | none: the API has no versions |
-| **Terms** | GNU GPL. The file may be copied but not changed; any website may use the annotation if it names the Quranic Arabic Corpus and links to http://corpus.quran.com | QUL lists its "Urdu wbw translation" under the QUL Licence: free in any project while reading the Quran stays free, not sold as data, with a link to the licence page and errors reported to QUL. That the API's Urdu is the same set as QUL's is likely, not checked: QUL's download needs an account |
+| **Terms** | GNU GPL. The file may be copied but not changed; any website may use the annotation if it names the Quranic Arabic Corpus and links to http://corpus.quran.com | QUL lists its "Urdu wbw translation" under the QUL Licence: free in any project while reading the Quran stays free, not sold as data, with a link to the licence page and errors reported to QUL. The English is not cleared, see above |
 
 The corpus file also carries the Tanzil Uthmani text (CC BY-ND 3.0). The table
 does not use it: its Arabic is `data/quran.json`.
@@ -226,7 +254,7 @@ personalities. The Sources page says so under "Made with AI".
 | 2 | Quran text | Identify the edition, add attribution | Low risk |
 | 3 | Translations | Identify source, add attribution | **Yes** — attribution is expected |
 | 4 | Bayan ul Quran | Get permission (asked, waiting) | **Yes** |
-| 3a | Word table | Credit both sources on the Sources page | **Yes**, for the word features |
+| 3a | Word table | English: write to the rights holders once live, remove if they ask. Urdu: report the four errors to QUL | No (owner's decision, 2026-12-27) |
 
 When each is settled, replace the "needed from you" line with the answer and
 a link to where it is recorded.

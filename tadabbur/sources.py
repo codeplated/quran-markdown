@@ -23,6 +23,7 @@ SOURCES_TITLE = "Sources"
 QURAN_COM = "[Quran.com](https://quran.com)"
 QURAN_API = "[fawazahmed0/quran-api](https://github.com/fawazahmed0/quran-api)"
 QUL = "[Tarteel's Quranic Universal Library](https://qul.tarteel.ai)"
+QUL_URDU_WORDS = "https://qul.tarteel.ai/resources/translation/urdu-wbw-translation"
 
 # One entry per work: (name, made by, published by, taken from, used for).
 # "Taken from" names the copy this generator read, which is not always the
@@ -78,13 +79,20 @@ AUDIO_PUBLISHERS = {
 }
 
 # Shown only when the pages carry them (config.WORD_MEANINGS). The corpus asks
-# to be named and linked; see docs/LICENSES.md, 3a.
+# to be named and linked, and QUL asks for a link to its licence page; see
+# docs/LICENSES.md, 3a.
 WORDS = (
-    ("Meaning of each word, English and Urdu",
-     None,
+    ("Meaning of each word, English",
+     "Shehnaz Shaikh and Kausar Khatri, revised by the "
+     "[Quranic Arabic Corpus](https://corpus.quran.com), Kais Dukes",
      None,
      "the [Quran.com API](https://api.quran.com), word by word",
-     "the card on each Arabic word of an ayah's page"),
+     "the card on each Arabic word of an ayah's page, and the word's own page"),
+    ("Meaning of each word, Urdu",
+     None,
+     f"{QUL}, under the [QUL Licence]({QUL_URDU_WORDS}?tab=licence)",
+     f"[QUL's download]({QUL_URDU_WORDS}), the file of 27 May 2025",
+     "the card on each Arabic word of an ayah's page, and the word's own page"),
     ("Dictionary form of each word",
      "[Quranic Arabic Corpus](https://corpus.quran.com), Kais Dukes",
      None,

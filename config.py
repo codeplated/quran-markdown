@@ -101,9 +101,9 @@ AUDIO_EXT = _get("AUDIO_EXT", ".mp3")
 # "on" wraps every Arabic word on an ayah's page with its meaning, which the
 # site shows in a card, writes a page for each word with every ayah that uses it
 # (Words/), and credits the two word sources on the Sources page.
-# Off until the owner launches it: notes written with "off" are the same as
-# before the feature, so a routine build cannot put it on the live site.
-WORD_MEANINGS = _get("WORD_MEANINGS", "off")
+# On since the owner's decision to launch it, 2026-12-27. "off" writes the notes
+# as they were before the feature, should a rights holder ask for that.
+WORD_MEANINGS = _get("WORD_MEANINGS", "on")
 
 
 # ── Source data files ────────────────────────────────────────────────────────

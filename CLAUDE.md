@@ -110,7 +110,7 @@ variables. Paths resolve against the repo root, never the shell's directory.
 | `AUDIO_R2_BASE_URL` | *(empty)* | required when `AUDIO_MODE=r2` |
 | `AUDIO_LOCAL_PATH` | `data/AlafasyAudio` | required when `AUDIO_MODE=local` |
 | `AUDIO_LOCAL_LAYOUT` | `flat` | `flat` = `002255.mp3`, `nested` = `002/255.mp3` |
-| `WORD_MEANINGS` | `off` | `on` wraps each Arabic word on an ayah's page in `<span class="w">` with its meanings and count (`mushaf.word_spans`), writes `Words/`, a page for each word that is in two or more ayaat and is not a particle (`words.has_page`), and credits the word sources on the Sources page. Keep it off for the live site until the owner launches it |
+| `WORD_MEANINGS` | `on` | `on` wraps each Arabic word on an ayah's page in `<span class="w">` with its meanings and count (`mushaf.word_spans`), writes `Words/`, a page for each word that is in two or more ayaat and is not a particle (`words.has_page`), and credits the word sources on the Sources page. On since the owner's decision of 2026-12-27; `off` takes the feature out again, should a rights holder ask |
 
 `config.validate()` runs before anything is written and fails loudly on an
 unknown mode, an `r2` URL that was never set, or a missing local audio folder.
