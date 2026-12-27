@@ -246,7 +246,7 @@ Before, each was a bare `[[2_51]]`, which the site showed as "2_51": a reader
 had to open every one to learn what it said. The site builds its surah index
 from the `###` headings and keys its styling off the two `##` headings, so
 renaming either needs the site changed too. A reference the data lists twice
-is listed and counted once. The short lists (Connected Personalities, Related
+is listed and counted once. The short lists (connected personalities, related
 Names) now come before the ayaat.
 
 Older vaults had the surah folders at the top level and Personalities and
@@ -288,10 +288,12 @@ would print them as text.
 
 An ayah's note: `# Al-Baqarah 2:255` (plain text: the site's contents list and
 Obsidian's outline print a heading's markup as written), a line linking to the
-ayah in its surah's text, Prev, the player and Next on one line
+ayah in its surah's text, its themes with their counts (`theme_block`), Prev, the player and Next on one line
 (`ayah_notes.step_links`, an empty `<span>` for a missing neighbour), the
 reciter, `## Arabic` (a `<p lang="ar">` holding both editions, the same way;
-over a surah's first ayah, a Bismillah paragraph too), `## English (…)`, `## Urdu (…)`, `## Themes` by name,
+over a surah's first ayah, a Bismillah paragraph too), `## English (…)`, `## Urdu (…)`,
+the Names of Allah and the people in it (`who_block`; both blocks are
+`<div class="ayah-links">`, which the site moves beside the ayah on a desktop),
 then each tafsir in `<details class="tafsir">`. A tafsir passage that covers
 several ayaat is on every one of them, whole, under "This commentary is for
 ayaat 2:1 to 2:5." (`data._passage`); until 2026-10-16 only its first ayah

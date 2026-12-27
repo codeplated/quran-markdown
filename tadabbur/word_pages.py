@@ -132,15 +132,9 @@ def _related(lemma: str) -> str:
         lines += (f"- [[{target}|{translations(other)[0][0]} {words.lemma_text(other)}]] "
                   f'{notes.index_count(len(uses), "use", "uses")}\n')
     root = " ".join(words.root_of()[lemma])
-    return f"""<details class="word-related">
-<summary>{len(family)} related {"word" if len(family) == 1 else "words"}</summary>
-
-From the same root, <span lang="ar">{root}</span>
-
-{lines}
-</details>
-
-"""
+    return notes.related_pages(
+        f"{len(family)} related {'word' if len(family) == 1 else 'words'}", lines,
+        f'From the same root, <span lang="ar">{root}</span>') + "\n"
 
 
 def build(lemma: str) -> str:

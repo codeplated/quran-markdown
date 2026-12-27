@@ -223,6 +223,21 @@ def named_counts(named: int, rest: int) -> str:
             f'<span class="count not-named">{rest:,} <span class="unit">not named</span></span></span>')
 
 
+def related_pages(summary: str, rows: str, before: str = "") -> str:
+    """
+    Links to pages of the same kind (a word's, a Name's, a person's), folded
+    under the head. On a desktop the site has them open beside the page.
+    """
+    lede = f"{before}\n\n" if before else ""
+    return f"""<details class="related-pages">
+<summary>{summary}</summary>
+
+{lede}{rows.rstrip()}
+
+</details>
+"""
+
+
 def theme_links(tags: list, themes: dict, folder: str) -> str:
     """A note's tags as links to their themes, by name: 'Tawheed · Sabr'."""
     return " · ".join(

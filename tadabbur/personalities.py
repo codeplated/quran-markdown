@@ -154,9 +154,23 @@ def listing_order(everyone: list) -> dict:
     return {person["id"]: place for place, (_, person) in enumerate(ordered, 1)}
 
 
-def _by_id(person_id: str, everyone: list) -> str:
-    match = next((p for p in everyone if p["id"] == person_id), None)
-    return f"[[{note_name(match)}]]" if match else f"[[{person_id}]]"
+def link_row(person: dict) -> str:
+    """A person as a row of a list beside a page: the name, the name in Arabic,
+    and how many ayaat their page has."""
+    return (f"- [[{note_name(person)}|{person['name_english']} {person['name_arabic']}]] "
+            + notes.index_count(ayah_count(person), "ayah", "ayaat"))
+
+
+def _connected(person: dict, everyone: list) -> str:
+    """The people connected to this one, in the order the data gives them,
+    which starts with the closest. '' where none is recorded."""
+    by_id = {other["id"]: other for other in everyone}
+    others = [by_id[key] for key in person.get("connections", []) if key in by_id]
+    if not others:
+        return ""
+    return "\n" + notes.related_pages(
+        f"{len(others)} connected {'personality' if len(others) == 1 else 'personalities'}",
+        "\n".join(map(link_row, others)))
 
 
 def short_name(person: dict) -> str:
@@ -229,11 +243,6 @@ def build(person: dict, everyone: list) -> str:
     ayaat = (f"{named_line(person, named_refs)}\n\n{ayaat}" if ayaat
              else "_No specific ayaat recorded._")
 
-    connections = "\n".join(
-        f"- {_by_id(person_id, everyone)}"
-        for person_id in person.get("connections", [])
-    ) or "_No connections recorded._"
-
     lessons = "\n".join(
         f"{number}. {lesson}"
         for number, lesson in enumerate(person.get("lessons", []), 1)
@@ -254,7 +263,7 @@ def build(person: dict, everyone: list) -> str:
 {person['name_urdu']}
 
 {summary(person)}
-
+{_connected(person, everyone)}
 ---
 
 ## Path — {path_en} | {path_ur}
@@ -278,12 +287,6 @@ def build(person: dict, everyone: list) -> str:
 ## Lessons from the Quran
 
 {lessons}
-
----
-
-## Connected Personalities
-
-{connections}
 
 ---
 

@@ -3,10 +3,11 @@ The 6,236 ayah notes — one per verse, grouped into a folder per surah.
 """
 
 import json
+from functools import lru_cache
 
 import config
 import quranConnections as connections
-from tadabbur import audio, data, mushaf, notes
+from tadabbur import asma_notes, audio, data, mushaf, named, notes, personalities, themes
 
 
 def thumbnail_link(surah: int) -> str:
@@ -69,13 +70,71 @@ def _tafsir(text: str, title: str, author: str) -> str:
 """
 
 
+# ── Where an ayah leads ───────────────────────────────────────────────────────
+# The ways from an ayah to the rest of the site, the most useful first: its
+# themes, the Names of Allah in it, the people in it. The themes stand in the
+# head and the other two after the translations; on a desktop the site has all
+# three at the top of the column beside the ayah (owner, 2026-12-27).
+
+@lru_cache(maxsize=1)
+def _names_by_ayah() -> dict:
+    """(surah, ayah): the Names whose notes list it, the most used first."""
+    found: dict = {}
+    for name in sorted(data.asma_ul_husna, key=lambda n: (-n["quran_occurrences"], n["number"])):
+        for surah, ayah in {tuple(ref) for ref in name["key_ayaat"]}:
+            found.setdefault((surah, ayah), []).append(name)
+    return found
+
+
+@lru_cache(maxsize=1)
+def _people_by_ayah() -> dict:
+    """(surah, ayah): the people whose notes list it, those the Arabic names
+    first, then the ones with the most ayaat."""
+    found: dict = {}
+    for person in data.personalities:
+        refs = personalities.references(person)
+        named_refs = named.ayaat(person, refs)
+        for ref in refs:
+            found.setdefault(tuple(ref), []).append((ref not in named_refs, -len(refs), person))
+    return {ref: [person for *_, person in sorted(people, key=lambda entry: entry[:2])]
+            for ref, people in found.items()}
+
+
+@lru_cache(maxsize=1)
+def _theme_ayaat() -> dict:
+    return themes.ayah_counts()
+
+
+def _links(kind: str, sections: list) -> str:
+    """The sections that have rows, in one block the site can move."""
+    body = "\n\n".join(f"## {title}\n\n" + "\n".join(rows) for title, rows in sections if rows)
+    return f'<div class="ayah-links {kind}">\n\n{body}\n\n</div>\n' if body else ""
+
+
+def theme_block(tags: list) -> str:
+    return _links("themes", [("Themes", [
+        f"- [[{config.THEMES_DIR}/{tag}|{connections.THEMES[tag][1]}]] "
+        + notes.index_count(_theme_ayaat()[tag], "ayah", "ayaat")
+        for tag in tags if tag in connections.THEMES])])
+
+
+def who_block(surah: int, ayah: int) -> str:
+    return _links("who", [
+        ("Names of Allah", [
+            asma_notes.link_row(name) for name in _names_by_ayah().get((surah, ayah), [])]),
+        ("Personalities", [personalities.link_row(person)
+                           for person in _people_by_ayah().get((surah, ayah), [])]),
+    ])
+
+
 def build(surah: data.Surah, ayah: int, texts: dict) -> str:
     """
     The frontmatter and the script-owned block for one ayah.
 
-    The verse comes first: a head that says where the ayah is, the player
-    between the steps to the ayaat either side, then the Arabic, the English
-    and the Urdu, the themes by name, and the two tafsirs folded.
+    A head that says where the ayah is and what it is about (its themes), the
+    player between the steps to the ayaat either side, then the Arabic, the
+    English and the Urdu, the Names and the people in it, and the two tafsirs
+    folded.
     """
     tags = connections.get_ayah_themes(surah.number, ayah)
 
@@ -97,13 +156,6 @@ def build(surah: data.Surah, ayah: int, texts: dict) -> str:
         f"{surah.type.capitalize()} · Ayah {ayah} of {surah.total_ayaat}"
     )
 
-    themes = notes.theme_links(tags, connections.THEMES, config.THEMES_DIR)
-    themes_section = f"""
-## Themes
-
-{themes}
-""" if themes else ""
-
     tafsirs = "\n".join(_tafsir(texts[key], title, author) for key, title, author in TAFSIRS)
 
     # Plain text: the site's contents list and Obsidian's outline print a
@@ -112,6 +164,7 @@ def build(surah: data.Surah, ayah: int, texts: dict) -> str:
 
 {context}
 
+{theme_block(tags)}
 {step_links(surah, ayah)}
 
 <small class="reciter">Recited by {config.AUDIO_RECITER_NAME}</small>
@@ -127,7 +180,8 @@ def build(surah: data.Surah, ayah: int, texts: dict) -> str:
 ## Urdu (Syed Abul A'la Maududi)
 
 {texts['urdu']}
-{themes_section}
+
+{who_block(surah.number, ayah)}
 {tafsirs}"""
 
     return head + notes.wrap(body)

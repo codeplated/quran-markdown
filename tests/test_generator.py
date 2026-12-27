@@ -215,9 +215,29 @@ class AyahNote(unittest.TestCase):
 
     def test_texts_come_in_order_before_the_tafsirs(self):
         note = self._note(2, 255)
-        order = [note.index(text) for text in ("ARABIC", "ENGLISH", "URDU", "## Themes",
-                                                "TAFSIR", "TAZKIRUL")]
+        order = [note.index(text) for text in ("## Themes", "ARABIC", "ENGLISH", "URDU",
+                                                "## Names of Allah", "TAFSIR", "TAZKIRUL")]
         self.assertEqual(order, sorted(order))
+        self.assertLess(note.index("## Themes"), note.index("## Arabic"))
+
+    def test_an_ayah_leads_to_its_themes_names_and_people(self):
+        note = self._note(2, 255)
+        self.assertRegex(note, r"- \[\[tags/tawheed\|Tawheed\]\] <span class=\"count\">[\d,]+ ")
+        self.assertIn("|Al-Qayyum ٱلْقَيُّوم]]", note)
+        self.assertNotIn("## Personalities", note)
+        musa = self._note(2, 51)
+        self.assertIn("## Personalities", musa)
+        self.assertIn("[[Musa (Moses) — مُوسَى|", musa)
+        self.assertNotIn("## Names of Allah", musa)
+
+    def test_every_ayah_a_name_or_a_person_lists_links_back(self):
+        """The list replaced the site's backlinks on an ayah's page."""
+        for name in data.asma_ul_husna:
+            for surah, ayah in name["key_ayaat"]:
+                self.assertIn(name, ayah_notes._names_by_ayah()[surah, ayah])
+        for person in data.personalities:
+            for ref in personalities.references(person):
+                self.assertIn(person, ayah_notes._people_by_ayah()[tuple(ref)])
 
     def test_tafsirs_are_folded(self):
         note = self._note(2, 255)
@@ -628,7 +648,7 @@ class AsmaNoteNaming(unittest.TestCase):
         self.assertEqual(asma_notes.note_name(name), "10 - Al-Jabbar ٱلْجَبَّار")
 
     def test_every_related_link_resolves(self):
-        """A Related Names link pointing at a note that is never written is a dead end."""
+        """A related Name's link pointing at a note that is never written is a dead end."""
         written = {asma_notes.note_name(n) for n in data.asma_ul_husna}
         for name in data.asma_ul_husna:
             for other in asma_notes.related(name, data.asma_ul_husna):
@@ -771,12 +791,12 @@ class ProfileNotes(unittest.TestCase):
         self.assertEqual(lines[0][2], data.english_text(surah, ayah))
 
     def test_the_ayaat_close_a_profile(self):
-        """The longest part of the note comes last, after the short lists."""
+        """The longest part of the note comes last."""
         musa = next(p for p in data.personalities if p["id"] == "musa")
         note = personalities.build(musa, data.personalities)
-        self.assertLess(note.index("## Connected Personalities"), note.index("## Mentioned in Quran"))
+        self.assertLess(note.index('<details class="related-pages">'), note.index("## Mentioned in Quran"))
         name = asma_notes.build(data.asma_ul_husna[1], data.asma_ul_husna)
-        self.assertLess(name.index("## Related Names"), name.index("## Key Ayaat"))
+        self.assertLess(name.index('<details class="related-pages">'), name.index("## Key Ayaat"))
         self.assertNotIn("---\n\n---", name)
 
     def test_a_repeated_reference_is_listed_and_counted_once(self):

@@ -121,13 +121,30 @@ def related(name: dict, everyone: list, limit: int = RELATED_LIMIT) -> list:
     return sorted(picked.values(), key=lambda other: other["number"])
 
 
+def link_row(name: dict) -> str:
+    """A Name as a row of a list beside a page: the Name, the Name in Arabic, and
+    how often the Quran has it, left out where it is not there in this form."""
+    count = name["quran_occurrences"]
+    return (f"- [[{note_name(name)}|{name['transliteration']} {name['arabic']}]]"
+            + (f' {notes.index_count(count, "time in the Quran", "times in the Quran")}'
+               if count else ""))
+
+
+def _related(name: dict, everyone: list) -> str:
+    """The related Names, the most used in the Quran first. '' for the Name
+    alone in its category."""
+    others = sorted(related(name, everyone),
+                    key=lambda other: (-other["quran_occurrences"], other["number"]))
+    if not others:
+        return ""
+    rows = "\n".join(map(link_row, others))
+    return "\n" + notes.related_pages(
+        f"{len(others)} related {'Name' if len(others) == 1 else 'Names'}", rows)
+
+
 def build(name: dict, everyone: list) -> str:
     """Frontmatter plus the script-owned block for one Name."""
     ayaat = ayah_list.by_surah(name["key_ayaat"]) or "_No ayaat recorded._"
-
-    related_links = "\n".join(
-        f"- [[{note_name(other)}]]" for other in related(name, everyone)
-    )
 
     themes = notes.theme_links(name.get("tags", []), connections.THEMES,
                                config.THEMES_DIR)
@@ -168,7 +185,7 @@ def build(name: dict, everyone: list) -> str:
 {_meanings(name['urdu'], "، ")}
 
 {summary}
-
+{_related(name, everyone)}
 ---
 
 ## Meaning — English
@@ -186,16 +203,6 @@ def build(name: dict, everyone: list) -> str:
 ## In Daily Life
 
 {name['daily_life']}
-"""
-
-    # The single-Name category has no siblings to offer.
-    if related_links:
-        body += f"""
----
-
-## Related Names
-
-{related_links}
 """
 
     # Last, as on a theme's page: the list is the longest part of the note.
