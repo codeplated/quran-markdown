@@ -744,9 +744,25 @@ class AsmaMasterIndex(unittest.TestCase):
                                r'<small>The Most Gracious · <span lang="ur">[^<]+</span> · '
                                r'<span class="root">root <span lang="ar">ر-ح-م</span></span></small>$')
 
-    def test_a_name_that_does_not_appear_has_no_count(self):
+    def test_a_name_that_does_not_appear_has_a_dash(self):
         absent = next(n for n in data.asma_ul_husna if not n["quran_occurrences"])
-        self.assertNotIn('class="count"', asma_notes.index_line(absent))
+        self.assertIn('<span class="count">– <span class="unit">meaning only</span></span>',
+                      asma_notes.index_line(absent))
+
+    def test_the_ayaat_that_use_a_name_are_marked(self):
+        """`named_in` is part of the key ayaat, never more than the Quran's
+        count, and marked only where some ayaat use the Name and some do not."""
+        for name in data.asma_ul_husna:
+            with self.subTest(name["transliteration"]):
+                named = asma_notes.named_in(name)
+                refs = {tuple(ref) for ref in name["key_ayaat"]}
+                self.assertLessEqual(named, refs)
+                self.assertLessEqual(len(named), name["quran_occurrences"])
+                note = asma_notes.build(name, data.asma_ul_husna)
+                self.assertEqual(note.count('<span class="named">'),
+                                 len(named) if named != refs else 0)
+        kind = next(n for n in data.asma_ul_husna if n["transliteration"] == "Ar-Ra'uf")
+        self.assertNotIn((9, 128), asma_notes.named_in(kind))
 
     def test_two_roots_are_each_marked_arabic(self):
         """The "and" between them is English and must not be read as Arabic."""

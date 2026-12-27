@@ -408,8 +408,15 @@ Path and type are fields, not tags.
 ### `data/asma_ul_husna.json`
 99 entries. Fields: `number`, `arabic`, `transliteration`, `english`, `urdu`,
 `root`, `root_meaning`, `category`, `explanation`, `urdu_explanation`,
-`daily_life`, `quran_occurrences`, `key_ayaat`, `tags`
+`daily_life`, `quran_occurrences`, `key_ayaat`, `named_in`, `tags`
 (`asma_ul_husna` + `THEMES` keys)
+
+**named_in:** the key ayaat whose Arabic uses the Name for Allah, with or
+without the article; the note marks them "Named" (owner, 2026-12-27). Read by
+hand, because the same word can be about somebody else (9:128, 23:116). A new
+key ayah has to be judged too.
+**quran_occurrences** 0 means the Quran has the meaning, never the Name. The site
+shows a dash.
 
 ---
 

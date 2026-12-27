@@ -29,8 +29,8 @@ from tadabbur import ayah_list, data, notes
 INDEX_CLASS = "names-index"
 
 COUNTS_NOTE = ("The number at the end of a line is how many times the Name "
-               "appears in the Quran in this form. A Name with no number does "
-               "not appear in this form.")
+               "appears in the Quran. A dash means the Quran has the meaning, "
+               "but not the Name itself.")
 
 # Every category in the data begins with this. On a page of Names it is said
 # once, by the page; a heading there keeps only what follows.
@@ -84,7 +84,7 @@ def _meanings(value: str, separator: str = " · ") -> str:
 def _occurrences(count: int) -> str:
     """How often the Name appears in the Quran, in words."""
     if not count:
-        return "not in this form"
+        return "its meaning only, not the Name itself"
     return "1 time" if count == 1 else f"{count} times"
 
 
@@ -123,20 +123,24 @@ def related(name: dict, everyone: list, limit: int = RELATED_LIMIT) -> list:
 
 def link_row(name: dict) -> str:
     """A Name as a row of a list beside a page: the Name, the Name in Arabic, and
-    how often the Quran has it. A dash where it is not there in this form (not
-    0: 3:9 has Al-Jami' as "jami'u n-nas"), explained by `count_note`."""
-    count = (notes.index_count(name["quran_occurrences"], "time", "times")
-             if name["quran_occurrences"] else
-             '<span class="count">– <span class="unit">not in this form</span></span>')
+    how often the Quran has it."""
     return (f"- [[{note_name(name)}|{name['transliteration']} {name['arabic']}]] "
-            + count)
+            + _count(name))
+
+
+def _count(name: dict) -> str:
+    """How often the Quran has the Name. A dash, not 0, where it has only the
+    meaning: "He gives life and causes death" for Al-Mumit."""
+    if name["quran_occurrences"]:
+        return notes.index_count(name["quran_occurrences"], "time", "times")
+    return '<span class="count">– <span class="unit">meaning only</span></span>'
 
 
 def count_note(names: list) -> str:
     """What the dash means, under a list that has one."""
     if all(name["quran_occurrences"] for name in names):
         return ""
-    return '\n\n<p class="count-note">– not in the Quran in this form</p>'
+    return '\n\n<p class="count-note">– the Quran has the meaning, not the Name itself</p>'
 
 
 def _related(name: dict, everyone: list) -> str:
@@ -151,9 +155,36 @@ def _related(name: dict, everyone: list) -> str:
         f"{len(others)} related {'Name' if len(others) == 1 else 'Names'}", rows, "Times in Quran")
 
 
+def named_in(name: dict) -> frozenset:
+    """The key ayaat whose Arabic uses the Name for Allah. Read one by one and
+    kept in the data: the same word can be about somebody else (9:128 calls the
+    Prophet "ra'uf", 23:116 the Throne "karim")."""
+    return frozenset((surah, ayah) for surah, ayah in name["named_in"])
+
+
+def named_line(named: int, rest: int) -> str:
+    """The line over a Name's ayaat that says which of them use the Name, as a
+    person's note has (personalities.named_line)."""
+    def ayaat(count: int) -> str:
+        return f"{count} {'ayah' if count == 1 else 'ayaat'}"
+
+    if not rest:
+        return ("This ayah uses the Name for Allah." if named == 1
+                else "Every one of these ayaat uses the Name for Allah.")
+    if not named:
+        return ("This ayah has the meaning of the Name, not the Name itself." if rest == 1
+                else "These ayaat have the meaning of the Name, not the Name itself.")
+    return (f"**Named** in {ayaat(named)}: the Arabic uses the Name for Allah, with or "
+            f"without “Al-”. **Not named** in {ayaat(rest)}: the ayah has the meaning "
+            f"of the Name, not the Name itself.")
+
+
 def build(name: dict, everyone: list) -> str:
     """Frontmatter plus the script-owned block for one Name."""
-    ayaat = ayah_list.by_surah(name["key_ayaat"]) or "_No ayaat recorded._"
+    refs = ayah_list.unique(name["key_ayaat"])
+    named = named_in(name)
+    ayaat = ayah_list.by_surah(refs, named if len(named) < len(refs) else frozenset())
+    ayaat = f"{named_line(len(named), len(refs) - len(named))}\n\n{ayaat}"
 
     themes = notes.theme_links(name.get("tags", []), connections.THEMES,
                                config.THEMES_DIR)
@@ -244,7 +275,6 @@ def index_line(name: dict) -> str:
     at the source: the two share most of their letters, so the site could only
     guess, and a meaning like صمد has no letter only Urdu uses.
     """
-    count = name["quran_occurrences"]
     # A Name with two roots joins them with "and", which is not Arabic.
     roots = " and ".join(
         f'<span lang="ar">{root}</span>' for root in name["root"].split(" and ")
@@ -259,7 +289,7 @@ def index_line(name: dict) -> str:
         f'- <span class="num">{name["number"]}</span>',
         f"[[{note_name(name)}|{name['transliteration']}]]",
         f'<span lang="ar">{name["arabic"]}</span>',
-        notes.index_count(count, "time", "times") if count else "",
+        _count(name),
         f"<small>{details}</small>",
     ) if part)
 
@@ -291,7 +321,7 @@ def _write_master_index(everyone: list, folder) -> None:
                            "cssclasses": notes.index_classes(INDEX_CLASS)})
         + f"The {len(everyone)} Names of Allah, grouped by what they tell us. "
         "Open a Name for its meaning in English and Urdu, the root it grows "
-        "from and the ayaat it appears in.\n\n"
+        "from and its key ayaat.\n\n"
         + index_body(everyone) + "\n\n"
         + COUNTS_NOTE + "\n"
     )
