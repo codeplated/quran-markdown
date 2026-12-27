@@ -78,15 +78,19 @@ def _tafsir(text: str, title: str, author: str) -> str:
 
 @lru_cache(maxsize=1)
 def _names_by_ayah() -> dict:
-    """(surah, ayah): the Names whose notes list it: those its Arabic uses
-    first, then the most used."""
+    """(surah, ayah): the Names its Arabic uses for Allah, the most used first,
+    then the Names it is a key ayah for without saying them. Not those whose
+    word is about something else there."""
     found: dict = {}
     for name in sorted(data.asma_ul_husna, key=lambda n: (-n["quran_occurrences"], n["number"])):
-        for surah, ayah in {tuple(ref) for ref in name["key_ayaat"]}:
-            found.setdefault((surah, ayah), []).append(name)
-    for ref, names in found.items():
-        names.sort(key=lambda name: ref not in asma_notes.named_in(name))
-    return found
+        said = set(asma_notes.uses(name))
+        about = {tuple(ref) for ref in name["key_ayaat"]} - said - asma_notes.not_the_name(name)
+        for ref in said:
+            found.setdefault(ref, []).append((False, name))
+        for ref in about:
+            found.setdefault(ref, []).append((True, name))
+    return {ref: [name for _, name in sorted(names, key=lambda pair: pair[0])]
+            for ref, names in found.items()}
 
 
 @lru_cache(maxsize=1)

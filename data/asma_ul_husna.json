@@ -30,23 +30,8 @@
         1
       ]
     ],
-    "named_in": [
-      [
-        2,
-        255
-      ],
-      [
-        59,
-        22
-      ],
-      [
-        59,
-        23
-      ],
-      [
-        112,
-        1
-      ]
+    "named_as": [
+      "ٱللَّه"
     ],
     "tags": [
       "asma_ul_husna",
@@ -93,31 +78,8 @@
         22
       ]
     ],
-    "named_in": [
-      [
-        1,
-        3
-      ],
-      [
-        2,
-        163
-      ],
-      [
-        17,
-        110
-      ],
-      [
-        20,
-        5
-      ],
-      [
-        55,
-        1
-      ],
-      [
-        59,
-        22
-      ]
+    "named_as": [
+      "رَّحْمَٰن"
     ],
     "tags": [
       "asma_ul_husna",
@@ -137,7 +99,7 @@
     "explanation": "While Ar-Rahman is the vast mercy given to all creation without condition, Ar-Rahim is the specific, focused mercy Allah reserves especially for the believers — particularly in the Hereafter. Ar-Rahman is the ocean; Ar-Rahim is the river directed toward those who turn to Him.",
     "urdu_explanation": "رحیم وہ رحمت ہے جو بار بار آتی ہے اور خاص طور پر مومنوں کے لیے آخرت میں ظاہر ہوگی۔ رحمان عام ہے، رحیم خاص۔",
     "daily_life": "When you repent after making a mistake, you are turning to Ar-Rahim — the mercy that comes back to you again and again, no matter how many times you fall.",
-    "quran_occurrences": 95,
+    "quran_occurrences": 114,
     "key_ayaat": [
       [
         1,
@@ -168,36 +130,13 @@
         14
       ]
     ],
-    "named_in": [
-      [
-        1,
-        3
-      ],
-      [
-        2,
-        37
-      ],
-      [
-        2,
-        54
-      ],
-      [
-        2,
-        128
-      ],
-      [
-        4,
-        100
-      ],
-      [
-        33,
-        43
-      ],
-      [
-        48,
-        14
-      ]
+    "named_as": [
+      "رَّحِيم"
     ],
+    "not_the_name": {
+      "9:128": "the Prophet",
+      "48:29": "the believers"
+    },
     "tags": [
       "asma_ul_husna",
       "rahmah",
@@ -240,27 +179,12 @@
         2
       ]
     ],
-    "named_in": [
-      [
-        20,
-        114
-      ],
-      [
-        23,
-        116
-      ],
-      [
-        59,
-        23
-      ],
-      [
-        62,
-        1
-      ],
-      [
-        114,
-        2
-      ]
+    "named_only_in": [
+      "20:114",
+      "23:116",
+      "59:23",
+      "62:1",
+      "114:2"
     ],
     "tags": [
       "asma_ul_husna",
@@ -292,15 +216,8 @@
         1
       ]
     ],
-    "named_in": [
-      [
-        59,
-        23
-      ],
-      [
-        62,
-        1
-      ]
+    "named_as": [
+      "قُدُّوس"
     ],
     "tags": [
       "asma_ul_husna",
@@ -327,11 +244,8 @@
         23
       ]
     ],
-    "named_in": [
-      [
-        59,
-        23
-      ]
+    "named_only_in": [
+      "59:23"
     ],
     "tags": [
       "asma_ul_husna",
@@ -358,11 +272,8 @@
         23
       ]
     ],
-    "named_in": [
-      [
-        59,
-        23
-      ]
+    "named_only_in": [
+      "59:23"
     ],
     "tags": [
       "asma_ul_husna",
@@ -389,12 +300,12 @@
         23
       ]
     ],
-    "named_in": [
-      [
-        59,
-        23
-      ]
+    "named_as": [
+      "مُهَيْمِن"
     ],
+    "not_the_name": {
+      "5:48": "the Book"
+    },
     "tags": [
       "asma_ul_husna",
       "taqwa",
@@ -414,7 +325,7 @@
     "explanation": "Al-Aziz is the One whose might is absolute and unconquerable. He is never defeated, never overwhelmed, never overpowered. He is often paired with Al-Hakim (the Wise) — His power is always purposeful, never arbitrary.",
     "urdu_explanation": "العزیز وہ ہے جو ہر چیز پر غالب ہے۔ یہ نام اکثر 'الحکیم' کے ساتھ آتا ہے — طاقت اور حکمت لازم و ملزوم ہیں۔",
     "daily_life": "When you face opponents or injustice that seems impossible to resist, Al-Aziz is the One whose support makes you unconquerable. If He is with you, who can truly overpower you?",
-    "quran_occurrences": 92,
+    "quran_occurrences": 88,
     "key_ayaat": [
       [
         2,
@@ -441,32 +352,24 @@
         23
       ]
     ],
-    "named_in": [
-      [
-        2,
-        129
-      ],
-      [
-        2,
-        209
-      ],
-      [
-        2,
-        220
-      ],
-      [
-        3,
-        6
-      ],
-      [
-        4,
-        158
-      ],
-      [
-        59,
-        23
-      ]
+    "named_as": [
+      "عَزِيز"
     ],
+    "not_the_name": {
+      "11:91": "Shu'ayb",
+      "41:41": "the Book",
+      "48:3": "the victory",
+      "12:30": "the minister of Egypt",
+      "12:51": "the minister of Egypt",
+      "12:78": "Yusuf, as minister",
+      "12:88": "Yusuf, as minister",
+      "5:54": "believers",
+      "9:128": "\"hard upon him\"",
+      "14:20": "\"not difficult\"",
+      "35:17": "\"not difficult\"",
+      "27:34": "the people of a town",
+      "44:49": "the sinner in Hell"
+    },
     "tags": [
       "asma_ul_husna",
       "tawakkul",
@@ -492,11 +395,8 @@
         23
       ]
     ],
-    "named_in": [
-      [
-        59,
-        23
-      ]
+    "named_only_in": [
+      "59:23"
     ],
     "tags": [
       "asma_ul_husna",
@@ -524,11 +424,8 @@
         23
       ]
     ],
-    "named_in": [
-      [
-        59,
-        23
-      ]
+    "named_only_in": [
+      "59:23"
     ],
     "tags": [
       "asma_ul_husna",
@@ -548,7 +445,7 @@
     "explanation": "Al-Khaliq creates from absolute nothingness — a creative act utterly unique to Allah. Human 'creation' is always a rearrangement of existing matter; Allah's creation is ex nihilo. The root also carries meaning of precision and measurement — everything He creates is exactly calibrated to its purpose.",
     "urdu_explanation": "الخالق وہ ہے جو عدم سے وجود بناتا ہے۔ انسان صرف موجود چیزوں کو بدلتا ہے — اللہ نیستی سے ہستی بناتا ہے۔",
     "daily_life": "When you feel like you have no resources to work with, Al-Khaliq creates from nothing. Your apparent emptiness is not a limitation on what He can build through you.",
-    "quran_occurrences": 8,
+    "quran_occurrences": 11,
     "key_ayaat": [
       [
         6,
@@ -583,40 +480,12 @@
         24
       ]
     ],
-    "named_in": [
-      [
-        6,
-        102
-      ],
-      [
-        13,
-        16
-      ],
-      [
-        15,
-        28
-      ],
-      [
-        23,
-        14
-      ],
-      [
-        35,
-        3
-      ],
-      [
-        39,
-        62
-      ],
-      [
-        40,
-        62
-      ],
-      [
-        59,
-        24
-      ]
+    "named_as": [
+      "خَٰلِق"
     ],
+    "not_the_name": {
+      "52:35": "the disbelievers"
+    },
     "tags": [
       "asma_ul_husna",
       "nature_signs",
@@ -636,7 +505,7 @@
     "explanation": "Al-Bari' creates things distinct from one another — He individuates creation into unique forms. While Al-Khaliq emphasizes creation from nothing, Al-Bari' emphasizes that each thing is made distinct, with its own identity. No two faces, no two fingerprints, no two souls are alike.",
     "urdu_explanation": "الباری وہ ہے جو ہر چیز کو الگ اور منفرد بناتا ہے۔ کوئی دو چہرے، دو انگلیوں کے نشان، دو روحیں یکساں نہیں۔",
     "daily_life": "You were created distinct from every other human who has ever lived. Al-Bari' did not make you a copy. Your uniqueness is not accidental — it is divinely intentional.",
-    "quran_occurrences": 2,
+    "quran_occurrences": 3,
     "key_ayaat": [
       [
         2,
@@ -647,15 +516,8 @@
         24
       ]
     ],
-    "named_in": [
-      [
-        2,
-        54
-      ],
-      [
-        59,
-        24
-      ]
+    "named_as": [
+      "بَارِئ"
     ],
     "tags": [
       "asma_ul_husna",
@@ -686,11 +548,8 @@
         24
       ]
     ],
-    "named_in": [
-      [
-        59,
-        24
-      ]
+    "named_as": [
+      "مُصَوِّر"
     ],
     "tags": [
       "asma_ul_husna",
@@ -733,27 +592,8 @@
         10
       ]
     ],
-    "named_in": [
-      [
-        20,
-        82
-      ],
-      [
-        38,
-        66
-      ],
-      [
-        39,
-        5
-      ],
-      [
-        40,
-        42
-      ],
-      [
-        71,
-        10
-      ]
+    "named_as": [
+      "غَفَّار"
     ],
     "tags": [
       "asma_ul_husna",
@@ -809,31 +649,8 @@
         16
       ]
     ],
-    "named_in": [
-      [
-        12,
-        39
-      ],
-      [
-        13,
-        16
-      ],
-      [
-        14,
-        48
-      ],
-      [
-        38,
-        65
-      ],
-      [
-        39,
-        4
-      ],
-      [
-        40,
-        16
-      ]
+    "named_as": [
+      "قَهَّار"
     ],
     "tags": [
       "asma_ul_husna",
@@ -873,19 +690,8 @@
         35
       ]
     ],
-    "named_in": [
-      [
-        3,
-        8
-      ],
-      [
-        38,
-        9
-      ],
-      [
-        38,
-        35
-      ]
+    "named_as": [
+      "وَهَّاب"
     ],
     "tags": [
       "asma_ul_husna",
@@ -929,11 +735,8 @@
         3
       ]
     ],
-    "named_in": [
-      [
-        51,
-        58
-      ]
+    "named_as": [
+      "رَّزَّاق"
     ],
     "tags": [
       "asma_ul_husna",
@@ -965,11 +768,8 @@
         2
       ]
     ],
-    "named_in": [
-      [
-        34,
-        26
-      ]
+    "named_as": [
+      "فَتَّاح"
     ],
     "tags": [
       "asma_ul_husna",
@@ -990,7 +790,7 @@
     "explanation": "Al-Alim's knowledge is absolute, complete, and eternal — encompassing everything that was, is, and will be. It includes the seen and unseen, the spoken and the silent thought. A key implication: your du'a does not inform Allah of your need — He already knows it in full detail. The du'a is for you.",
     "urdu_explanation": "العلیم کا علم مطلق ہے — ماضی، حال، مستقبل، ظاہر، باطن، کہا اور ان کہا — سب کچھ۔ آپ کی دعا اسے آپ کی ضرورت سے آگاہ نہیں کرتی — وہ پہلے سے جانتا ہے۔",
     "daily_life": "When you feel misunderstood by everyone — when no one knows the full story of your struggle — Al-Alim knows every detail, every context, every intention. You are fully known.",
-    "quran_occurrences": 157,
+    "quran_occurrences": 153,
     "key_ayaat": [
       [
         2,
@@ -1021,28 +821,21 @@
         7
       ]
     ],
-    "named_in": [
-      [
-        2,
-        29
-      ],
-      [
-        2,
-        115
-      ],
-      [
-        31,
-        34
-      ],
-      [
-        57,
-        3
-      ],
-      [
-        58,
-        7
-      ]
+    "named_as": [
+      "عَلِيم"
     ],
+    "not_the_name": {
+      "7:109": "a magician",
+      "7:112": "magicians",
+      "10:79": "magicians",
+      "26:34": "a magician",
+      "26:37": "magicians",
+      "15:53": "a boy, Ishaq",
+      "51:28": "a boy, Ishaq",
+      "12:55": "Yusuf",
+      "26:197": "scholars",
+      "35:28": "scholars"
+    },
     "tags": [
       "asma_ul_husna",
       "knowledge",
@@ -1069,7 +862,6 @@
         245
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "rizq",
@@ -1104,7 +896,6 @@
         37
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "rizq",
@@ -1131,7 +922,6 @@
         3
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "kibr",
@@ -1173,11 +963,8 @@
         3
       ]
     ],
-    "named_in": [
-      [
-        3,
-        55
-      ]
+    "named_as": [
+      "رَافِع"
     ],
     "tags": [
       "asma_ul_husna",
@@ -1205,7 +992,6 @@
         26
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "qadr",
@@ -1232,7 +1018,6 @@
         26
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "qadr",
@@ -1279,32 +1064,13 @@
         1
       ]
     ],
-    "named_in": [
-      [
-        2,
-        127
-      ],
-      [
-        2,
-        137
-      ],
-      [
-        2,
-        181
-      ],
-      [
-        2,
-        256
-      ],
-      [
-        3,
-        34
-      ],
-      [
-        58,
-        1
-      ]
+    "named_as": [
+      "سَمِيع"
     ],
+    "not_the_name": {
+      "11:24": "people",
+      "76:2": "man"
+    },
     "tags": [
       "asma_ul_husna",
       "dua",
@@ -1358,36 +1124,20 @@
         44
       ]
     ],
-    "named_in": [
-      [
-        2,
-        96
-      ],
-      [
-        2,
-        110
-      ],
-      [
-        2,
-        233
-      ],
-      [
-        3,
-        15
-      ],
-      [
-        4,
-        58
-      ],
-      [
-        17,
-        1
-      ],
-      [
-        40,
-        44
-      ]
+    "named_as": [
+      "بَصِير"
     ],
+    "not_the_name": {
+      "13:16": "people",
+      "35:19": "people",
+      "40:58": "people",
+      "6:50": "people",
+      "11:24": "people",
+      "12:93": "Yaqub",
+      "12:96": "Yaqub",
+      "20:125": "the one who turned away",
+      "76:2": "man"
+    },
     "tags": [
       "asma_ul_husna",
       "taqwa",
@@ -1425,12 +1175,12 @@
         8
       ]
     ],
-    "named_in": [
-      [
-        6,
-        114
-      ]
+    "named_as": [
+      "حَكَم"
     ],
+    "not_the_name": {
+      "4:35": "arbitrators"
+    },
     "tags": [
       "asma_ul_husna",
       "adl",
@@ -1472,7 +1222,6 @@
         47
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "adl",
@@ -1523,35 +1272,8 @@
         14
       ]
     ],
-    "named_in": [
-      [
-        6,
-        103
-      ],
-      [
-        12,
-        100
-      ],
-      [
-        22,
-        63
-      ],
-      [
-        31,
-        16
-      ],
-      [
-        33,
-        34
-      ],
-      [
-        42,
-        19
-      ],
-      [
-        67,
-        14
-      ]
+    "named_as": [
+      "لَطِيف"
     ],
     "tags": [
       "asma_ul_husna",
@@ -1607,39 +1329,8 @@
         34
       ]
     ],
-    "named_in": [
-      [
-        2,
-        234
-      ],
-      [
-        3,
-        153
-      ],
-      [
-        4,
-        35
-      ],
-      [
-        6,
-        18
-      ],
-      [
-        9,
-        16
-      ],
-      [
-        11,
-        1
-      ],
-      [
-        17,
-        17
-      ],
-      [
-        31,
-        34
-      ]
+    "named_as": [
+      "خَبِير"
     ],
     "tags": [
       "asma_ul_husna",
@@ -1695,40 +1386,15 @@
         51
       ]
     ],
-    "named_in": [
-      [
-        2,
-        225
-      ],
-      [
-        2,
-        235
-      ],
-      [
-        3,
-        155
-      ],
-      [
-        4,
-        12
-      ],
-      [
-        5,
-        101
-      ],
-      [
-        17,
-        44
-      ],
-      [
-        22,
-        59
-      ],
-      [
-        33,
-        51
-      ]
+    "named_as": [
+      "حَلِيم"
     ],
+    "not_the_name": {
+      "9:114": "Ibrahim",
+      "11:75": "Ibrahim",
+      "37:101": "a boy, Ismail",
+      "11:87": "Shu'ayb"
+    },
     "tags": [
       "asma_ul_husna",
       "hilm",
@@ -1748,7 +1414,7 @@
     "explanation": "Al-Azim denotes immensity that is beyond the capacity of the mind to fully grasp. Ayat al-Kursi ends with 'Al-Aliyul Azim' — after describing His attributes, pointing to a greatness that encompasses all that was described and more.",
     "urdu_explanation": "العظیم وہ عظمت ہے جو عقل کی گرفت سے باہر ہے۔ آیت الکرسی کا اختتام 'العلی العظیم' پر ہوتا ہے۔",
     "daily_life": "Whatever seems enormous in your life shrinks in comparison to Al-Azim. Your biggest problem is small before Him.",
-    "quran_occurrences": 9,
+    "quran_occurrences": 6,
     "key_ayaat": [
       [
         2,
@@ -1771,27 +1437,13 @@
         33
       ]
     ],
-    "named_in": [
-      [
-        2,
-        255
-      ],
-      [
-        42,
-        4
-      ],
-      [
-        56,
-        74
-      ],
-      [
-        56,
-        96
-      ],
-      [
-        69,
-        33
-      ]
+    "named_only_in": [
+      "2:255",
+      "42:4",
+      "56:74",
+      "56:96",
+      "69:33",
+      "69:52"
     ],
     "tags": [
       "asma_ul_husna",
@@ -1843,35 +1495,8 @@
         25
       ]
     ],
-    "named_in": [
-      [
-        2,
-        173
-      ],
-      [
-        2,
-        182
-      ],
-      [
-        2,
-        192
-      ],
-      [
-        2,
-        218
-      ],
-      [
-        2,
-        226
-      ],
-      [
-        3,
-        31
-      ],
-      [
-        4,
-        25
-      ]
+    "named_as": [
+      "غَفُور"
     ],
     "tags": [
       "asma_ul_husna",
@@ -1915,23 +1540,11 @@
         17
       ]
     ],
-    "named_in": [
-      [
-        35,
-        30
-      ],
-      [
-        35,
-        34
-      ],
-      [
-        42,
-        23
-      ],
-      [
-        64,
-        17
-      ]
+    "named_only_in": [
+      "35:30",
+      "35:34",
+      "42:23",
+      "64:17"
     ],
     "tags": [
       "asma_ul_husna",
@@ -1979,32 +1592,14 @@
         51
       ]
     ],
-    "named_in": [
-      [
-        2,
-        255
-      ],
-      [
-        4,
-        34
-      ],
-      [
-        22,
-        62
-      ],
-      [
-        31,
-        30
-      ],
-      [
-        42,
-        4
-      ],
-      [
-        42,
-        51
-      ]
+    "named_as": [
+      "عَلِيّ"
     ],
+    "not_the_name": {
+      "19:50": "a true renown",
+      "19:57": "a high place",
+      "43:4": "the Book"
+    },
     "tags": [
       "asma_ul_husna",
       "tawheed",
@@ -2051,31 +1646,13 @@
         12
       ]
     ],
-    "named_in": [
-      [
-        4,
-        34
-      ],
-      [
-        13,
-        9
-      ],
-      [
-        22,
-        62
-      ],
-      [
-        31,
-        30
-      ],
-      [
-        34,
-        23
-      ],
-      [
-        40,
-        12
-      ]
+    "named_only_in": [
+      "4:34",
+      "13:9",
+      "22:62",
+      "31:30",
+      "34:23",
+      "40:12"
     ],
     "tags": [
       "asma_ul_husna",
@@ -2096,7 +1673,7 @@
     "explanation": "Al-Hafiz preserves all things — records of deeds, the heavens and earth, lives until their appointed time, and the Quran itself (15:9). The Quran being preserved perfectly for 1400+ years is Al-Hafiz in action.",
     "urdu_explanation": "الحفیظ ہر چیز کی حفاظت کرتا ہے — قرآن کا 1400 سال سے محفوظ ہونا الحفیظ کا عملی ثبوت ہے۔",
     "daily_life": "Your good deeds are preserved — not one moment of sincerity is lost. And the protection around you daily: the accidents that did not happen, the harm that did not reach you — Al-Hafiz.",
-    "quran_occurrences": 4,
+    "quran_occurrences": 3,
     "key_ayaat": [
       [
         11,
@@ -2119,20 +1696,20 @@
         6
       ]
     ],
-    "named_in": [
-      [
-        11,
-        57
-      ],
-      [
-        34,
-        21
-      ],
-      [
-        42,
-        6
-      ]
+    "named_as": [
+      "حَفِيظ"
     ],
+    "not_the_name": {
+      "6:104": "the Prophet",
+      "6:107": "the Prophet",
+      "4:80": "the Prophet",
+      "42:48": "the Prophet",
+      "11:86": "Shu'ayb",
+      "12:55": "Yusuf",
+      "50:4": "a record",
+      "50:32": "the one who turns back",
+      "6:61": "angels"
+    },
     "tags": [
       "asma_ul_husna",
       "tawakkul",
@@ -2159,11 +1736,8 @@
         85
       ]
     ],
-    "named_in": [
-      [
-        4,
-        85
-      ]
+    "named_as": [
+      "مُّقِيت"
     ],
     "tags": [
       "asma_ul_husna",
@@ -2202,20 +1776,12 @@
         39
       ]
     ],
-    "named_in": [
-      [
-        4,
-        6
-      ],
-      [
-        4,
-        86
-      ],
-      [
-        33,
-        39
-      ]
+    "named_as": [
+      "حَسِيب"
     ],
+    "not_the_name": {
+      "17:14": "man"
+    },
     "tags": [
       "asma_ul_husna",
       "tawakkul",
@@ -2246,7 +1812,6 @@
         78
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "tawheed",
@@ -2285,16 +1850,13 @@
         3
       ]
     ],
-    "named_in": [
-      [
-        27,
-        40
-      ],
-      [
-        82,
-        6
-      ]
+    "named_only_in": [
+      "27:40",
+      "82:6"
     ],
+    "not_the_name": {
+      "23:116": "the Throne"
+    },
     "tags": [
       "asma_ul_husna",
       "ihsan",
@@ -2314,7 +1876,7 @@
     "explanation": "Ar-Raqib watches over all things with complete, continuous, attentive observation. He never sleeps, never becomes distracted. Prophet Isa will say on the Day of Judgment: 'You are the Watchful over all things' (5:117). His observation is not threatening — it is the ultimate form of being seen and valued.",
     "urdu_explanation": "الرقیب مسلسل اور مکمل نگرانی کرتا ہے۔ عیسیٰ علیہ السلام کہیں گے: 'تو ہی ہر چیز پر نگہبان ہے'۔",
     "daily_life": "Ar-Raqib is the answer to loneliness. You are never truly alone — the most attentive observer in existence is always watching, always aware of exactly where you are.",
-    "quran_occurrences": 2,
+    "quran_occurrences": 3,
     "key_ayaat": [
       [
         4,
@@ -2325,16 +1887,13 @@
         117
       ]
     ],
-    "named_in": [
-      [
-        4,
-        1
-      ],
-      [
-        5,
-        117
-      ]
+    "named_as": [
+      "رَقِيب"
     ],
+    "not_the_name": {
+      "11:93": "Shu'ayb",
+      "50:18": "an angel"
+    },
     "tags": [
       "asma_ul_husna",
       "taqwa",
@@ -2353,7 +1912,7 @@
     "explanation": "Al-Mujib responds to every call and is never too busy or too far. He responded to Nuh, Ibrahim, Musa, Yunus, Ayyub, Maryam, Muhammad ﷺ. 'Call upon Me, I will respond' (40:60) — a categorical, unconditional promise.",
     "urdu_explanation": "المجیب ہر پکار کا جواب دیتا ہے۔ 'ادعونی استجب لکم' — بغیر شرط کے وعدہ ہے۔",
     "daily_life": "Al-Mujib's response takes one of three forms: He gives what you asked, gives something better, or reserves an equivalent for the Hereafter. The promise is absolute.",
-    "quran_occurrences": 1,
+    "quran_occurrences": 2,
     "key_ayaat": [
       [
         2,
@@ -2368,11 +1927,8 @@
         60
       ]
     ],
-    "named_in": [
-      [
-        11,
-        61
-      ]
+    "named_as": [
+      "مُّجِيب"
     ],
     "tags": [
       "asma_ul_husna",
@@ -2424,35 +1980,8 @@
         54
       ]
     ],
-    "named_in": [
-      [
-        2,
-        115
-      ],
-      [
-        2,
-        247
-      ],
-      [
-        2,
-        261
-      ],
-      [
-        2,
-        268
-      ],
-      [
-        3,
-        73
-      ],
-      [
-        4,
-        130
-      ],
-      [
-        5,
-        54
-      ]
+    "named_as": [
+      "وَٰسِع"
     ],
     "tags": [
       "asma_ul_husna",
@@ -2473,7 +2002,7 @@
     "explanation": "Al-Hakim places everything in exactly the right place, at exactly the right time. Nothing in His creation or decrees is random or misplaced. Often paired with Al-Aziz: His power is always purposeful. Many painful things only reveal their wisdom in retrospect.",
     "urdu_explanation": "الحکیم ہر چیز کو بالکل صحیح جگہ، صحیح وقت میں رکھتا ہے۔ کائنات میں کچھ بھی بے مقصد نہیں۔",
     "daily_life": "When something seems pointless or cruel — a loss, a failure, a closed door — Al-Hakim's wisdom is operating even when you cannot perceive it. Ask not 'why?' but 'what am I meant to learn?'",
-    "quran_occurrences": 97,
+    "quran_occurrences": 91,
     "key_ayaat": [
       [
         2,
@@ -2504,36 +2033,17 @@
         17
       ]
     ],
-    "named_in": [
-      [
-        2,
-        129
-      ],
-      [
-        2,
-        209
-      ],
-      [
-        2,
-        220
-      ],
-      [
-        2,
-        228
-      ],
-      [
-        3,
-        6
-      ],
-      [
-        4,
-        11
-      ],
-      [
-        4,
-        17
-      ]
+    "named_as": [
+      "حَكِيم"
     ],
+    "not_the_name": {
+      "3:58": "the Quran",
+      "10:1": "the Book",
+      "31:2": "the Book",
+      "36:2": "the Quran",
+      "43:4": "the Book",
+      "44:4": "a matter"
+    },
     "tags": [
       "asma_ul_husna",
       "knowledge",
@@ -2563,15 +2073,8 @@
         14
       ]
     ],
-    "named_in": [
-      [
-        11,
-        90
-      ],
-      [
-        85,
-        14
-      ]
+    "named_as": [
+      "وَدُود"
     ],
     "tags": [
       "asma_ul_husna",
@@ -2603,16 +2106,13 @@
         15
       ]
     ],
-    "named_in": [
-      [
-        11,
-        73
-      ],
-      [
-        85,
-        15
-      ]
+    "named_as": [
+      "مَّجِيد"
     ],
+    "not_the_name": {
+      "50:1": "the Quran",
+      "85:21": "the Quran"
+    },
     "tags": [
       "asma_ul_husna",
       "dhikr",
@@ -2658,7 +2158,6 @@
         56
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "resurrection",
@@ -2708,31 +2207,26 @@
         46
       ]
     ],
-    "named_in": [
-      [
-        4,
-        33
-      ],
-      [
-        4,
-        79
-      ],
-      [
-        4,
-        166
-      ],
-      [
-        5,
-        117
-      ],
-      [
-        6,
-        19
-      ],
-      [
-        10,
-        46
-      ]
+    "named_only_in": [
+      "3:98",
+      "4:33",
+      "4:79",
+      "4:166",
+      "5:117",
+      "6:19",
+      "10:29",
+      "10:46",
+      "13:43",
+      "17:96",
+      "22:17",
+      "29:52",
+      "33:55",
+      "34:47",
+      "41:53",
+      "46:8",
+      "48:28",
+      "58:6",
+      "85:9"
     ],
     "tags": [
       "asma_ul_husna",
@@ -2787,39 +2281,17 @@
         30
       ]
     ],
-    "named_in": [
-      [
-        6,
-        62
-      ],
-      [
-        10,
-        32
-      ],
-      [
-        18,
-        44
-      ],
-      [
-        20,
-        114
-      ],
-      [
-        22,
-        6
-      ],
-      [
-        22,
-        62
-      ],
-      [
-        23,
-        116
-      ],
-      [
-        31,
-        30
-      ]
+    "named_only_in": [
+      "6:62",
+      "10:30",
+      "10:32",
+      "18:44",
+      "20:114",
+      "22:6",
+      "22:62",
+      "23:116",
+      "24:25",
+      "31:30"
     ],
     "tags": [
       "asma_ul_husna",
@@ -2875,40 +2347,21 @@
         62
       ]
     ],
-    "named_in": [
-      [
-        3,
-        173
-      ],
-      [
-        4,
-        81
-      ],
-      [
-        6,
-        102
-      ],
-      [
-        12,
-        66
-      ],
-      [
-        17,
-        65
-      ],
-      [
-        28,
-        28
-      ],
-      [
-        33,
-        3
-      ],
-      [
-        39,
-        62
-      ]
+    "named_as": [
+      "وَكِيل"
     ],
+    "not_the_name": {
+      "6:66": "the Prophet or people",
+      "6:107": "the Prophet or people",
+      "39:41": "the Prophet or people",
+      "42:6": "the Prophet or people",
+      "10:108": "the Prophet or people",
+      "25:43": "the Prophet or people",
+      "17:54": "the Prophet or people",
+      "4:109": "nobody can be one",
+      "17:68": "nobody can be one",
+      "17:86": "nobody can be one"
+    },
     "tags": [
       "asma_ul_husna",
       "tawakkul",
@@ -2966,40 +2419,13 @@
         21
       ]
     ],
-    "named_in": [
-      [
-        8,
-        52
-      ],
-      [
-        11,
-        66
-      ],
-      [
-        22,
-        40
-      ],
-      [
-        22,
-        74
-      ],
-      [
-        33,
-        25
-      ],
-      [
-        42,
-        19
-      ],
-      [
-        57,
-        25
-      ],
-      [
-        58,
-        21
-      ]
+    "named_as": [
+      "قَوِىّ"
     ],
+    "not_the_name": {
+      "27:39": "a jinn",
+      "28:26": "Musa"
+    },
     "tags": [
       "asma_ul_husna",
       "tawakkul",
@@ -3025,12 +2451,13 @@
         58
       ]
     ],
-    "named_in": [
-      [
-        51,
-        58
-      ]
+    "named_as": [
+      "مَتِين"
     ],
+    "not_the_name": {
+      "7:183": "a plan",
+      "68:45": "a plan"
+    },
     "tags": [
       "asma_ul_husna",
       "rizq",
@@ -3049,7 +2476,7 @@
     "explanation": "Al-Wali is the closest, most loyal Friend and Protector — intimately involved in the believer's life. 'Allah is the Wali of those who believe' (2:257). Friendship requires loyalty from both sides.",
     "urdu_explanation": "الولی قریبی دوست اور محافظ ہے۔ 'اللہ مومنوں کا ولی ہے' (2:257)۔",
     "daily_life": "Loneliness is the disease of the modern age. Al-Wali is the answer — a real, available, deeply engaged Friend who wants your company and cares for your wellbeing.",
-    "quran_occurrences": 12,
+    "quran_occurrences": 25,
     "key_ayaat": [
       [
         2,
@@ -3084,36 +2511,36 @@
         116
       ]
     ],
-    "named_in": [
-      [
-        2,
-        107
-      ],
-      [
-        2,
-        257
-      ],
-      [
-        3,
-        68
-      ],
-      [
-        4,
-        45
-      ],
-      [
-        6,
-        14
-      ],
-      [
-        7,
-        196
-      ],
-      [
-        9,
-        116
-      ]
+    "named_only_in": [
+      "2:107",
+      "2:257",
+      "3:68",
+      "3:122",
+      "4:45",
+      "4:123",
+      "4:173",
+      "5:55",
+      "6:14",
+      "6:51",
+      "6:70",
+      "6:127",
+      "7:155",
+      "7:196",
+      "9:116",
+      "12:101",
+      "18:26",
+      "29:22",
+      "32:4",
+      "33:17",
+      "34:41",
+      "42:9",
+      "42:28",
+      "42:31",
+      "45:19"
     ],
+    "not_the_name": {
+      "4:119": "Satan"
+    },
     "tags": [
       "asma_ul_husna",
       "wala_bara",
@@ -3169,35 +2596,8 @@
         64
       ]
     ],
-    "named_in": [
-      [
-        2,
-        267
-      ],
-      [
-        4,
-        131
-      ],
-      [
-        11,
-        73
-      ],
-      [
-        14,
-        1
-      ],
-      [
-        14,
-        8
-      ],
-      [
-        22,
-        24
-      ],
-      [
-        22,
-        64
-      ]
+    "named_as": [
+      "حَمِيد"
     ],
     "tags": [
       "asma_ul_husna",
@@ -3232,7 +2632,6 @@
         28
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "akhirah",
@@ -3271,7 +2670,6 @@
         13
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "human_creation",
@@ -3310,7 +2708,6 @@
         13
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "resurrection",
@@ -3364,15 +2761,9 @@
         39
       ]
     ],
-    "named_in": [
-      [
-        30,
-        50
-      ],
-      [
-        41,
-        39
-      ]
+    "named_only_in": [
+      "30:50",
+      "41:39"
     ],
     "tags": [
       "asma_ul_husna",
@@ -3420,7 +2811,6 @@
         2
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "death_reminder",
@@ -3462,27 +2852,12 @@
         65
       ]
     ],
-    "named_in": [
-      [
-        2,
-        255
-      ],
-      [
-        3,
-        2
-      ],
-      [
-        20,
-        111
-      ],
-      [
-        25,
-        58
-      ],
-      [
-        40,
-        65
-      ]
+    "named_only_in": [
+      "2:255",
+      "3:2",
+      "20:111",
+      "25:58",
+      "40:65"
     ],
     "tags": [
       "asma_ul_husna",
@@ -3517,19 +2892,8 @@
         111
       ]
     ],
-    "named_in": [
-      [
-        2,
-        255
-      ],
-      [
-        3,
-        2
-      ],
-      [
-        20,
-        111
-      ]
+    "named_as": [
+      "قَيُّوم"
     ],
     "tags": [
       "asma_ul_husna",
@@ -3560,7 +2924,6 @@
         8
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "rizq",
@@ -3595,7 +2958,6 @@
         21
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "dua",
@@ -3658,48 +3020,19 @@
         4
       ]
     ],
-    "named_in": [
-      [
-        2,
-        163
-      ],
-      [
-        4,
-        171
-      ],
-      [
-        5,
-        73
-      ],
-      [
-        6,
-        19
-      ],
-      [
-        12,
-        39
-      ],
-      [
-        13,
-        16
-      ],
-      [
-        14,
-        48
-      ],
-      [
-        18,
-        110
-      ],
-      [
-        38,
-        65
-      ],
-      [
-        39,
-        4
-      ]
+    "named_as": [
+      "وَٰحِد"
     ],
+    "not_the_name": {
+      "4:11": "a thing that is one",
+      "4:12": "a thing that is one",
+      "13:4": "a thing that is one",
+      "24:2": "a thing that is one",
+      "25:14": "a thing that is one",
+      "54:24": "a thing that is one",
+      "2:61": "a thing that is one",
+      "12:67": "a thing that is one"
+    },
     "tags": [
       "asma_ul_husna",
       "tawheed",
@@ -3725,11 +3058,8 @@
         1
       ]
     ],
-    "named_in": [
-      [
-        112,
-        1
-      ]
+    "named_only_in": [
+      "112:1"
     ],
     "tags": [
       "asma_ul_husna",
@@ -3756,11 +3086,8 @@
         2
       ]
     ],
-    "named_in": [
-      [
-        112,
-        2
-      ]
+    "named_as": [
+      "صَّمَد"
     ],
     "tags": [
       "asma_ul_husna",
@@ -3814,9 +3141,23 @@
       [
         4,
         133
+      ],
+      [
+        6,
+        65
+      ],
+      [
+        36,
+        81
       ]
     ],
-    "named_in": [],
+    "named_as": [
+      "قَادِر"
+    ],
+    "not_the_name": {
+      "10:24": "people",
+      "68:25": "the owners of the garden"
+    },
     "tags": [
       "asma_ul_husna",
       "qadr",
@@ -3855,19 +3196,8 @@
         55
       ]
     ],
-    "named_in": [
-      [
-        18,
-        45
-      ],
-      [
-        54,
-        42
-      ],
-      [
-        54,
-        55
-      ]
+    "named_as": [
+      "مُّقْتَدِر"
     ],
     "tags": [
       "asma_ul_husna",
@@ -3899,7 +3229,6 @@
         4
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "qadr",
@@ -3934,7 +3263,6 @@
         4
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "qadr",
@@ -3962,11 +3290,8 @@
         3
       ]
     ],
-    "named_in": [
-      [
-        57,
-        3
-      ]
+    "named_only_in": [
+      "57:3"
     ],
     "tags": [
       "asma_ul_husna",
@@ -3993,11 +3318,8 @@
         3
       ]
     ],
-    "named_in": [
-      [
-        57,
-        3
-      ]
+    "named_only_in": [
+      "57:3"
     ],
     "tags": [
       "asma_ul_husna",
@@ -4025,11 +3347,8 @@
         3
       ]
     ],
-    "named_in": [
-      [
-        57,
-        3
-      ]
+    "named_only_in": [
+      "57:3"
     ],
     "tags": [
       "asma_ul_husna",
@@ -4056,11 +3375,8 @@
         3
       ]
     ],
-    "named_in": [
-      [
-        57,
-        3
-      ]
+    "named_only_in": [
+      "57:3"
     ],
     "tags": [
       "asma_ul_husna",
@@ -4095,11 +3411,8 @@
         28
       ]
     ],
-    "named_in": [
-      [
-        13,
-        11
-      ]
+    "named_only_in": [
+      "13:11"
     ],
     "tags": [
       "asma_ul_husna",
@@ -4127,11 +3440,8 @@
         9
       ]
     ],
-    "named_in": [
-      [
-        13,
-        9
-      ]
+    "named_only_in": [
+      "13:9"
     ],
     "tags": [
       "asma_ul_husna",
@@ -4158,11 +3468,8 @@
         28
       ]
     ],
-    "named_in": [
-      [
-        52,
-        28
-      ]
+    "named_only_in": [
+      "52:28"
     ],
     "tags": [
       "asma_ul_husna",
@@ -4222,44 +3529,12 @@
         12
       ]
     ],
-    "named_in": [
-      [
-        2,
-        37
-      ],
-      [
-        2,
-        54
-      ],
-      [
-        2,
-        128
-      ],
-      [
-        2,
-        160
-      ],
-      [
-        4,
-        16
-      ],
-      [
-        4,
-        64
-      ],
-      [
-        9,
-        104
-      ],
-      [
-        9,
-        118
-      ],
-      [
-        49,
-        12
-      ]
+    "named_as": [
+      "تَوَّاب"
     ],
+    "not_the_name": {
+      "2:222": "those who repent"
+    },
     "tags": [
       "asma_ul_husna",
       "tawbah",
@@ -4306,15 +3581,10 @@
         16
       ]
     ],
-    "named_in": [
-      [
-        32,
-        22
-      ],
-      [
-        44,
-        16
-      ]
+    "named_only_in": [
+      "32:22",
+      "43:41",
+      "44:16"
     ],
     "tags": [
       "asma_ul_husna",
@@ -4366,27 +3636,8 @@
         2
       ]
     ],
-    "named_in": [
-      [
-        4,
-        43
-      ],
-      [
-        4,
-        99
-      ],
-      [
-        4,
-        149
-      ],
-      [
-        22,
-        60
-      ],
-      [
-        58,
-        2
-      ]
+    "named_as": [
+      "عَفُوّ"
     ],
     "tags": [
       "asma_ul_husna",
@@ -4450,44 +3701,12 @@
         10
       ]
     ],
-    "named_in": [
-      [
-        2,
-        143
-      ],
-      [
-        2,
-        207
-      ],
-      [
-        3,
-        30
-      ],
-      [
-        9,
-        117
-      ],
-      [
-        16,
-        7
-      ],
-      [
-        22,
-        65
-      ],
-      [
-        24,
-        20
-      ],
-      [
-        57,
-        9
-      ],
-      [
-        59,
-        10
-      ]
+    "named_as": [
+      "رَءُوف"
     ],
+    "not_the_name": {
+      "9:128": "the Prophet"
+    },
     "tags": [
       "asma_ul_husna",
       "rahmah",
@@ -4513,11 +3732,8 @@
         26
       ]
     ],
-    "named_in": [
-      [
-        3,
-        26
-      ]
+    "named_only_in": [
+      "3:26"
     ],
     "tags": [
       "asma_ul_husna",
@@ -4549,15 +3765,9 @@
         78
       ]
     ],
-    "named_in": [
-      [
-        55,
-        27
-      ],
-      [
-        55,
-        78
-      ]
+    "named_only_in": [
+      "55:27",
+      "55:78"
     ],
     "tags": [
       "asma_ul_husna",
@@ -4597,7 +3807,6 @@
         8
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "adl",
@@ -4636,16 +3845,12 @@
         29
       ]
     ],
-    "named_in": [
-      [
-        3,
-        9
-      ],
-      [
-        4,
-        140
-      ]
+    "named_as": [
+      "جَامِع"
     ],
+    "not_the_name": {
+      "24:62": "a matter"
+    },
     "tags": [
       "asma_ul_husna",
       "akhirah",
@@ -4707,48 +3912,17 @@
         15
       ]
     ],
-    "named_in": [
-      [
-        2,
-        263
-      ],
-      [
-        2,
-        267
-      ],
-      [
-        3,
-        97
-      ],
-      [
-        4,
-        131
-      ],
-      [
-        6,
-        133
-      ],
-      [
-        10,
-        68
-      ],
-      [
-        22,
-        64
-      ],
-      [
-        27,
-        40
-      ],
-      [
-        29,
-        6
-      ],
-      [
-        35,
-        15
-      ]
+    "named_as": [
+      "غَنِىّ"
     ],
+    "not_the_name": {
+      "3:181": "people",
+      "9:93": "people",
+      "4:6": "a guardian",
+      "4:135": "people",
+      "2:273": "people",
+      "59:7": "people"
+    },
     "tags": [
       "asma_ul_husna",
       "wealth",
@@ -4783,7 +3957,6 @@
         8
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "rizq",
@@ -4822,7 +3995,6 @@
         65
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "qadr",
@@ -4864,7 +4036,6 @@
         83
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "qadr",
@@ -4903,7 +4074,6 @@
         107
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "qadr",
@@ -4946,12 +4116,15 @@
         8
       ]
     ],
-    "named_in": [
-      [
-        24,
-        35
-      ]
+    "named_only_in": [
+      "24:35"
     ],
+    "not_the_name": {
+      "39:22": "a light He gives",
+      "57:28": "a light He gives",
+      "64:8": "the Quran",
+      "33:46": "the Prophet, a lamp"
+    },
     "tags": [
       "asma_ul_husna",
       "hidayah",
@@ -4994,15 +4167,9 @@
         23
       ]
     ],
-    "named_in": [
-      [
-        22,
-        54
-      ],
-      [
-        25,
-        31
-      ]
+    "named_only_in": [
+      "22:54",
+      "25:31"
     ],
     "tags": [
       "asma_ul_husna",
@@ -5033,15 +4200,8 @@
         101
       ]
     ],
-    "named_in": [
-      [
-        2,
-        117
-      ],
-      [
-        6,
-        101
-      ]
+    "named_as": [
+      "بَدِيع"
     ],
     "tags": [
       "asma_ul_husna",
@@ -5084,7 +4244,6 @@
         27
       ]
     ],
-    "named_in": [],
     "tags": [
       "asma_ul_husna",
       "death_reminder",
@@ -5130,20 +4289,15 @@
         58
       ]
     ],
-    "named_in": [
-      [
-        15,
-        23
-      ],
-      [
-        21,
-        89
-      ],
-      [
-        28,
-        58
-      ]
+    "named_as": [
+      "وَارِث"
     ],
+    "not_the_name": {
+      "2:233": "an heir",
+      "23:10": "believers",
+      "26:85": "heirs of the Garden",
+      "28:5": "the oppressed"
+    },
     "tags": [
       "asma_ul_husna",
       "death_reminder",
@@ -5194,7 +4348,9 @@
         10
       ]
     ],
-    "named_in": [],
+    "not_the_name": {
+      "11:87": "Shu'ayb"
+    },
     "tags": [
       "asma_ul_husna",
       "hidayah",

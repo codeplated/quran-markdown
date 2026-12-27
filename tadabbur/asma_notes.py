@@ -22,7 +22,7 @@ import json
 
 import config
 import quranConnections as connections
-from tadabbur import ayah_list, data, notes
+from tadabbur import ayah_list, data, notes, words
 
 # The class that says which listing this is; notes.INDEX_PAGE_CLASS says it is
 # one. The site's styling and script look for both.
@@ -155,28 +155,51 @@ def _related(name: dict, everyone: list) -> str:
         f"{len(others)} related {'Name' if len(others) == 1 else 'Names'}", rows, "Times in Quran")
 
 
+def _refs(refs) -> tuple:
+    return tuple(tuple(int(part) for part in ref.split(":")) for ref in refs)
+
+
+def uses(name: dict) -> tuple:
+    """
+    Every (surah, ayah) where the Quran uses the Name for Allah, once for each
+    time: 2:54 is there twice for Al-Bari'. `named_as` in the data is the word in
+    its dictionary form (tadabbur/words.py), `not_the_name` the ayaat where that
+    word is about something else, with what: 9:128 calls the Prophet "ra'uf". A
+    word mostly about other things has its few ayaat listed instead, in
+    `named_only_in`. Every place was read (2026-12-27).
+    """
+    if "named_only_in" in name:
+        return _refs(name["named_only_in"])
+    other = not_the_name(name)
+    return tuple((word.surah, word.ayah) for lemma in name.get("named_as", [])
+                 for word in words.by_lemma()[lemma]
+                 if (word.surah, word.ayah) not in other)
+
+
+def not_the_name(name: dict) -> frozenset:
+    """The ayaat where the word of the Name is about something else."""
+    return frozenset(_refs(name.get("not_the_name", {})))
+
+
 def named_in(name: dict) -> frozenset:
-    """The key ayaat whose Arabic uses the Name for Allah. Read one by one and
-    kept in the data: the same word can be about somebody else (9:128 calls the
-    Prophet "ra'uf", 23:116 the Throne "karim")."""
-    return frozenset((surah, ayah) for surah, ayah in name["named_in"])
+    """The key ayaat whose Arabic uses the Name for Allah."""
+    return frozenset((surah, ayah) for surah, ayah in name["key_ayaat"]) & frozenset(uses(name))
 
 
 def named_line(named: int, rest: int) -> str:
-    """The line over a Name's ayaat that says which of them use the Name, as a
-    person's note has (personalities.named_line)."""
-    def ayaat(count: int) -> str:
-        return f"{count} {'ayah' if count == 1 else 'ayaat'}"
-
+    """The line over a Name's key ayaat that says which of them use the Name, as
+    a person's note has (personalities.named_line)."""
+    total = named + rest
     if not rest:
-        return ("This ayah uses the Name for Allah." if named == 1
-                else "Every one of these ayaat uses the Name for Allah.")
+        return ("This ayah uses the Name for Allah." if total == 1
+                else f"All {total} of these ayaat use the Name for Allah.")
     if not named:
-        return ("This ayah has the meaning of the Name, not the Name itself." if rest == 1
-                else "These ayaat have the meaning of the Name, not the Name itself.")
-    return (f"**Named** in {ayaat(named)}: the Arabic uses the Name for Allah, with or "
-            f"without “Al-”. **Not named** in {ayaat(rest)}: the ayah has the meaning "
-            f"of the Name, not the Name itself.")
+        return ("This ayah does not use the Name for Allah. It is about its meaning."
+                if total == 1 else
+                "None of these ayaat uses the Name for Allah. They are about its meaning.")
+    return (f"**Named** in {named} of these {total} ayaat: the Arabic uses the Name for "
+            f"Allah, with or without “Al-”. **Not named** in {rest}: the ayah is about "
+            f"the meaning of the Name, or uses the word for something else.")
 
 
 def build(name: dict, everyone: list) -> str:

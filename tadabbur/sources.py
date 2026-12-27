@@ -177,7 +177,7 @@ def _written_here() -> str:
         "written for this site by [Claude](https://claude.com), an AI model made "
         "by Anthropic, and not by a scholar:\n\n"
         "- the themes, and the choice of ayaat under each one\n"
-        "- the explanations of the Names of Allah\n"
+        "- the explanations of the Names of Allah, and which ayaat use each Name\n"
         "- the stories of the personalities\n\n"
         "The pictures of the surahs are also made by AI, with "
         "[ComfyUI](https://www.comfy.org).\n\n"

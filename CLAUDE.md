@@ -408,15 +408,20 @@ Path and type are fields, not tags.
 ### `data/asma_ul_husna.json`
 99 entries. Fields: `number`, `arabic`, `transliteration`, `english`, `urdu`,
 `root`, `root_meaning`, `category`, `explanation`, `urdu_explanation`,
-`daily_life`, `quran_occurrences`, `key_ayaat`, `named_in`, `tags`
+`daily_life`, `quran_occurrences`, `key_ayaat`, `named_as`, `not_the_name`,
+`named_only_in`, `tags`
 (`asma_ul_husna` + `THEMES` keys)
 
-**named_in:** the key ayaat whose Arabic uses the Name for Allah, with or
-without the article; the note marks them "Named" (owner, 2026-12-27). Read by
-hand, because the same word can be about somebody else (9:128, 23:116). A new
-key ayah has to be judged too.
-**quran_occurrences** 0 means the Quran has the meaning, never the Name. The site
-shows a dash.
+**named_as, not_the_name, named_only_in:** where the Quran uses the Name for
+Allah (`asma_notes.uses`). `named_as` is the word's dictionary form in
+`data/words/words.tsv`; `not_the_name` the ayaat where that word is about
+something else, with what (9:128 the Prophet). A word mostly about other things
+has its ayaat in `named_only_in` instead. "No wali besides Allah" counts. Every
+place was read once, 2026-12-27.
+**quran_occurrences** is the number of those uses; a test compares the two. 0
+means the Quran has the meaning, never the Name; the site shows a dash. The
+"Named" marks on a Name's note and the Names listed on an ayah's note come from
+the same uses, so an ayah lists every Name in it.
 
 ---
 

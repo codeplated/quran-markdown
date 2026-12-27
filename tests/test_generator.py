@@ -233,8 +233,9 @@ class AyahNote(unittest.TestCase):
     def test_every_ayah_a_name_or_a_person_lists_links_back(self):
         """The list replaced the site's backlinks on an ayah's page."""
         for name in data.asma_ul_husna:
-            for surah, ayah in name["key_ayaat"]:
-                self.assertIn(name, ayah_notes._names_by_ayah()[surah, ayah])
+            refs = {tuple(ref) for ref in name["key_ayaat"]} | set(asma_notes.uses(name))
+            for ref in refs - asma_notes.not_the_name(name):
+                self.assertIn(name, ayah_notes._names_by_ayah()[ref])
         for person in data.personalities:
             for ref in personalities.references(person):
                 self.assertIn(person, ayah_notes._people_by_ayah()[tuple(ref)])
@@ -749,20 +750,32 @@ class AsmaMasterIndex(unittest.TestCase):
         self.assertIn('<span class="count">– <span class="unit">meaning only</span></span>',
                       asma_notes.index_line(absent))
 
+    def test_how_often_the_quran_has_a_name(self):
+        """The count is the number of places, and each exclusion is a place
+        where the word stands, or a key ayah."""
+        for name in data.asma_ul_husna:
+            with self.subTest(name["transliteration"]):
+                self.assertEqual(len(asma_notes.uses(name)), name["quran_occurrences"])
+                self.assertFalse(asma_notes.not_the_name(name) & set(asma_notes.uses(name)))
+                places = {(word.surah, word.ayah) for lemma in name.get("named_as", [])
+                          for word in words.by_lemma()[lemma]}
+                self.assertLessEqual(asma_notes.not_the_name(name),
+                                     places | {tuple(ref) for ref in name["key_ayaat"]})
+
     def test_the_ayaat_that_use_a_name_are_marked(self):
-        """`named_in` is part of the key ayaat, never more than the Quran's
-        count, and marked only where some ayaat use the Name and some do not."""
+        """Only where some key ayaat use the Name and some do not."""
         for name in data.asma_ul_husna:
             with self.subTest(name["transliteration"]):
                 named = asma_notes.named_in(name)
                 refs = {tuple(ref) for ref in name["key_ayaat"]}
-                self.assertLessEqual(named, refs)
-                self.assertLessEqual(len(named), name["quran_occurrences"])
                 note = asma_notes.build(name, data.asma_ul_husna)
                 self.assertEqual(note.count('<span class="named">'),
                                  len(named) if named != refs else 0)
-        kind = next(n for n in data.asma_ul_husna if n["transliteration"] == "Ar-Ra'uf")
-        self.assertNotIn((9, 128), asma_notes.named_in(kind))
+
+    def test_an_ayah_lists_every_name_in_it(self):
+        self.assertIn("|Al-Aziz ", ayah_notes.who_block(2, 129))
+        self.assertIn("|Al-Hakim ", ayah_notes.who_block(2, 129))
+        self.assertNotIn("Ar-Ra'uf", ayah_notes.who_block(9, 128))
 
     def test_two_roots_are_each_marked_arabic(self):
         """The "and" between them is English and must not be read as Arabic."""
