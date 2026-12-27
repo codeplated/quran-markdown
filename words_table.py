@@ -15,6 +15,10 @@ Both count the same words. The Madani text of data/quran.json writes nine ayaat
 with a space more or less than they do; there the pieces are put together, so
 the table always reproduces quran.json exactly. Anything that does not line up
 stops the build: a meaning on the wrong word is worse than none.
+
+It also writes data/words/urdu_missing.tsv, the words the source has no Urdu
+for. A meaning written into its last column by hand is used on the site and kept
+when the table is built again.
 """
 
 import argparse
@@ -30,7 +34,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import config
 from tadabbur import data
-from tadabbur.words import COLUMNS
+from tadabbur.words import COLUMNS, urdu_by_hand
 
 SOURCE_DIR = config.WORDS_TSV.parent / "source"
 CORPUS = SOURCE_DIR / "quranic-corpus-morphology-0.4.txt"
@@ -219,6 +223,19 @@ def build() -> str:
     return "\n".join(lines) + "\n"
 
 
+def missing_urdu(table: str) -> str:
+    """The words without Urdu, for meanings to be written in by hand. What is
+    already written there is kept while the word still has none."""
+    by_hand = urdu_by_hand() if config.URDU_MISSING_TSV.is_file() else {}
+    lines = ["\t".join(COLUMNS[:6])]
+    for line in table.splitlines()[1:]:
+        surah, ayah, position, arabic, english, urdu = line.split("\t")[:6]
+        if not urdu:
+            written = by_hand.get((int(surah), int(ayah), int(position)), "")
+            lines.append("\t".join((surah, ayah, position, arabic, english, written)))
+    return "\n".join(lines) + "\n"
+
+
 def report(table: str) -> None:
     rows = [line.split("\t") for line in table.splitlines()[1:]]
     def filled(column):
@@ -245,7 +262,8 @@ def main(argv=None) -> int:
         return 0 if same else 1
     config.WORDS_TSV.parent.mkdir(parents=True, exist_ok=True)
     config.WORDS_TSV.write_text(table, encoding="utf-8")
-    print(f"wrote {config.WORDS_TSV}")
+    config.URDU_MISSING_TSV.write_text(missing_urdu(table), encoding="utf-8")
+    print(f"wrote {config.WORDS_TSV} and {config.URDU_MISSING_TSV.name}")
     return 0
 
 

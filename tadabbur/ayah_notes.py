@@ -19,10 +19,11 @@ def arabic_text(surah: int, ayah: int) -> str:
     The ayah as a paragraph holding both editions (mushaf.py). The opening
     ayah of every surah except Al-Fatihah, where it is already ayah 1, and
     At-Tawbah, which has none, has the Bismillah's paragraph over it.
+    With config.WORD_MEANINGS on, every word carries its meaning.
     """
-    text = f'<p lang="ar">{mushaf.spans(mushaf.texts(surah, ayah))}</p>'
+    text = f'<p lang="ar">{mushaf.word_spans(surah, ayah)}</p>'
     if surah > 1 and surah != 9 and ayah == 1:
-        return f'<p lang="ar">{mushaf.spans(mushaf.bismillah())}</p>\n\n{text}'
+        return f'<p lang="ar">{mushaf.word_spans(1, 1)}</p>\n\n{text}'
     return text
 
 

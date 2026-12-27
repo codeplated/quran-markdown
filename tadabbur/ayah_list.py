@@ -28,7 +28,7 @@ def count_line(refs) -> str:
     """'367 ayaat in 41 surahs': how many ayaat a note lists, and across how many surahs."""
     ayaat = unique(refs)
     surahs = len({surah for surah, _ in ayaat})
-    return (f"{len(ayaat)} {'ayah' if len(ayaat) == 1 else 'ayaat'} in "
+    return (f"{len(ayaat):,} {'ayah' if len(ayaat) == 1 else 'ayaat'} in "
             f"{surahs} {'surah' if surahs == 1 else 'surahs'}")
 
 
@@ -49,7 +49,7 @@ def _ayah(surah: data.Surah, ayah: int, named: bool = False) -> str:
     return line
 
 
-def _heading(surah: data.Surah, count: int) -> str:
+def heading(surah: data.Surah, count: int) -> str:
     """A surah's heading: its number, its English and Arabic names, how many ayaat."""
     return (f'### <span class="num">{surah.number}</span> {surah.english} '
             f'<span lang="ar">{surah.arabic}</span> '
@@ -64,7 +64,7 @@ def by_surah(refs, named=frozenset()) -> str:
         groups.setdefault(surah, []).append(ayah)
 
     return "\n\n".join(
-        _heading(data.SURAHS[number], len(ayaat)) + "\n\n"
+        heading(data.SURAHS[number], len(ayaat)) + "\n\n"
         + "\n".join(_ayah(data.SURAHS[number], ayah, (number, ayah) in named)
                     for ayah in ayaat)
         for number, ayaat in groups.items()

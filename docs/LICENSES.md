@@ -130,8 +130,12 @@ Attribution is on the Sources page (`tadabbur/sources.py`).
 ## 3a. Word table — `data/words/words.tsv`
 
 Built by `words_table.py`, 2026-12-25: 77,424 words with an English and an Urdu
-meaning, lemma and root. Not on the site yet. **Both credits below must be on the
-Sources page before anything built from this table goes live.**
+meaning, lemma and root. The word card on an ayah's page uses it, when the vault is
+built with `WORD_MEANINGS=on` (off by default, and not live yet). The same setting
+puts both credits on the Sources page. **Open before launch:** if the Urdu is QUL's
+set, the QUL Licence asks for a link to its licence page. The page names only the
+Quran.com API for now, because that the two are the same is not checked, and no
+public address for the licence was found on 2026-12-25.
 
 | | Lemma and root | Word meanings |
 |---|---|---|
@@ -146,6 +150,10 @@ does not use it: its Arabic is `data/quran.json`.
 Errors in the Urdu source, to report to QUL: at 2:181, 2:275, 29:56 and 38:3 the
 meanings stand one or two words off. They are left empty (`URDU_SLID`). A shift
 over fewer than about three words would not have been found.
+
+All 304 words without Urdu are in `data/words/urdu_missing.tsv`, where a meaning can
+be written in by hand. Those meanings are ours, not the source's: once there is one,
+the Sources page says so.
 
 ---
 

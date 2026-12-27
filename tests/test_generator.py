@@ -15,6 +15,7 @@ import tempfile
 import unicodedata
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import config
 import html
@@ -22,7 +23,7 @@ import quranConnections as connections
 import words_table
 from tadabbur import (asma_notes, assets, audio, ayah_list, ayah_notes, data, explore,
                       layout, mushaf, named, notes, personalities, sources, surah_index,
-                      themes, words)
+                      themes, word_pages, words)
 
 
 class GlobalAyahNumbering(unittest.TestCase):
@@ -1232,18 +1233,23 @@ class CanvasRelinking(unittest.TestCase):
                 self.assertFalse(assets.relink_canvas(copy), canvas.name)
 
 
+def unwrapped(text: str) -> str:
+    """The text without its word spans, which are there with WORD_MEANINGS on."""
+    return re.sub(r'<span class="w"[^>]*>([^<]*)</span>', r"\1", text)
+
+
 class BismillahPlacement(unittest.TestCase):
     BISMILLAH = f'<p lang="ar">{mushaf.spans(mushaf.bismillah())}</p>'
 
     def test_prepended_to_opening_ayah(self):
-        self.assertTrue(ayah_notes.arabic_text(2, 1).startswith(self.BISMILLAH + "\n\n"))
+        self.assertTrue(unwrapped(ayah_notes.arabic_text(2, 1)).startswith(self.BISMILLAH + "\n\n"))
 
     def test_skipped_for_fatihah_and_tawbah(self):
         self.assertEqual(ayah_notes.arabic_text(1, 1).count("بِس"), 2)  # 1:1 itself, once per edition
-        self.assertNotIn(self.BISMILLAH, ayah_notes.arabic_text(9, 1))
+        self.assertNotIn(self.BISMILLAH, unwrapped(ayah_notes.arabic_text(9, 1)))
 
     def test_not_added_mid_surah(self):
-        self.assertNotIn(self.BISMILLAH, ayah_notes.arabic_text(2, 2))
+        self.assertNotIn(self.BISMILLAH, unwrapped(ayah_notes.arabic_text(2, 2)))
 
 
 class BothEditionsAsPublished(unittest.TestCase):
@@ -1270,7 +1276,7 @@ class BothEditionsAsPublished(unittest.TestCase):
                                   f"{number}:{ayah} {edition}")
 
     def test_an_ayah_page_holds_both(self):
-        text = ayah_notes.arabic_text(2, 255)
+        text = unwrapped(ayah_notes.arabic_text(2, 255))
         self.assertIn(data.quran["2"][254]["text"], text)
         self.assertIn(data.quran_indopak["2:255"]["text"], text)
 
@@ -1340,7 +1346,26 @@ class WordTable(unittest.TestCase):
     def test_urdu_is_empty_where_the_source_slid(self):
         for (surah, ayah), (first, last) in words_table.URDU_SLID.items():
             for word in words.of_ayah(surah, ayah)[first - 1:last]:
-                self.assertEqual(word.urdu, "", word)
+                by_hand = words.urdu_by_hand().get((surah, ayah, word.position), "")
+                self.assertEqual(word.urdu, by_hand, word)
+
+    def test_the_words_without_urdu_are_listed_to_be_filled_in(self):
+        table = config.WORDS_TSV.read_text(encoding="utf-8")
+        # Building it again keeps every row, and what is written in by hand.
+        self.assertEqual(config.URDU_MISSING_TSV.read_text(encoding="utf-8-sig").split("\n"),
+                         words_table.missing_urdu(table).split("\n"))
+        self.assertEqual(words_table.missing_urdu(table).count("\n"), 1 + 304)
+
+    def test_urdu_written_in_by_hand_is_used_and_kept(self):
+        with mock.patch.object(words, "urdu_by_hand", lambda: {(2, 83, 12): "اور والے"}):
+            words.table.cache_clear()
+            try:
+                self.assertEqual(words.of_ayah(2, 83)[11].urdu, "اور والے")
+            finally:
+                words.table.cache_clear()
+        with mock.patch.object(words_table, "urdu_by_hand", lambda: {(2, 83, 12): "اور والے"}):
+            table = config.WORDS_TSV.read_text(encoding="utf-8")
+            self.assertIn("\tand (with)\tاور والے\n", words_table.missing_urdu(table))
 
     def test_lemma_and_root(self):
         word = words.of_ayah(2, 2)[6]
@@ -1355,6 +1380,33 @@ class WordTable(unittest.TestCase):
         self.assertEqual(apart, [(2, 181), (8, 6), (13, 37), (15, 7), (27, 20), (36, 22),
                                  (37, 164), (41, 47), (72, 16)])
 
+    def test_words_are_off_unless_asked_for(self):
+        with mock.patch.object(config, "WORD_MEANINGS", "off"):
+            self.assertEqual(mushaf.word_spans(2, 255), mushaf.spans(mushaf.texts(2, 255)))
+            self.assertEqual(sources._words(), "")
+
+    def test_wrapping_the_words_changes_neither_edition(self):
+        with mock.patch.object(config, "WORD_MEANINGS", "on"):
+            for key in words.table():
+                wrapped = mushaf.word_spans(*key)
+                self.assertEqual(unwrapped(wrapped), mushaf.spans(mushaf.texts(*key)), key)
+
+    def test_a_wrapped_word_carries_its_meanings_and_count(self):
+        with mock.patch.object(config, "WORD_MEANINGS", "on"):
+            wrapped = mushaf.word_spans(1, 1)
+            self.assertIn('data-en="the Most Gracious" data-ur="جو بے حد مہربان ہے" data-n="57" ',
+                          wrapped)
+            # The meanings are written once, on the Madani words.
+            self.assertEqual(wrapped.count("data-en="), 4)
+            self.assertEqual(wrapped.count('class="w"'), 8)
+            # Divided differently in Indo-Pak: Madani only.
+            self.assertNotIn('class="w"', mushaf.word_spans(2, 181).split('data-script="indopak"')[1])
+
+    def test_the_word_sources_are_credited_when_shown(self):
+        with mock.patch.object(config, "WORD_MEANINGS", "on"):
+            self.assertIn("https://corpus.quran.com", sources._words())
+            self.assertIn("Quran.com API", sources._words())
+
     def test_align_joins_what_one_side_splits(self):
         self.assertEqual(words_table.align(["بعد", "ما", "سمع"], ["بعد ما", "سمع"]),
                          [("بعد ما", [0]), ("سمع", [1])])
@@ -1365,6 +1417,85 @@ class WordTable(unittest.TestCase):
         for theirs in (["قال", "رب"], ["قال"], ["قال", "رب", "هم"]):
             with self.assertRaises(ValueError):
                 words_table.align(["قال", "هم"], theirs)
+
+class WordPages(unittest.TestCase):
+    """Words/: every ayah that uses a word."""
+
+    def test_which_words_have_a_page(self):
+        for lemma in ("صَبْر", "ٱللَّه", "مُوسَىٰ", "أَبَدًا"):
+            self.assertTrue(words.has_page(lemma), lemma)
+        self.assertTrue(words.PARTICLES <= set(words.by_lemma()))
+        self.assertFalse(words.has_page("مِن"))
+        once = [lemma for lemma, uses in words.by_lemma().items() if len(uses) == 1]
+        self.assertFalse(any(map(words.has_page, once)))
+
+    def test_only_a_word_with_a_page_links_to_one(self):
+        with mock.patch.object(config, "WORD_MEANINGS", "on"):
+            for key in words.table():
+                for lemma in re.findall('data-page="([^"]*)"', mushaf.word_spans(*key)):
+                    self.assertTrue(words.has_page(lemma), lemma)
+            self.assertIn('data-page="صَبْر"', mushaf.word_spans(2, 45))
+
+    def test_marking_a_word_changes_neither_edition(self):
+        for word in words.by_lemma()["رَبّ"] + words.by_lemma()["قَوْل"]:
+            marked = mushaf.marked_spans(word.surah, word.ayah, {word.position})
+            self.assertIn(f"<mark>{word.arabic}</mark>", marked)
+            self.assertEqual(re.sub("</?mark>", "", marked),
+                             mushaf.spans(mushaf.texts(word.surah, word.ayah)))
+
+    def test_a_page_lists_every_ayah_once(self):
+        page = word_pages.build("صَبْر")
+        uses = words.by_lemma()["صَبْر"]
+        ayaat = list(dict.fromkeys(f"{word.surah}:{word.ayah}" for word in uses))
+        self.assertEqual(re.findall(r"^- \[\[[^|]*\|([0-9:]+)\]\]", page, re.M), ayaat)
+        madani = "".join(re.findall('data-script="madani">(.*?)</span>', page))
+        self.assertEqual(madani.count("<mark>"), len(uses))
+        self.assertIn('title: "Patience — صَبْر"', page)
+        self.assertIn("unlisted: true", page)
+
+    def test_every_page_has_a_name_in_english(self):
+        for lemma in filter(words.has_page, words.by_lemma()):
+            self.assertTrue(word_pages.translations(lemma)[0][0], lemma)
+            self.assertTrue(word_pages.urdu_name(lemma), lemma)
+
+    def test_translations_are_counted_without_the_words_around_them(self):
+        for meaning, name in (("(is) with the patience", "patience"), ("so We seized them", "seized"),
+                              ("Woe to them", "Woe to them"), ("them", "them")):
+            self.assertEqual(word_pages.plain(meaning), name)
+        self.assertEqual(word_pages.urdu_name("صَبْر"), "صبر")
+        for here in words.table().values():
+            self.assertTrue(all(word_pages.plain(word.english) for word in here))
+
+    def test_related_words_share_the_root(self):
+        self.assertEqual(words.root_of()["صَبْر"], "صبر")
+        family = words.related("صَبْر")
+        self.assertEqual(family[:2], ("صَبَرَ", "صَابِر"))
+        self.assertNotIn("صَبْر", family)
+        self.assertEqual(words.related("مُوسَىٰ"), ())
+        page = word_pages.build("صَبْر")
+        self.assertIn("[[Words/صَبَرَ|", page)
+        # Used in one ayah only: there is no page to lead to but the ayah's.
+        self.assertIn("|steadfast صَابِرَة]]", page)
+        self.assertNotIn("[[Words/صَابِرَة|", page)
+
+    def test_every_ayah_says_what_the_word_means_there(self):
+        page = word_pages.build("بَعَثَ")
+        kinds = re.findall('class="here" data-tr="([^"]+)"', page)
+        ayaat = page.split("## Every Ayah")[1]
+        self.assertEqual(len(kinds), len(re.findall("^- ", ayaat, re.M)))
+        names = {text for text, _ in word_pages.translations("بَعَثَ")}
+        self.assertTrue({kind for kind_list in kinds for kind in kind_list.split("|")} <= names)
+
+    def test_there_are_none_with_the_meanings_off(self):
+        with tempfile.TemporaryDirectory() as vault:
+            folder = Path(vault) / config.WORDS_DIR
+            folder.mkdir()
+            (folder / "صَبْر.md").write_text("an earlier run", encoding="utf-8")
+            with (mock.patch.object(config, "VAULT_PATH", Path(vault)),
+                  mock.patch.object(config, "WORD_MEANINGS", "off")):
+                self.assertEqual(word_pages.generate(), 0)
+            self.assertFalse(folder.exists())
+
 
 class SourcesPage(unittest.TestCase):
     """The Sources page credits what the ayah pages show, and nothing else."""

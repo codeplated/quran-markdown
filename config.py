@@ -65,6 +65,7 @@ ASMA_DIR = "Asma Ul Husna"
 # Themes. The folder is `tags` because the site serves a theme's page at
 # /tags/<key>; its index note is titled "Themes", which is what readers see.
 THEMES_DIR = "tags"
+WORDS_DIR = "Words"                  # one note per dictionary word, all generated
 
 # Where earlier versions kept the Personalities and Names folders, with the
 # surah folders beside it at the top level. tadabbur/layout.py moves a vault
@@ -96,6 +97,15 @@ AUDIO_LOCAL_LAYOUT = _get("AUDIO_LOCAL_LAYOUT", "flat")
 AUDIO_EXT = _get("AUDIO_EXT", ".mp3")
 
 
+# ── Word meanings ────────────────────────────────────────────────────────────
+# "on" wraps every Arabic word on an ayah's page with its meaning, which the
+# site shows in a card, writes a page for each word with every ayah that uses it
+# (Words/), and credits the two word sources on the Sources page.
+# Off until the owner launches it: notes written with "off" are the same as
+# before the feature, so a routine build cannot put it on the live site.
+WORD_MEANINGS = _get("WORD_MEANINGS", "off")
+
+
 # ── Source data files ────────────────────────────────────────────────────────
 QURAN_JSON = DATA_DIR / "quran.json"
 # Digital Khatt Indo-Pak, ayah by ayah, from Tarteel's QUL (resource 566); unmodified
@@ -111,6 +121,8 @@ ASMA_JSON = DATA_DIR / "asma_ul_husna.json"
 PERSONALITIES_JSON = DATA_DIR / "quran_personalities.json"
 # Every word with its meaning, lemma and root; built by words_table.py
 WORDS_TSV = DATA_DIR / "words" / "words.tsv"
+# The words the source has no Urdu for; a meaning written in here by hand is used
+URDU_MISSING_TSV = DATA_DIR / "words" / "urdu_missing.tsv"
 BAYAN_DIR = DATA_DIR / "ur-bayan-ul-quran"          # Dr. Israr Ahmad
 TAZKIRUL_DIR = DATA_DIR / "ur-tazkirul-quran"       # Maulana Wahiduddin Khan
 
@@ -134,6 +146,9 @@ def validate() -> None:
     Fails fast on settings that would otherwise produce a broken vault
     silently, which is how a placeholder URL once shipped into every note.
     """
+    if WORD_MEANINGS not in {"on", "off"}:
+        raise ConfigError(f"WORD_MEANINGS must be on or off, not {WORD_MEANINGS!r}.")
+
     valid_modes = {"api", "local", "r2"}
     if AUDIO_MODE not in valid_modes:
         raise ConfigError(

@@ -15,7 +15,7 @@ the site no longer shows. A test checks the rest.
 from urllib.parse import urlparse
 
 import config
-from tadabbur import ayah_notes, notes
+from tadabbur import ayah_notes, notes, words
 
 SOURCES_NOTE = "Sources.md"
 SOURCES_TITLE = "Sources"
@@ -77,6 +77,21 @@ AUDIO_PUBLISHERS = {
     "cdn.islamic.app": "[Islamic Network](https://islamic.network)",
 }
 
+# Shown only when the pages carry them (config.WORD_MEANINGS). The corpus asks
+# to be named and linked; see docs/LICENSES.md, 3a.
+WORDS = (
+    ("Meaning of each word, English and Urdu",
+     None,
+     None,
+     "the [Quran.com API](https://api.quran.com), word by word",
+     "the card on each Arabic word of an ayah's page"),
+    ("Dictionary form of each word",
+     "[Quranic Arabic Corpus](https://corpus.quran.com), Kais Dukes",
+     None,
+     "its morphology file, version 0.4 (GNU General Public License)",
+     "how often a word is used in the Quran, and the ayaat on its page"),
+)
+
 # (font, designer, used for). All are under the SIL Open Font License 1.1,
 # and each one's licence is served beside it in quartz/static/fonts.
 FONTS = (
@@ -110,6 +125,14 @@ def _translations() -> str:
         for title, language, by, publisher, taken_from, used_for in TRANSLATIONS
     )
     return "## Translations\n\n" + body
+
+
+def _words() -> str:
+    if config.WORD_MEANINGS != "on":
+        return ""
+    ours = ("" if not words.urdu_by_hand() else
+            "The Urdu of a few words the source leaves empty was added by Tadabbur.\n\n")
+    return "## Word meanings\n\n" + "".join(_entry(*work) for work in WORDS) + ours
 
 
 def _tafsir() -> str:
@@ -174,5 +197,5 @@ def write_sources() -> None:
         "If you made or publish one of these works and something here is wrong, "
         "please tell us with the Feedback button on any page.\n\n"
     )
-    body = lede + _quran() + _translations() + _tafsir() + _recitation() + _written_here() + _tools()
+    body = lede + _quran() + _translations() + _words() + _tafsir() + _recitation() + _written_here() + _tools()
     notes.write_plain(config.VAULT_PATH, SOURCES_NOTE, head + body.rstrip("\n") + "\n")

@@ -30,7 +30,8 @@ tadabbur-generator/
 │   ├── themes.py           ← one note per theme + the Themes page (every theme by category)
 │   ├── explore.py          ← home page (four cards, three entries in each) and the Quran's page
 │   ├── layout.py           ← moves an older vault into the section folders
-│   ├── words.py            ← reads the word table: meaning, lemma and root of every word
+│   ├── words.py            ← reads the word table: meaning, lemma and root of every word; related() gives the other words of a root
+│   ├── word_pages.py       ← Words/: one note per word with every ayah that uses it (only with WORD_MEANINGS=on)
 │   └── assets.py           ← thumbnails & vault_files copying
 ├── quranConnections.py     ← tag vocabulary (THEMES), retired names, related topics
 ├── ayah_tags/              ← ayah→theme map, one file per surah (s001.py … s114.py)
@@ -51,6 +52,7 @@ tadabbur-generator/
 │   ├── ur-bayan-ul-quran/  ← Urdu tafsir (Dr. Israr Ahmad), one JSON per ayah
 │   ├── ur-tazkirul-quran/  ← Urdu tafsir (Maulana Wahiduddin Khan), one JSON per ayah
 │   ├── words/words.tsv     ← every word: Arabic, English, Urdu, lemma, root (built; its source/ is gitignored)
+│   ├── words/urdu_missing.tsv ← the 304 words with no Urdu in the source; meanings are written in by hand
 │   ├── audio/              ← gitignored, local only, licensed
 │   └── AlafasyAudio/       ← gitignored, local only, licensed
 └── thumbnailGenerator/
@@ -71,6 +73,7 @@ rename, or delete any file here unless explicitly asked.**
 - `ur-bayan-ul-quran/`, `ur-tazkirul-quran/` — 6,236 JSON files each, do not restructure (see docs/LICENSES.md §4)
 - `data/audio/`, `data/AlafasyAudio/` — gitignored, licensed, never commit these
 - `words/words.tsv` — built by `words_table.py`, never edit by hand. `words/source/` is gitignored: the morphology file may not be changed (docs/LICENSES.md §3a)
+- `words/urdu_missing.tsv` — the one word file to edit by hand: only its `urdu` column. A meaning written there is used on the card and the word pages, is kept when the table is rebuilt, and adds a line to the Sources page
 - If a data file seems wrong, report it — do not fix it silently
 
 ### Sentinel blocks in vault notes
@@ -107,6 +110,7 @@ variables. Paths resolve against the repo root, never the shell's directory.
 | `AUDIO_R2_BASE_URL` | *(empty)* | required when `AUDIO_MODE=r2` |
 | `AUDIO_LOCAL_PATH` | `data/AlafasyAudio` | required when `AUDIO_MODE=local` |
 | `AUDIO_LOCAL_LAYOUT` | `flat` | `flat` = `002255.mp3`, `nested` = `002/255.mp3` |
+| `WORD_MEANINGS` | `off` | `on` wraps each Arabic word on an ayah's page in `<span class="w">` with its meanings and count (`mushaf.word_spans`), writes `Words/`, a page for each word that is in two or more ayaat and is not a particle (`words.has_page`), and credits the word sources on the Sources page. Keep it off for the live site until the owner launches it |
 
 `config.validate()` runs before anything is written and fails loudly on an
 unknown mode, an `r2` URL that was never set, or a missing local audio folder.
@@ -461,6 +465,7 @@ global_ayah(114, 6)  →  6236   # last ayah
 | Add/fix a personality | `data/quran_personalities.json` |
 | Add/fix an Asma note | `data/asma_ul_husna.json` |
 | Rebuild the word table | `python words_table.py --fetch`; read it with `tadabbur/words.py` |
+| Add a missing Urdu word | Write it in the `urdu` column of `data/words/urdu_missing.tsv`, then run the generator |
 | Change any setting | `.env` (see `.env.example`) |
 | Change what a note looks like | the matching `tadabbur/*_notes.py` builder |
 | Rename a note type | build the name in one place, then call `notes.rename_note` before writing |

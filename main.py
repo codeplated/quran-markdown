@@ -31,7 +31,7 @@ def build(parts: set, quiet: bool) -> None:
     # Imported here so that --help and config errors are reported before the
     # dataset is read into memory.
     from tadabbur import (assets, asma_notes, ayah_notes, explore, layout,
-                          personalities, sources, surah_index, themes)
+                          personalities, sources, surah_index, themes, word_pages)
 
     moved = layout.migrate()
     if moved and not quiet:
@@ -62,6 +62,11 @@ def build(parts: set, quiet: bool) -> None:
             print("  Surah indexes …", flush=True)
         results.append(("Surah indexes", *surah_index.generate()))
 
+    if "words" in parts:
+        if not quiet:
+            print("  Words …", flush=True)
+        results.append(("Words", word_pages.generate(), None))
+
     if "asma" in parts:
         if not quiet:
             print("  Names of Allah …", flush=True)
@@ -86,7 +91,7 @@ def build(parts: set, quiet: bool) -> None:
     print("=" * 62)
 
 
-ALL_PARTS = ("index", "themes", "assets", "ayaat", "surahs", "asma", "personalities")
+ALL_PARTS = ("index", "themes", "assets", "ayaat", "surahs", "words", "asma", "personalities")
 
 
 def parse_args(argv=None) -> argparse.Namespace:
