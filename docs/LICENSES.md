@@ -143,7 +143,21 @@ puts the credits on the Sources page.
   reading the Quran stays free and the data is not sold. It asks for a link to the
   licence page, https://qul.tarteel.ai/resources/translation/urdu-wbw-translation?tab=licence
   (on the Sources page), and for errors to be reported.
-- **English: not cleared, published on the owner's decision** (2026-12-27): it goes
+- **English: permission from Dr. Shehnaz Shaikh, recorded 2026-12-28**, for
+  non-commercial use, with two links, which are on the Sources page. The reply:
+
+  > You have the permission to use our work for non- commercial use.
+  > Please add links
+  >
+  > 1. Paperback in 3 volumes available on Amazon since 2010 at - https://amzn.to/3NVyXoB
+  >
+  > 2. Free videos of the Word-for-word English translation of the Entire Quran available at- bit.ly/46xVlfm
+  > جزاك الله خير
+  > Dr. Shehnaz Shaikh
+
+  Still open: Quran Foundation, asked about the corpus's revision of this work
+  (Kais Dukes). The site must stay non-commercial while it shows these meanings.
+- **English, before that reply: published on the owner's decision** (2026-12-27): it goes
   live with credit, the owner then writes to the rights holders with the link, and
   it is taken down if they ask. QUL lists the set (id 59) as
   "Permission required", rights holder Kais Dukes, and marks that entry
@@ -171,7 +185,7 @@ puts the credits on the Sources page.
 | **Source** | Quranic Arabic Corpus, morphology version 0.4, © 2011 Kais Dukes | QUL's "English Word by Word Translation" (file of 2025-12-04) and "Urdu wbw translation" (file of 2025-05-27), downloaded by the owner on 2026-12-27 |
 | **Taken from** | A copy at github.com/cltk/arabic_morphology_quranic-corpus, byte-identical to one at github.com/bnjasim/quranic-corpus (the corpus's own page asks for an email address) | https://qul.tarteel.ai/resources/translation/english-word-by-word-translation and https://qul.tarteel.ai/resources/translation/urdu-wbw-translation (login needed) |
 | **Checksum** | sha256 `a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46` | in `words_table.py`, `QUL_FILES` |
-| **Terms** | GNU GPL. The file may be copied but not changed; any website may use the annotation if it names the Quranic Arabic Corpus and links to http://corpus.quran.com | QUL lists its "Urdu wbw translation" under the QUL Licence: free in any project while reading the Quran stays free, not sold as data, with a link to the licence page and errors reported to QUL. The English is not cleared, see above |
+| **Terms** | GNU GPL. The file may be copied but not changed; any website may use the annotation if it names the Quranic Arabic Corpus and links to http://corpus.quran.com | QUL lists its "Urdu wbw translation" under the QUL Licence: free in any project while reading the Quran stays free, not sold as data, with a link to the licence page and errors reported to QUL. The English: non-commercial use, by permission of Dr. Shehnaz Shaikh; Quran Foundation has not replied yet, see above |
 
 The corpus file also carries the Tanzil Uthmani text (CC BY-ND 3.0). The table
 does not use it: its Arabic is `data/quran.json`.

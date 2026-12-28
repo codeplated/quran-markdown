@@ -1465,6 +1465,9 @@ class WordTable(unittest.TestCase):
             # QUL's licence asks for a link to its licence page.
             self.assertIn(f"{sources.QUL_URDU_WORDS}?tab=licence", sources._words())
             self.assertIn("Shehnaz Shaikh and Kausar Khatri", sources._words())
+            # The two links Dr. Shaikh asked for with the permission.
+            self.assertIn("https://amzn.to/3NVyXoB", sources._words())
+            self.assertIn("https://bit.ly/46xVlfm", sources._words())
 
     def test_align_joins_what_one_side_splits(self):
         self.assertEqual(words_table.align(["بعد", "ما", "سمع"], ["بعد ما", "سمع"]),

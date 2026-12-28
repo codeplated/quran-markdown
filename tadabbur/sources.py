@@ -25,6 +25,9 @@ QURAN_API = "[fawazahmed0/quran-api](https://github.com/fawazahmed0/quran-api)"
 QUL = "[Tarteel's Quranic Universal Library](https://qul.tarteel.ai)"
 QUL_ENGLISH_WORDS = "https://qul.tarteel.ai/resources/translation/english-word-by-word-translation"
 QUL_URDU_WORDS = "https://qul.tarteel.ai/resources/translation/urdu-wbw-translation"
+# As Dr. Shehnaz Shaikh gave them.
+SHAIKH_BOOK = "https://amzn.to/3NVyXoB"
+SHAIKH_VIDEOS = "https://bit.ly/46xVlfm"
 
 # One entry per work: (name, made by, published by, taken from, used for).
 # "Taken from" names the copy this generator read, which is not always the
@@ -80,15 +83,19 @@ AUDIO_PUBLISHERS = {
 }
 
 # Shown only when the pages carry them (config.WORD_MEANINGS). The corpus asks
-# to be named and linked, and QUL asks for a link to its licence page; see
-# docs/LICENSES.md, 3a.
+# to be named and linked, QUL asks for a link to its licence page, and Dr. Shehnaz
+# Shaikh asked for the links to the book and the videos with the
+# permission; see docs/LICENSES.md, 3a.
 WORDS = (
     ("Meaning of each word, English",
      "Shehnaz Shaikh and Kausar Khatri, revised by the "
      "[Quranic Arabic Corpus](https://corpus.quran.com), Kais Dukes",
      None,
      f"{QUL}, [its download]({QUL_ENGLISH_WORDS}) of 4 December 2025",
-     "the card on each Arabic word of an ayah's page, and the word's own page"),
+     "the card on each Arabic word of an ayah's page, and the word's own page",
+     f"[the paperback in 3 volumes]({SHAIKH_BOOK}), on Amazon, and "
+     f"[free videos]({SHAIKH_VIDEOS}) of the word-for-word English translation "
+     "of the entire Quran"),
     ("Meaning of each word, Urdu",
      None,
      f"{QUL}, under the [QUL Licence]({QUL_URDU_WORDS}?tab=licence)",
@@ -118,9 +125,9 @@ OFL = "[SIL Open Font License 1.1](https://openfontlicense.org)"
 
 
 def _entry(name: str, by: str | None, publisher: str | None, taken_from: str,
-           used_for: str) -> str:
+           used_for: str, from_the_authors: str | None = None) -> str:
     lines = (("By", by), ("Published by", publisher), ("Taken from", taken_from),
-             ("Used for", used_for))
+             ("Used for", used_for), ("From the authors", from_the_authors))
     return f"### {name}\n\n" + "".join(
         f"- **{label}** {value}\n" for label, value in lines if value) + "\n"
 
